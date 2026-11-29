@@ -1,6 +1,6 @@
 ---
 name: workflow-orchestration
-description: Use for non-trivial, multi-step, cross-discipline, or risk-bearing Codex engineering tasks that need workflow selection, bounded delegation, or session checkpoints. Use a lightweight path for trivial reversible tasks.
+description: Use when coordinating non-trivial, multi-step, cross-discipline, or risk-bearing Codex engineering tasks that need workflow selection, bounded delegation, or session checkpoints. Use a lightweight path for trivial reversible tasks.
 ---
 # Workflow Orchestration
 
