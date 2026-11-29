@@ -112,5 +112,10 @@
       ]
     }
   },
-  "$comment": "Schema shape does not authenticate the user, validate the payload digest, enforce expiry, or atomically consume a nonce. A trusted adapter must enforce these controls."
+  "$comment": "Schema shape does not authenticate the user, validate the payload digest, enforce expiry, or atomically consume a nonce. A trusted adapter must enforce these controls.",
+  "dependentRequired": {
+    "decision": [
+      "consumed_at"
+    ]
+  }
 }
