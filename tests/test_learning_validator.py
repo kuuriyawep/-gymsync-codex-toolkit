@@ -62,14 +62,12 @@ class WhatsAppApprovalSchemaTests(unittest.TestCase):
     def test_decision_requires_non_null_consumed_at(self) -> None:
         schema_path = ROOT / "schemas" / "whatsapp-approval-request.schema.json"
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
-        conditional = next(
-            item for item in schema["allOf"] if "decision" in item.get("if", {}).get("required", [])
-        )
+        dependent = schema["dependentSchemas"]["decision"]
         self.assertEqual(
-            conditional["then"]["properties"]["consumed_at"],
+            dependent["properties"]["consumed_at"],
             {"type": "string", "format": "date-time"},
         )
-        self.assertIn("consumed_at", conditional["then"]["required"])
+        self.assertIn("consumed_at", dependent["required"])
 
 
 if __name__ == "__main__":
