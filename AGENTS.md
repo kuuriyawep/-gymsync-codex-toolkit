@@ -42,6 +42,12 @@ Use adaptive routing for non-trivial engineering work: Explore → Clarify → T
 - Security: threat modeling and security findings; no exploitative actions.
 - Test engineer: owns approved test files, fixtures, evaluation cases, and safe test execution; no production implementation edits.
 
+## Read-only agent execution controls
+- The Codex parent session owns the actual sandbox and approval policy. Before delegating read-only work, start the parent session with `sandbox_mode = "read-only"` and an appropriate approval policy; a child agent cannot create or override its own filesystem sandbox.
+- The `features` restrictions in read-only custom-agent TOML files reduce available capabilities (shell, apps, plugins, and permission requests) as defense-in-depth. They are not a substitute for the parent sandbox and do not revoke inherited MCP servers or prove host-level write denial.
+- Never add `sandbox_mode` or `approval_policy` to a custom-agent file expecting them to override the parent. Verify effective permissions in a trusted Codex runtime before claiming enforcement.
+- Keep runtime enforcement tests marked NOT_RUN / BLOCKED until that trusted runtime evidence exists.
+
 ## Skills
 Use a skill when its description matches the task. Read its complete SKILL.md before applying it. Skills provide procedures; this file defines repository-wide rules.
 
