@@ -48,14 +48,14 @@ def validate_lesson(path: Path) -> list[str]:
     if verification:
         section = verification.group(1)
         for label in ("Status:", "Check:", "Evidence:", "Environment:"):
-            if not re.search(rf"^\s*[-*]?\s*{re.escape(label)}\\s*\\S.*$", section, re.IGNORECASE | re.MULTILINE):
+            if not re.search(rf"^\s*[-*]?\s*{re.escape(label)}\s*\S.*$", section, re.IGNORECASE | re.MULTILINE):
                 errors.append(f"verification section missing {label}")
         if not re.search(r"^\s*[-*]?\s*Status:\s*PASS\s*$", section, re.IGNORECASE | re.MULTILINE):
             errors.append("verification status must be PASS before promotion")
     if approval:
         section = approval.group(1)
         for label in ("Reviewed by:", "Approved by:", "Approved on:", "Rationale:"):
-            if not re.search(rf"^\s*[-*]?\s*{re.escape(label)}\\s*\\S.*$", section, re.IGNORECASE | re.MULTILINE):
+            if not re.search(rf"^\s*[-*]?\s*{re.escape(label)}\s*\S.*$", section, re.IGNORECASE | re.MULTILINE):
                 errors.append(f"approval section missing {label}")
     return errors
 
