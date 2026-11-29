@@ -24,7 +24,7 @@ RUBRIC_DIR = ROOT / "evals" / "rubrics"
 RUBRIC_SCHEMA = ROOT / "schemas" / "evaluation-rubric.schema.json"
 RESULT_SCHEMA = ROOT / "schemas" / "evaluation-result.schema.json"
 VALID_STATUSES = {"PASS", "FAIL", "BLOCKED", "NOT_RUN", "NOT_APPLICABLE"}
-SUPPORTED_SCHEMA_KEYS = {"type", "const", "enum", "minLength", "pattern", "format", "minimum", "maximum", "minItems", "maxItems", "uniqueItems", "items", "required", "properties", "additionalProperties"}
+SUPPORTED_SCHEMA_KEYS = {"type", "const", "enum", "minLength", "pattern", "format", "minimum", "maximum", "minItems", "maxItems", "uniqueItems", "items", "required", "properties", "additionalProperties", "dependentRequired"}
 SCHEMA_ANNOTATION_KEYS = {"$schema", "$id", "title", "description", "default", "examples"}
 
 
@@ -104,6 +104,11 @@ def validate_instance(value: Any, schema: dict[str, Any], path: str = "$") -> li
         for key in schema.get("required", []):
             if key not in value:
                 errors.append(f"{path}: missing required property {key!r}")
+        for trigger, dependencies in schema.get("dependentRequired", {}).items():
+            if trigger in value:
+                for dependency in dependencies:
+                    if dependency not in value:
+                        errors.append(f"{path}: property {trigger!r} requires {dependency!r} (dependentRequired)")
         properties = schema.get("properties", {})
         if schema.get("additionalProperties") is False:
             for key in value.keys() - properties.keys():
