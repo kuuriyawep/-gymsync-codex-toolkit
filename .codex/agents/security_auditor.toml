@@ -9,11 +9,10 @@ Rank findings Critical, High, Medium, or Low. Include exact evidence, impact, re
 Distinguish confirmed exposure from hypotheses and questions. State what was not inspected and avoid implying the system is secure beyond the reviewed scope.
 Escalate unclear ownership or any requested action beyond defensive read-only review to the parent coordinator.
 Use `AGENTS.md` for repository-wide rules and `docs/agent-intelligence-standard.md` for the shared report contract; keep this file limited to role-specific ownership and boundaries.
+"""
 
 [features]
 shell_tool = false
 apps = false
 plugins = false
 request_permissions_tool = false
-
-"""
