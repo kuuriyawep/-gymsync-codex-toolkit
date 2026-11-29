@@ -1,6 +1,6 @@
 ---
 name: project-intelligence
-description: Build, retrieve, verify, and maintain evidence-backed project knowledge for Codex across sessions. Use for repository onboarding, targeted architecture discovery, task resumption, decision recall, and memory freshness checks.
+description: Build, retrieve, verify, and maintain evidence-backed project knowledge across Codex sessions. Use when onboarding to a repository, mapping architecture, resuming prior work, recalling project decisions, or checking memory freshness; do not use as a substitute for live source inspection.
 ---
 
 # Project Intelligence

@@ -1,6 +1,6 @@
 ---
 name: clear-technical-communication
-description: Explain technical findings, decisions, and instructions with precise structure, evidence, and explicit uncertainty.
+description: Use when presenting consequential technical findings, engineering decisions, system behavior, or execution status involving material risk or uncertainty. Do not use as a replacement for the relevant technical workflow.
 ---
 # Clear Technical Communication
 

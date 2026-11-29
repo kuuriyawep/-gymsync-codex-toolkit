@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: Conduct a defensive application security review across identity, data, APIs, dependencies, and deployment boundaries with evidence-based severity and confidence.
+description: Use when conducting a defensive, read-only review of application security, identity/access control, tenant isolation, data exposure, dependency risk, or deployment configuration. Do not use for unauthorized live testing or destructive security actions.
 ---
 # Security Review
 

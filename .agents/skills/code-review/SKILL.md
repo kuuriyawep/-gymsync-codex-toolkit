@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Perform an independent, evidence-based review for correctness, specification compliance, security regressions, and unintended changes.
+description: Use when independently reviewing a proposed or completed code change against its specification, acceptance criteria, correctness, security, regression risk, and test quality. Remain read-only; implementation belongs to the designated owner.
 ---
 # Code Review
 

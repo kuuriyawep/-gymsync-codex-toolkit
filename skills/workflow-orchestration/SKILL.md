@@ -1,6 +1,6 @@
 ---
 name: workflow-orchestration
-description: Coordinate non-trivial Codex engineering work by selecting the existing toolkit workflow, maintaining session state, and managing bounded agent handoffs.
+description: Use when coordinating non-trivial, multi-step, cross-discipline, or risk-bearing Codex engineering tasks that need workflow selection, bounded delegation, or session checkpoints. Use a lightweight path for trivial reversible tasks.
 ---
 # Workflow Orchestration
 

@@ -1,6 +1,6 @@
 ---
 name: implementation-planning
-description: Create a bounded, dependency-aware implementation plan with observable acceptance criteria, risk controls, and verification gates.
+description: Use when preparing a non-trivial feature, refactor, migration, or multi-file change to define scope, dependencies, acceptance criteria, risks, ownership, and verification. Trivial localized work may use a lightweight plan.
 ---
 # Implementation Planning
 

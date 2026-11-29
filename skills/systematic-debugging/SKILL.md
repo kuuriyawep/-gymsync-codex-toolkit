@@ -1,6 +1,6 @@
 ---
 name: systematic-debugging
-description: Diagnose an existing defect by reproducing it safely, tracing the failing behavior to its earliest incorrect cause, and producing evidence-backed root-cause findings before implementation.
+description: Use when an existing defect must be reproduced safely, traced to its earliest incorrect cause, and documented with evidence before implementation. Do not use for new-feature planning, routine code review, or final release verification.
 ---
 # Systematic Debugging
 

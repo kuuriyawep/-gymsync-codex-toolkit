@@ -14,7 +14,7 @@
 **Canonical architecture:** [Intelligent Agent Ecosystem Architecture](docs/intelligent-agent-ecosystem-architecture.md)  
 **Repository:** `kuuriyawep/-gymsync-codex-toolkit`  
 **Default branch:** `main`  
-**Repository visibility:** Private — verified through GitHub repository metadata on 2026-11-29 after the user changed visibility. No visibility change was made by the assistant.  
+**Repository visibility:** Public — current GitHub repository metadata reports `visibility: public` on 2026-11-29. This conflicts with the user's private-repository intent recorded earlier. No visibility change was made by the assistant; explicit owner action is required.  
 **Project owner / final decision authority:** User  
 **Primary coordinator:** Codex  
 **Toolkit runtime status:** Repository-side artifacts exist; live Codex runtime is unavailable to the user, so behavioral/runtime acceptance remains BLOCKED / NOT_RUN  
@@ -24,7 +24,7 @@
 ## QUICK START / CURRENT STATE
 
 - **Primary roadmap:** The seven gated workstreams in `docs/intelligent-agent-ecosystem-architecture.md`. This is the approved target architecture and supersedes the earlier Phase 11 readiness audit as the active development roadmap.
-- **Current active workstream:** None. WS1–WS7 and the cross-cutting Integration Readiness & End-to-End Validation are merged. PR #23 merge commit: `e48c7349a73c4830b8d54a5d505e483907799798`; source head: `dae5f5a8f8424aec3406ea7cbe7d104fb392199e`; exact-head CI run #380 (`46095000958`) passed all 12 repository quality gates. This cross-cutting closeout is not WS8.
+- **Current active workstream:** Audit hardening remediation on `fix/audit-defects-1-to-7`; do not merge to `main` without the independent reviewer's sign-off and the user's separate approval. WS1–WS7 and the cross-cutting Integration Readiness & End-to-End Validation are merged. PR #23 merge commit: `e48c7349a73c4830b8d54a5d505e483907799798`; source head: `dae5f5a8f8424aec3406ea7cbe7d104fb392199e`; exact-head CI run #380 (`46095000958`) passed all 12 repository quality gates. This cross-cutting closeout is not WS8.
 - **Architecture decisions:** HIGH event-driven autonomy; bidirectional WhatsApp; proactive proposals triaged by Codex; Codex remains central coordinator; user retains final authority. Full constraints and protocols are in the canonical architecture document.
 - **Existing toolkit inventory:** 13 native skills and 13 portable mirrors (all content hashes match); six native agents and six role briefs; 65 evaluation case specifications; workflow ledger, schemas, tool registry, memory/repository-intelligence documentation, and deterministic quality workflow. These counts describe repository artifacts, not completed behavioral evaluations.
 - **Preservation rule:** Extend existing workflows, handoff/task-graph schemas, tool registry, memory templates, repository-intelligence layer, and evaluation runner. Do not create parallel routers, task engines, handoff contracts, memory stores, or evaluation systems.
@@ -33,9 +33,35 @@
 - **Integration status:** WhatsApp/Twilio/n8n, Graphify runtime, persistent background execution, and live permission enforcement are not verified or installed. Do not start the n8n trial, install tools, or integrate external services without separate explicit approval.
 - **Phase 11 status:** Historical repository-side audit/closeout material remains available. Runtime acceptance remains BLOCKED / NOT_RUN; Phase 11 is not a substitute for the seven-workstream roadmap.
 - **Hard boundary:** Toolkit repository only. No GymSync application, database, production, deployment, or external-service changes.
-- **Immediate next action:** perform a read-only remaining-gaps prioritization and propose the next bounded scope for user approval. Do not invent WS8 or begin implementation until the user approves a defined scope. Keep behavioral/runtime acceptance BLOCKED / NOT_RUN until a trusted Codex runtime is available.
+- **Immediate next action:** finish the seven-finding independent audit remediation, run repository validators and exact-head CI, open a review PR with a finding-to-evidence matrix, and wait for reviewer verification. Do not merge without separate user approval. Keep behavioral/runtime acceptance BLOCKED / NOT_RUN until a trusted Codex runtime is available.
 
 
+
+## Independent QA audit remediation checkpoint — 2026-11-29
+
+- Active branch: `fix/audit-defects-1-to-7`, created from the repository's `main` branch. No remediation changes have been applied directly to `main`.
+- Audit baseline report identified seven findings. Defect 1 was independently rechecked and is already implemented: the agent-result schema declares the WS1 intelligence sections, and `tests/test_agent_intelligence_report_contract.py` already covers valid, invalid, and backward-compatible results. No duplicate schema fields were added.
+- Defect 2: all six native agent TOML files now point to `AGENTS.md` and `docs/agent-intelligence-standard.md` instead of duplicating the shared standard paragraph.
+- Defect 3: all 13 native skill YAML descriptions now include explicit `Use when` activation conditions; all 13 portable mirrors were synchronized from their native sources.
+- Defect 4: canonical portable briefs `agents/repo_explorer.md` and `agents/security_auditor.md` now match native role identifiers. Old `agents/explore.md` and `agents/security.md` remain compatibility pointers. `workflows/registry.md` records the canonical mapping.
+- Defect 5: read-only roles disable supported shell, apps, plugins, and permission-request capabilities. Codex documentation confirms child agents inherit the parent sandbox and cannot override it; therefore parent-session `read-only` remains mandatory. These feature flags are defense-in-depth, not proof of host-level write denial. Runtime enforcement remains NOT_RUN.
+- Defect 6: the WhatsApp approval schema now uses `dependentRequired` so a decision requires `consumed_at`. The repository's custom schema validator now supports that keyword, and a regression test covers both rejection and acceptance.
+- Defect 7: `PROJECT_STATE.md` remains the single canonical live-state pointer; `AUDIT_REPORT.md` now points to it and is explicitly historical. `learning/README.md` defines human review and verification gates, and `tools/validate_learning.py` validates required approval/evidence metadata before promotion.
+- Added `tests/test_audit_hardening_contracts.py` to cover skill triggers/mirror sync, agent prompt pointers, read-only capability restrictions, canonical brief naming, and state/learning governance.
+- Verification status: GitHub file updates are present on the hardening branch. Local pytest, `python tools/validate_agent_contracts.py`, `python tools/sync_skills.py --check`, `python tools/validate_learning.py`, TOML parsing, and exact-head CI have not yet been run in a trusted repository runtime. Do not report these as PASS until CI provides evidence.
+- No merge, deployment, GymSync application/database change, external integration, dependency installation, or repository visibility change was performed.
+- Next action: run the complete repository quality gates on the final hardening head, correct any failures, open the PR for independent review, and wait for reviewer sign-off and separate user merge approval.
+
+## Independent QA hardening PR #25 — 2026-11-29
+
+- Created PR #25: [Hardening: remediate independent QA findings 1–7](https://github.com/kuuriyawep/-gymsync-codex-toolkit/pull/25).
+- Base: `main` at `ae5e7da9f12c4a6b3bde1510a910cd0f74a17dfb`, matching the auditor's stated baseline. Head branch: `fix/audit-defects-1-to-7`; consult live PR metadata for the current head SHA rather than maintaining a duplicate that can become stale.
+- PR currently open, not merged; 46 files changed, 410 additions, 78 deletions. A defect-by-defect remediation matrix and reviewer checklist are in the PR description. A reviewer handoff comment was posted.
+- CI status at handoff: no GitHub Actions workflow runs and no commit statuses were returned for the PR head. Required commands are not claimed as run or passed. Verify workflow configuration/trigger and obtain exact-head CI evidence before sign-off.
+- Independent reviewer sign-off is pending. The PR must not be merged until the auditor verifies the diff and the user separately authorizes merge.
+- Repository metadata currently reports `visibility: public`, conflicting with the user's private-repository intent. No visibility change was made; owner action is required to restore Private.
+- Runtime Codex sandbox enforcement remains NOT_RUN / BLOCKED; capability flags in custom agent files are defense-in-depth only.
+- Next action: independent review of PR #25, establish exact-head CI results, resolve any findings, and separately resolve repository visibility. Keep all runtime-only claims NOT_RUN until trusted Codex runtime evidence exists.
 
 ## PR #23 integration-readiness merge and checkpoint reconciliation — 2026-11-28
 
