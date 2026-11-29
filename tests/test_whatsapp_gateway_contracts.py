@@ -58,15 +58,19 @@ class WhatsAppGatewayContractTests(unittest.TestCase):
         self.assertEqual(APPROVAL["properties"]["issuer"]["const"], "codex")
         self.assertEqual(APPROVAL["properties"]["risk"]["enum"], ["R3", "R4"])
 
-    def test_approval_decision_requires_consumed_at(self):
+    def test_approval_decision_requires_non_null_consumed_at(self):
         payload = valid_approval_request()
         payload["decision"] = "approve"
         errors = validator.validate_instance(payload, APPROVAL)
         self.assertTrue(any("dependentRequired" in error and "consumed_at" in error for error in errors))
 
+        payload["consumed_at"] = None
+        errors = validator.validate_instance(payload, APPROVAL)
+        self.assertTrue(any("expected string" in error for error in errors))
+
         payload["consumed_at"] = "2026-11-29T10:30:00Z"
         errors = validator.validate_instance(payload, APPROVAL)
-        self.assertFalse(any("dependentRequired" in error for error in errors))
+        self.assertFalse(errors)
 
     def test_docs_preserve_codex_and_human_authority(self):
         for phrase in ("Codex remains the single router", "user retains final authority", "never approval", "fail closed"):
