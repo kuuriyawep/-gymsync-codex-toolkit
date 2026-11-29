@@ -118,24 +118,17 @@
       "consumed_at"
     ]
   },
-  "allOf": [
-    {
-      "if": {
-        "required": [
-          "decision"
-        ]
+  "dependentSchemas": {
+    "decision": {
+      "properties": {
+        "consumed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
       },
-      "then": {
-        "properties": {
-          "consumed_at": {
-            "type": "string",
-            "format": "date-time"
-          }
-        },
-        "required": [
-          "consumed_at"
-        ]
-      }
+      "required": [
+        "consumed_at"
+      ]
     }
-  ]
+  }
 }
