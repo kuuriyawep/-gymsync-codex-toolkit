@@ -1,6 +1,6 @@
 ---
 name: verification-gate
-description: Perform the final evidence-based acceptance check for completed work, inspect scope and regressions, and report passed, failed, skipped, and unrun checks accurately.
+description: Use after an implementation or deliverable is ready for acceptance, before reporting it complete or release-ready. Do not use to diagnose unknown defects, implement fixes, or replace focused test design.
 ---
 # Verification Gate
 
