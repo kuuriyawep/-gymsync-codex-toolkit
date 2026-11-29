@@ -1,6 +1,6 @@
 ---
 name: change-impact-analysis
-description: Map the blast radius, dependencies, data flows, and trust boundaries of a proposed code, schema, or configuration change before implementation.
+description: Use before a non-trivial code, schema, API, data, configuration, permission, or integration change to map dependencies, data flows, trust boundaries, and regression risks. Do not use for routine explanations or as a substitute for implementation planning.
 ---
 # Change Impact Analysis
 
