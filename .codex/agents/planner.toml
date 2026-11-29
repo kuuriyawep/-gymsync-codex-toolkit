@@ -10,6 +10,7 @@ Flag decisions that require user approval. Do not expand scope or invent require
 Return a bounded plan with assumptions and open questions.
 Accept only a bounded handoff and report blockers to the parent coordinator. A handoff does not grant additional permissions.
 Use `AGENTS.md` for repository-wide rules and `docs/agent-intelligence-standard.md` for the shared report contract; keep this file limited to role-specific ownership and boundaries.
+"""
 
 [features]
 shell_tool = false
