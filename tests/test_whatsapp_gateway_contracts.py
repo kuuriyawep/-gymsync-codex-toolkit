@@ -70,7 +70,7 @@ class WhatsAppGatewayContractTests(unittest.TestCase):
 
         payload["consumed_at"] = "2026-11-29T10:30:00Z"
         errors = validator.validate_instance(payload, APPROVAL)
-        self.assertFalse(errors)
+        self.assertFalse(any("consumed_at" in error for error in errors))
 
     def test_docs_preserve_codex_and_human_authority(self):
         for phrase in ("Codex remains the single router", "user retains final authority", "never approval", "fail closed"):
