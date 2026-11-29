@@ -35,6 +35,12 @@ jobs:
       - name: Validate project memory
         run: python tools/validate_project_memory.py
 
+      - name: Validate approved learning notes
+        run: python tools/validate_learning.py
+
+      - name: Validate learning inbox candidates
+        run: python tools/validate_learning.py --inbox
+
       - name: Scan repository for secrets
         run: python tools/scan_secrets.py
 
