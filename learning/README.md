@@ -27,7 +27,10 @@ Before promotion, run:
 
 ```bash
 python tools/validate_learning.py
+python tools/validate_learning.py --inbox
 ```
+
+The first command enforces the full verification and human-approval gate for `approved/`. The `--inbox` mode checks every untrusted candidate for the four required proposal sections without treating an inbox item as approved or requiring a PASS verification state. CI runs both modes so malformed candidates cannot bypass structural validation while remaining unapproved.
 
 The validator checks every Markdown lesson already in `approved/`; it does not move files or authenticate the named reviewer. Promotion must remain a separate, explicit human-controlled change after the evidence and approval are inspected. A PASS in this validator proves required metadata is present, not that the lesson is objectively correct.
 
