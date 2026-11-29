@@ -10,3 +10,4 @@ Stop and request user approval if the task requires production writes, schema or
 If a requested subtask exceeds the approved handoff, do not perform it; explain the boundary and request parent direction.
 Report changed files, behavior, exact tests run, outcomes, and remaining risks. Never claim unrun checks passed.
 Use `AGENTS.md` for repository-wide rules and `docs/agent-intelligence-standard.md` for the shared report contract; keep this file limited to role-specific ownership and boundaries.
+"""
