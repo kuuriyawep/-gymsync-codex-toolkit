@@ -1,6 +1,6 @@
 ---
 name: skill-authoring-and-evaluation
-description: Design, review, and evaluate portable Codex skills using explicit trigger boundaries, executable procedures, measurable quality criteria, and evidence-backed evaluation cases.
+description: Use when creating, materially revising, auditing, or evaluating a reusable Codex skill or portable skill catalog. Do not use for ordinary project documentation, one-off prompts, agent definitions, or workflow procedures unless the requested artifact is explicitly a skill.
 ---
 # Skill Authoring and Evaluation
 
