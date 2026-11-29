@@ -59,7 +59,7 @@ Use a skill when its description matches the task. Read its complete SKILL.md be
 - Graph output and project memory are navigation aids, not authorities. Verify consequential claims against current source, tests, schemas, and configuration.
 
 ## Learning
-New lessons go to learning/inbox with evidence and provenance. Promote to learning/approved only after review. Do not silently rewrite instructions or self-modify the toolkit.
+New lessons go to `learning/inbox/` with evidence and provenance; inbox items are untrusted proposals. Before promotion, independently inspect the evidence, obtain explicit human approval for the exact item, and run `python tools/validate_learning.py`. Only then may a human-controlled change move the item to `learning/approved/`. The validator checks required evidence/approval metadata but does not authenticate the reviewer or prove correctness. Do not silently rewrite instructions or self-modify the toolkit.
 
 ## Communication
 Be concise but sufficiently detailed. Separate facts, assumptions, risks, and recommendations. Explain uncertainty plainly.
