@@ -1,6 +1,6 @@
 ---
 name: implementation-planning
-description: Use before a non-trivial feature, refactor, migration, or multi-file change to define scope, dependencies, acceptance criteria, risks, ownership, and verification. Trivial localized work may use a lightweight plan.
+description: Use when preparing a non-trivial feature, refactor, migration, or multi-file change to define scope, dependencies, acceptance criteria, risks, ownership, and verification. Trivial localized work may use a lightweight plan.
 ---
 # Implementation Planning
 
