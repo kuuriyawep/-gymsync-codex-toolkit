@@ -1,6 +1,6 @@
 ---
 name: documentation-and-decisions
-description: Keep project documentation and engineering decision records concise, traceable, and aligned with implemented behavior.
+description: Use when documenting a material engineering decision, architecture or operational change, or correcting documentation that no longer matches verified implementation. Do not use for one-off notes or to describe unverified behavior.
 ---
 # Documentation and Decisions
 
