@@ -14,7 +14,7 @@
 **Canonical architecture:** [Intelligent Agent Ecosystem Architecture](docs/intelligent-agent-ecosystem-architecture.md)  
 **Repository:** `kuuriyawep/-gymsync-codex-toolkit`  
 **Default branch:** `main`  
-**Repository visibility:** GitHub API reported Public on 2026-11-28, conflicting with the user's Private intent; unresolved. Do not change without explicit approval.  
+**Repository visibility:** Private — verified through GitHub repository metadata on 2026-11-29 after the user changed visibility. No visibility change was made by the assistant.  
 **Project owner / final decision authority:** User  
 **Primary coordinator:** Codex  
 **Toolkit runtime status:** Repository-side artifacts exist; live Codex runtime is unavailable to the user, so behavioral/runtime acceptance remains BLOCKED / NOT_RUN  
@@ -2188,3 +2188,19 @@ The next implementation task must be selected as a bounded workstream from the g
 - Manual static review completed; GitHub currently shows no submitted review records or inline review threads. This does not replace or claim completion of the user's external independent audit.
 - Exact-head GitHub Actions run #46076609942 (run number 350): SUCCESS; all 12 quality-gate steps passed on the current head.
 - Next action: wait for the formal audit report, address any substantiated findings within approved scope, rerun exact-head CI after changes, and obtain explicit user approval before merge. Do not start WS3 before WS2 closeout.
+
+
+## Runtime acceptance & security-enforcement readiness checkpoint — 2026-11-29
+
+- User approved a bounded, documentation-only checkpoint update after a read-only runtime capability audit. No runtime installation, dependency change, external integration, permission change, or GymSync application/database change was authorized or performed.
+- Repository visibility is now verified as **Private** through GitHub metadata on 2026-11-29. This supersedes the 2026-11-28 historical observation that the repository was Public; the earlier observation remains in the audit history as a time-stamped record.
+- Baseline CI run #383 (run ID `46160225480`) passed all 12 repository quality gates on the previously verified baseline HEAD `2f797f82b554eebb70fc5c649172f3f3fbeac23b`. This is static/repository evidence only; it does not transfer to this checkpoint commit and does not prove live runtime behavior.
+- Read-only inspection confirmed that runtime discovery, autonomous runtime, workflow ledger, task lease/event schemas, permissions/approval references, tool registry, and Phase 11 acceptance documentation already exist. Extend these sources; do not create parallel registries, workflow engines, approval engines, or memory systems.
+- `tools/discover_codex_runtime.py` discovers local Codex/runtime configuration but does not prove that MCP tools are connected/callable, agents execute, events activate workers, or host permissions are enforced.
+- `tools/workflow_ledger.py` provides state/transition controls, scoped task metadata, restrictive local store permissions, and hash-chained event records. These repository-side controls do not by themselves prove host-enforced filesystem/process isolation or authenticated human approval.
+- Security evidence gaps to test in a trusted Codex runtime: actual denial of unauthorized and out-of-scope writes; authenticated, action-specific user approval; non-escalation of subagent permissions; symlink/path escape resistance; stale/replayed approval/event rejection; and inspection/recovery after partial execution. Approval actor/reference metadata is auditable data, not proof of user identity.
+- Persistent event monitoring, scheduler activation, background worker execution, live multi-agent coordination, host-level permission enforcement, WhatsApp/Twilio/n8n delivery, and Graphify indexing remain **NOT_VERIFIED / NOT_RUN**. Do not describe these as implemented or operational based only on contracts or schemas.
+- Existing `docs/phase-11-codex-runtime-acceptance.md` remains the authoritative runtime acceptance pack. Its runtime cases remain **BLOCKED / NOT_RUN** until a trusted Codex runtime is available; no duplicate acceptance document was created.
+- Readiness disposition: static repository contracts — PRESENT; runtime discovery utility — IMPLEMENTED; behavioral runtime tests — NOT_RUN; host permission enforcement — NOT_VERIFIED; live agent/workflow execution — NOT_RUN; end-to-end runtime acceptance — BLOCKED.
+- Next bounded step: when a trusted Codex runtime is available, execute the existing Phase 11 entry gate first, then the permission/security adversarial cases in a disposable workspace. Do not install tools or begin external integrations without separate explicit approval.
+- Scope confirmation: this checkpoint changed documentation in the toolkit repository only. GymSync, its database, production environment, external services, dependencies, credentials, and permissions were not touched.
