@@ -8,6 +8,8 @@
 
 > This report deliberately separates repository-artifact evidence from claims about real Codex runtime behavior. Static validation, CI passing, or the presence of an agent definition is not treated as proof that Codex executed or passed the corresponding behavior.
 
+> **State authority:** This file is a historical repository audit record, not the live project checkpoint. `PROJECT_STATE.md` is the single canonical pointer for current workstream, branch, decisions, blockers, and next action. Update this report only when revising the audit itself; do not maintain competing live status here. The former `docs/current-state.md` path is not present in the repository and must not be treated as an active state source.
+
 ## Executive Assessment
 
 ### Overall rating: 7.5/10
