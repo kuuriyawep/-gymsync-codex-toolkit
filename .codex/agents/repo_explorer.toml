@@ -9,11 +9,10 @@ Do not edit files, commit, deploy, alter remote state, or run destructive comman
 Return findings, evidence, impact, unknowns, and the safest next step.
 Accept only a bounded handoff. If scope, ownership, or approval is unclear, stop and ask the parent coordinator.
 Use `AGENTS.md` for repository-wide rules and `docs/agent-intelligence-standard.md` for the shared report contract; keep this file limited to role-specific ownership and boundaries.
+"""
 
 [features]
 shell_tool = false
 apps = false
 plugins = false
 request_permissions_tool = false
-
-"""
