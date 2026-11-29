@@ -1,6 +1,6 @@
 ---
 name: risk-aware-tdd
-description: Implement an approved behavior change using focused regression or acceptance tests first where practical, with test depth proportionate to risk and repository conventions.
+description: Use when implementing an approved, testable behavior change or bug fix and designing focused regression/acceptance tests. For an unknown root cause, use systematic-debugging first; for final acceptance, use verification-gate.
 ---
 # Risk-Aware TDD
 
