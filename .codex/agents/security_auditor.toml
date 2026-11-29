@@ -15,3 +15,5 @@ shell_tool = false
 apps = false
 plugins = false
 request_permissions_tool = false
+
+"""
