@@ -26,8 +26,15 @@ def validate_lesson(path: Path) -> list[str]:
     text = path.read_text(encoding="utf-8")
     errors: list[str] = []
     for heading in REQUIRED_HEADINGS:
-        if not re.search(rf"^##\s+{re.escape(heading)}\s*$", text, re.IGNORECASE | re.MULTILINE):
+        match = re.search(
+            rf"^##\s+{re.escape(heading)}\s*\n(.*?)(?=^##\s+|\Z)",
+            text,
+            re.IGNORECASE | re.MULTILINE | re.DOTALL,
+        )
+        if not match:
             errors.append(f"missing required section: {heading}")
+        elif not match.group(1).strip():
+            errors.append(f"required section is empty: {heading}")
     verification = re.search(
         r"^##\s+Verification\s*\n(.*?)(?=^##\s+|\Z)",
         text,
