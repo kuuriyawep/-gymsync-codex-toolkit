@@ -23,6 +23,14 @@ This file is the routing index for detailed procedures. Linked workflow files re
 | Toolkit | Improve toolkit skills, agents, workflows, evals, schemas, or documentation | Select the most relevant workflow above; use this skill for coordination | `skill-authoring-and-evaluation`, plus relevant planning/review/verification skills | `planner`, `implementer`, `reviewer` |
 | Project knowledge | Onboard to a repository, resume work across sessions, map architecture, or maintain evidence-backed project memory | Use the Project Intelligence skill and the relevant feature/research/security workflow | `project-intelligence`, `documentation-and-decisions`, `change-impact-analysis` | `repo_explorer` for read-only discovery; `reviewer` for consequential memory changes |
 
+## Canonical agent brief map
+
+Native Codex role identifiers are defined by the `name` field in `.codex/agents/*.toml`. Portable role briefs use the same identifier as their filename:
+- `repo_explorer`: [`agents/repo_explorer.md`](../agents/repo_explorer.md) ↔ [`.codex/agents/repo_explorer.toml`](../.codex/agents/repo_explorer.toml)
+- `security_auditor`: [`agents/security_auditor.md`](../agents/security_auditor.md) ↔ [`.codex/agents/security_auditor.toml`](../.codex/agents/security_auditor.toml)
+
+Legacy `agents/explore.md` and `agents/security.md` are compatibility pointers only; update the canonical briefs above.
+
 ## Classification rules
 
 1. Follow explicit user intent when clear and safe.
