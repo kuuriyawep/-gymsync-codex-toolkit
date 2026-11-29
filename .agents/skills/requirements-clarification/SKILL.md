@@ -1,6 +1,6 @@
 ---
 name: requirements-clarification
-description: Resolve material ambiguity and define observable acceptance criteria before planning or implementing a change.
+description: Use when material ambiguity, missing behavior rules, unclear ownership, or incomplete acceptance criteria could change scope, risk, or implementation. Do not force clarification when intent is clear and safe assumptions suffice.
 ---
 # Requirements Clarification
 
