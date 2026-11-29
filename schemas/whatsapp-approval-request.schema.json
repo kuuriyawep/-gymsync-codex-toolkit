@@ -117,5 +117,25 @@
     "decision": [
       "consumed_at"
     ]
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "consumed_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "consumed_at"
+        ]
+      }
+    }
+  ]
 }
