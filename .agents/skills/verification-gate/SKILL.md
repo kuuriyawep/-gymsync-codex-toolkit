@@ -1,6 +1,6 @@
 ---
 name: verification-gate
-description: Use after an implementation or deliverable is ready for acceptance, before reporting it complete or release-ready. Do not use to diagnose unknown defects, implement fixes, or replace focused test design.
+description: Use when an implementation or deliverable is ready for acceptance, before reporting it complete or release-ready. Do not use to diagnose unknown defects, implement fixes, or replace focused test design.
 ---
 # Verification Gate
 
