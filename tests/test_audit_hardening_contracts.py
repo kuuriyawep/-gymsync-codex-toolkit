@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 import tomllib
@@ -24,6 +25,12 @@ SKILL_NAMES = (
 )
 AGENT_NAMES = ("implementer", "planner", "repo_explorer", "reviewer", "security_auditor", "test_engineer")
 READ_ONLY_AGENTS = ("planner", "repo_explorer", "reviewer", "security_auditor")
+
+LEARNING_SPEC = importlib.util.spec_from_file_location("validate_learning", ROOT / "tools" / "validate_learning.py")
+assert LEARNING_SPEC and LEARNING_SPEC.loader
+learning_validator = importlib.util.module_from_spec(LEARNING_SPEC)
+LEARNING_SPEC.loader.exec_module(learning_validator)
+
 
 
 class AuditHardeningContractTests(unittest.TestCase):
@@ -72,6 +79,38 @@ class AuditHardeningContractTests(unittest.TestCase):
                 self.assertIn(f".codex/agents/{role}.toml", brief)
         self.assertIn("agents/repo_explorer.md", (ROOT / "agents" / "explore.md").read_text(encoding="utf-8"))
         self.assertIn("agents/security_auditor.md", (ROOT / "agents" / "security.md").read_text(encoding="utf-8"))
+
+    def test_learning_promotion_validator_requires_verification_and_human_approval(self):
+        import tempfile
+
+        valid = """# Example lesson
+## Context
+Observed repeatable failure.
+## Evidence
+- tests/test_example.py
+## Proposed reusable lesson
+Check the invariant before promotion.
+## Scope and limitations
+Applies to this repository only.
+## Verification
+- Status: PASS
+- Check: python -m unittest tests.test_example
+- Evidence: CI run 123
+- Environment: Python 3.12
+## Approval
+- Reviewed by: independent reviewer
+- Approved by: repository owner
+- Approved on: 2026-11-29
+- Rationale: Evidence is reproducible and the lesson is safe.
+"""
+        invalid = valid.replace("- Status: PASS", "- Status: NOT_RUN")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "lesson.md"
+            path.write_text(valid, encoding="utf-8")
+            self.assertEqual(learning_validator.validate_lesson(path), [])
+            path.write_text(invalid, encoding="utf-8")
+            errors = learning_validator.validate_lesson(path)
+            self.assertTrue(any("must be PASS" in error for error in errors))
 
     def test_canonical_state_and_learning_promotion_gates_are_documented(self):
         state = (ROOT / "PROJECT_STATE.md").read_text(encoding="utf-8")
