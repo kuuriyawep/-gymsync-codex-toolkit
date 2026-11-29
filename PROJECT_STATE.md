@@ -14,7 +14,7 @@
 **Canonical architecture:** [Intelligent Agent Ecosystem Architecture](docs/intelligent-agent-ecosystem-architecture.md)  
 **Repository:** `kuuriyawep/-gymsync-codex-toolkit`  
 **Default branch:** `main`  
-**Repository visibility:** Private — verified through GitHub repository metadata on 2026-11-29 after the user changed visibility. No visibility change was made by the assistant.  
+**Repository visibility:** Public — current GitHub repository metadata reports `visibility: public` on 2026-11-29. This conflicts with the user's private-repository intent recorded earlier. No visibility change was made by the assistant; explicit owner action is required.  
 **Project owner / final decision authority:** User  
 **Primary coordinator:** Codex  
 **Toolkit runtime status:** Repository-side artifacts exist; live Codex runtime is unavailable to the user, so behavioral/runtime acceptance remains BLOCKED / NOT_RUN  
@@ -51,6 +51,17 @@
 - Verification status: GitHub file updates are present on the hardening branch. Local pytest, `python tools/validate_agent_contracts.py`, `python tools/sync_skills.py --check`, `python tools/validate_learning.py`, TOML parsing, and exact-head CI have not yet been run in a trusted repository runtime. Do not report these as PASS until CI provides evidence.
 - No merge, deployment, GymSync application/database change, external integration, dependency installation, or repository visibility change was performed.
 - Next action: run the complete repository quality gates on the final hardening head, correct any failures, open the PR for independent review, and wait for reviewer sign-off and separate user merge approval.
+
+## Independent QA hardening PR #25 — 2026-11-29
+
+- Created PR #25: [Hardening: remediate independent QA findings 1–7](https://github.com/kuuriyawep/-gymsync-codex-toolkit/pull/25).
+- Base: `main` at `ae5e7da9f12c4a6b3bde1510a910cd0f74a17dfb`, matching the auditor's stated baseline. Head branch: `fix/audit-defects-1-to-7`; PR head SHA: `d273d508f57b24c12611463d52ff6b8b3d0b632e`.
+- PR currently open, not merged; 46 files changed, 410 additions, 78 deletions. A defect-by-defect remediation matrix and reviewer checklist are in the PR description. A reviewer handoff comment was posted.
+- CI status at handoff: no GitHub Actions workflow runs and no commit statuses were returned for the PR head. Required commands are not claimed as run or passed. Verify workflow configuration/trigger and obtain exact-head CI evidence before sign-off.
+- Independent reviewer sign-off is pending. The PR must not be merged until the auditor verifies the diff and the user separately authorizes merge.
+- Repository metadata currently reports `visibility: public`, conflicting with the user's private-repository intent. No visibility change was made; owner action is required to restore Private.
+- Runtime Codex sandbox enforcement remains NOT_RUN / BLOCKED; capability flags in custom agent files are defense-in-depth only.
+- Next action: independent review of PR #25, establish exact-head CI results, resolve any findings, and separately resolve repository visibility. Keep all runtime-only claims NOT_RUN until trusted Codex runtime evidence exists.
 
 ## PR #23 integration-readiness merge and checkpoint reconciliation — 2026-11-28
 
