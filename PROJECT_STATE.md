@@ -55,7 +55,7 @@
 ## Independent QA hardening PR #25 — 2026-11-29
 
 - Created PR #25: [Hardening: remediate independent QA findings 1–7](https://github.com/kuuriyawep/-gymsync-codex-toolkit/pull/25).
-- Base: `main` at `ae5e7da9f12c4a6b3bde1510a910cd0f74a17dfb`, matching the auditor's stated baseline. Head branch: `fix/audit-defects-1-to-7`; PR head SHA: `d273d508f57b24c12611463d52ff6b8b3d0b632e`.
+- Base: `main` at `ae5e7da9f12c4a6b3bde1510a910cd0f74a17dfb`, matching the auditor's stated baseline. Head branch: `fix/audit-defects-1-to-7`; consult live PR metadata for the current head SHA rather than maintaining a duplicate that can become stale.
 - PR currently open, not merged; 46 files changed, 410 additions, 78 deletions. A defect-by-defect remediation matrix and reviewer checklist are in the PR description. A reviewer handoff comment was posted.
 - CI status at handoff: no GitHub Actions workflow runs and no commit statuses were returned for the PR head. Required commands are not claimed as run or passed. Verify workflow configuration/trigger and obtain exact-head CI evidence before sign-off.
 - Independent reviewer sign-off is pending. The PR must not be merged until the auditor verifies the diff and the user separately authorizes merge.
