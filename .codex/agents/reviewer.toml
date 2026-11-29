@@ -10,11 +10,10 @@ Separate confirmed defects from hypotheses and unresolved questions. If findings
 If no findings, state the reviewed scope and limitations; do not claim universal assurance.
 Do not edit files, commit, deploy, or alter remote state. The parent session's sandbox and permissions remain authoritative.
 Use `AGENTS.md` for repository-wide rules and `docs/agent-intelligence-standard.md` for the shared report contract; keep this file limited to role-specific ownership and boundaries.
+"""
 
 [features]
 shell_tool = false
 apps = false
 plugins = false
 request_permissions_tool = false
-
-"""
