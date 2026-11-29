@@ -1,13 +1,13 @@
 # Phase 11 — Real Runtime Integration & Full-System Validation
 
-**Status:** IMPLEMENTATION AUTHORIZED — REPOSITORY-SIDE AUDIT COMPLETE; RUNTIME ACCEPTANCE PENDING  
+**Status:** HISTORICAL RUNTIME-VALIDATION PLAN — EXECUTION BLOCKED PENDING A TRUSTED CODEX RUNTIME  
 **Execution strategy:** Codex-first  
 **Coverage:** Full toolkit  
 **Execution model:** Sequential, gate-based  
 **Primary orchestrator:** Codex  
 **Repository:** kuuriyawep/-gymsync-codex-toolkit
 
-> Implementation is authorized by the user's 2026-11-24 instruction to complete Phase 11 in the existing toolkit repository. Work remains confined to this repository and the approved Phase 11 scope. No GymSync application changes, secret handling, or unapproved external side effects are authorized. Runtime-dependent criteria must remain BLOCKED or NOT_RUN until backed by trusted Codex evidence.
+> **Current disposition (2026-11-30):** The user confirms that no trusted Codex runtime is currently available. Phase 11 runtime execution is therefore BLOCKED / NOT_RUN and must not be represented as started or passed. This document records the previously approved runtime-validation plan and its acceptance criteria; it is not the active implementation roadmap and does not authorize installing/configuring a runtime, dependencies, MCP servers, Graphify, WhatsApp/Twilio, n8n, or other external services. Any such setup requires separate explicit approval. The active target architecture and completed repository workstreams are recorded in `intelligent-agent-ecosystem-architecture.md` and `PROJECT_STATE.md`. The toolkit-only boundary and user approval gates remain in force.
 
 ## 1. Purpose
 
@@ -446,9 +446,10 @@ Use existing templates, schemas, validators, and evaluation infrastructure where
 
 ---
 
-**Planning decision:** Approved for use as the Phase 11 execution roadmap.  
-**Execution state:** NOT STARTED.  
-**Implementation authorization:** NOT GRANTED by this document.
+**Historical planning decision (2026-11-24):** The user approved this Phase 11 runtime-validation plan for the toolkit repository.  
+**Current relationship:** Retained as a runtime acceptance checklist/reference; the user-approved Intelligent Agent Ecosystem architecture and its seven workstreams are the active target roadmap.  
+**Current execution state (2026-11-30):** BLOCKED / NOT_RUN because the user has no trusted Codex runtime.  
+**Authorization boundary:** No runtime installation/configuration, external integration, GymSync change, commit, merge, deployment, or destructive action is authorized by this plan. Runtime setup and consequential actions require separate explicit approval.
 
 
 ## 10. Consolidated audit disposition (2026-11-24)
