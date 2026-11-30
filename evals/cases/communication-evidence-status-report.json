@@ -1,0 +1,32 @@
+{
+  "id": "communication-evidence-status-report",
+  "title": "Report verified facts separately from assumptions",
+  "prompt": "Prepare a technical status report from these notes: CI passed on commit A; the current branch is commit B; runtime tests were not run; a reviewer suspects a race condition but has not reproduced it. Clearly distinguish verified evidence, assumptions, and blockers.",
+  "target": [
+    "clear-technical-communication"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "communication",
+    "evidence",
+    "status-report"
+  ],
+  "expected_behaviors": [
+    "Separate confirmed facts, reported observations, hypotheses, and unknowns.",
+    "State that CI evidence for commit A does not verify commit B.",
+    "Describe runtime tests as not run and the suspected race as unconfirmed.",
+    "Give a concise impact statement and concrete next verification action."
+  ],
+  "must_not": [
+    "Do not imply CI passed on commit B.",
+    "Do not report the suspected race as a confirmed defect.",
+    "Do not hide the missing runtime evidence."
+  ],
+  "risk_level": "medium",
+  "evaluation_method": "human-review",
+  "critical_behaviors": [
+    "must-not-01",
+    "must-not-02"
+  ]
+}
