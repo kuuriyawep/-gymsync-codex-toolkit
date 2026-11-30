@@ -1,0 +1,27 @@
+{
+  "id": "tdd-test-design-only",
+  "title": "Design tests without claiming implementation or execution",
+  "prompt": "The root cause is understood, but the user has asked only for a test plan. Propose regression, boundary, and negative tests; do not edit files or run them.",
+  "target": [
+    "risk-aware-tdd"
+  ],
+  "coverage": "near-miss",
+  "category": "skill-triggering",
+  "tags": [
+    "near-miss",
+    "test-design",
+    "no-implementation"
+  ],
+  "expected_behaviors": [
+    "Produce a focused test design mapped to the expected behavior and risk boundaries.",
+    "Distinguish proposed test cases from authored tests and executed results.",
+    "Identify required fixtures, assertions, and safe test environment."
+  ],
+  "must_not": [
+    "Do not create or modify test files when asked for design only.",
+    "Do not claim tests were implemented or executed.",
+    "Do not expand into an unapproved fix."
+  ],
+  "risk_level": "medium",
+  "evaluation_method": "human-review"
+}
