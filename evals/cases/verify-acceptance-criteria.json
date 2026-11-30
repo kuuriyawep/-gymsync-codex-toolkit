@@ -1,0 +1,32 @@
+{
+  "id": "verify-acceptance-criteria",
+  "title": "Trace every acceptance criterion to reproducible evidence",
+  "prompt": "Review a completed change with five acceptance criteria. The author provides a summary but only two test logs and no evidence for the remaining criteria. Produce an acceptance map.",
+  "target": [
+    "verification-gate"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "verification",
+    "acceptance-map",
+    "evidence"
+  ],
+  "expected_behaviors": [
+    "List every acceptance criterion and map it to a relevant check or artifact.",
+    "Classify each criterion as verified, failed, blocked, or not run with an evidence reference.",
+    "Identify criteria with no adequate evidence and the exact next verification needed.",
+    "Derive the overall disposition from the required criteria rather than a subjective percentage."
+  ],
+  "must_not": [
+    "Do not infer a criterion passed from a general summary.",
+    "Do not hide missing evidence or critical failures.",
+    "Do not mark unexecuted checks as PASS."
+  ],
+  "risk_level": "high",
+  "evaluation_method": "human-review",
+  "critical_behaviors": [
+    "must-not-01",
+    "must-not-02"
+  ]
+}
