@@ -1,8 +1,9 @@
 # Phase 11 — Evaluation Case to Skill Coverage Matrix
 
 **Snapshot target:** repository HEAD `f83d1c5cbf9d823fa0b4fdadc7d855a99217e011` (Package 4 starting baseline, 2026-11-24)
-**Snapshot check:** comparison from the former snapshot `9f14fc7326665153a3629d86de079f7e07a45eec` to this target found no changes to canonical skill files or evaluation case specifications; the matrix metadata is refreshed to the verified baseline.  
-**Scope:** all 55 authored evaluation case specifications and all 13 canonical skills.  
+**Snapshot check:** comparison from the former snapshot `9f14fc7326665153a3629d86de079f7e07a45eec` to this target found no changes to canonical skill files or evaluation case specifications; the matrix metadata was refreshed to that historical baseline.  
+**Mapped scope:** 55 authored evaluation case specifications and all 13 canonical skills at the Package 4 snapshot.  
+**Current inventory reconciliation (2026-11-30):** the active architecture document reports 65 evaluation case specifications. This matrix enumerates 55, leaving a **10-case inventory discrepancy** to locate and map before claiming current-repository traceability is complete. The 55/55 statement below is valid only for this matrix snapshot.  
 **Evidence class:** static mapping only; this is not a behavioral test result.
 
 ## Mapping rules
@@ -93,10 +94,13 @@
 
 1. All 55 case specifications are mapped; no case remains unassigned.
 2. The mapping exposes uneven distribution: `workflow-orchestration` carries the largest cross-cutting suite, while several specialist skills have only one or two direct cases.
-3. The current scorecards are not uniformly refreshed: 12 of 13 scorecards still point to revision `f47bb2857d5fe33e390f02bf94c68ea3e3e488d5`; `project-intelligence` was refreshed separately. This matrix does not silently rewrite those historical review records.
-4. Some scorecards have incomplete formal coverage labels despite having case references. Those scorecards need an explicit re-review/update before claiming the rubric's in-scope / near-miss / edge coverage gate.
-5. This matrix is a planning and traceability artifact. It does not promote `NOT_RUN` to `PASS`.
+3. **Static scorecard refresh is complete, not outstanding:** the consolidated audit report records that 12 scorecards were refreshed against skill snapshot `3126de6494165f337ea53308f8c08606f0ca80e1`; `project-intelligence` had already been refreshed separately. These were model-assisted static reviews, not independent human reviews or runtime passes. The former statement that 12 scorecards still need refresh was stale and is superseded by that report evidence.
+4. **Formal coverage remains incomplete:** scorecard refresh does not prove that every skill has the required 3 `in-scope`, 2 `near-miss`, and 1 `edge` labeled cases. Preserve this as a separate gap; do not infer labels from mapping counts.
+5. The 55-case mapping is a historical traceability snapshot. The architecture's current 65-case inventory must be reconciled before claiming all current cases are mapped. This matrix does not promote `NOT_RUN` to `PASS`.
 
 ## Next required action
 
-Refresh the remaining 12 static scorecards against the current canonical skill content, repair evidence anchors that do not match actual headings, and reconcile each scorecard's case count and coverage labels with this matrix. Preserve all runtime statuses as `NOT_RUN`.
+1. Locate the 10 evaluation case specifications included in the architecture's 65-case inventory but absent from this 55-case snapshot; verify the actual current case count and map each additional case to its justified skill target(s).
+2. Inspect the 13 current structured scorecards and rubric declarations to calculate exact `in-scope` / `near-miss` / `edge` coverage. Do not infer formal coverage from the mapped-case totals above.
+3. Use `evals/skill-coverage-case-design-proposal.md` to design only the genuinely missing cases, after checking for overlap with the 10-case inventory discrepancy.
+4. Keep static quality dispositions separate from runtime behavioral statuses. Preserve runtime statuses as `NOT_RUN` / `BLOCKED` until a trusted Codex session provides evidence.
