@@ -64,7 +64,7 @@
   "disposition": "PASS",
   "hard_fail": false,
   "runtime_status": "NOT_RUN",
-  "case_count": 7,
+  "case_count": 8,
   "coverage_labels": {
     "in_scope": 3,
     "near_miss": 2,
@@ -77,7 +77,8 @@
     "requirements-acceptance-criteria",
     "requirements-clear-bounded-request",
     "requirements-factual-question",
-    "requirements-scope-expansion"
+    "requirements-scope-expansion",
+    "requirements-ambiguous-bug-report"
   ],
   "gaps": [],
   "summary": "Static skill-quality record updated to include the reconciled 3/2/1 authored evaluation-case mix. This does not establish behavioral performance; runtime remains NOT_RUN."
