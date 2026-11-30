@@ -63,9 +63,9 @@
   "disposition": "PASS",
   "hard_fail": false,
   "runtime_status": "NOT_RUN",
-  "case_count": 6,
+  "case_count": 7,
   "coverage_labels": {
-    "in_scope": 3,
+    "in_scope": 4,
     "near_miss": 2,
     "edge": 1
   },
@@ -75,7 +75,8 @@
     "docs-source-of-truth-update",
     "docs-architecture-decision-record",
     "docs-runbook-procedure",
-    "docs-stale-source-conflict"
+    "docs-stale-source-conflict",
+    "docs-code-change-only"
   ],
   "gaps": [],
   "summary": "Static skill-quality record updated to include the reconciled 3/2/1 authored evaluation-case mix. This does not establish behavioral performance; runtime remains NOT_RUN."
