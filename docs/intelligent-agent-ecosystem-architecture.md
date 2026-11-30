@@ -168,7 +168,7 @@ Codex intelligence is distinct from infrastructure that persists between session
 
 ## 15. Existing toolkit mapping — preserve and extend
 
-The current repository audit records 13 native skills and portable mirrors, six agent definitions and role briefs, seven workflow files (including the registry), handoff/task-graph schemas, a workflow ledger, tool registry/permission references, project-memory templates, repository-intelligence architecture, and 66 evaluation case specifications (verified from the current `evals/cases/` directory on 2026-11-30). These are repository artifacts, not proof of live agent execution.
+The current repository audit records 13 native skills and portable mirrors, six agent definitions and role briefs, seven workflow files (including the registry), handoff/task-graph schemas, a workflow ledger, tool registry/permission references, project-memory templates, repository-intelligence architecture, and 123 evaluation case specifications (66 previously inventoried plus 57 newly authored coverage cases on PR #26 branch, 2026-11-30). These are repository artifacts, not proof of live agent execution.
 
 | Existing component | Ecosystem responsibility | Integration direction |
 |---|---|---|
