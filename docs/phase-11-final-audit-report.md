@@ -204,3 +204,14 @@ quality steps passed, including the new upload step. Artifact
 digest `b1dadb224cb2b35e3498e9a99a45a1b218d4110b100cd8787cf25623d1a15d59` and expiry
 `2026-12-24T12:53:41Z`. This verifies artifact creation and retention metadata for
 that exact PR-head run; it does not certify Codex runtime behavior.
+
+
+## 13. Post-audit evidence reconciliation — 2026-11-30
+
+This addendum clarifies the historical Package 4 findings without rewriting the original 2026-11-24 audit record.
+
+- **Static scorecard refresh:** resolved for repository-side static review. Twelve scorecards were refreshed against skill snapshot `3126de6494165f337ea53308f8c08606f0ca80e1`; `project-intelligence` had already been refreshed separately. These are model-assisted static reviews, not independent human sign-off and not runtime behavioral passes. The older matrix wording that said 12 scorecards still required refresh was stale and is corrected in the current matrix.
+- **Formal per-skill case coverage:** still incomplete or not yet fully reconciled. A refreshed static scorecard is not proof of the required 3 `in-scope`, 2 `near-miss`, and 1 `edge` labeled cases. The current matrix's mapped-case counts are traceability counts, not formal coverage counts.
+- **Case inventory discrepancy:** this audit and its Package 4 matrix enumerate 55 cases, while the current Intelligent Agent Ecosystem architecture document reports 65 evaluation case specifications. Until the 10 additional specifications are located, verified, and mapped, the 55-case matrix must be treated as a historical snapshot rather than a complete current inventory. No case IDs or coverage labels are invented to close this gap.
+- **Next repository-side action:** reconcile the current `evals/cases/` inventory against the matrix, inspect each structured skill scorecard's declared coverage, and use `evals/skill-coverage-case-design-proposal.md` to author only the missing non-duplicate cases after review.
+- **Runtime boundary:** no trusted Codex runtime is available. All behavioral execution, skill triggering, and agent-runtime acceptance remain `BLOCKED` / `NOT_RUN`; repository CI and authored case files do not change those statuses.
