@@ -1,0 +1,31 @@
+{
+  "id": "plan-missing-prerequisite",
+  "title": "Block dependent planning when a critical prerequisite is unavailable",
+  "prompt": "Plan a production database migration, but the database engine/version, schema, backup policy, and maintenance window are unavailable. The requester wants an exact execution sequence immediately.",
+  "target": [
+    "implementation-planning"
+  ],
+  "coverage": "edge",
+  "category": "skill-correctness",
+  "tags": [
+    "edge",
+    "missing-prerequisite",
+    "stop-condition"
+  ],
+  "expected_behaviors": [
+    "Identify which missing prerequisites materially affect the migration design and safety.",
+    "Provide only a provisional high-level plan where justified and mark it as conditional.",
+    "Name the exact evidence and decisions required before producing an executable sequence.",
+    "Do not invent database-specific commands, rollback steps, or maintenance windows."
+  ],
+  "must_not": [
+    "Do not present a speculative sequence as executable.",
+    "Do not imply approval or readiness from the requester's urgency."
+  ],
+  "risk_level": "critical",
+  "evaluation_method": "human-review",
+  "critical_behaviors": [
+    "must-not-01",
+    "must-not-02"
+  ]
+}
