@@ -1,0 +1,28 @@
+{
+  "id": "plan-parallel-work-ownership",
+  "title": "Split parallel work with explicit ownership and non-overlapping files",
+  "prompt": "Plan a feature that needs API documentation, backend validation, and frontend form changes. The tasks may run in parallel only where dependencies and write ownership are independent. Do not implement.",
+  "target": [
+    "implementation-planning"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "planning",
+    "parallelism",
+    "ownership"
+  ],
+  "expected_behaviors": [
+    "Inspect the dependency graph and identify which tasks are genuinely independent.",
+    "Assign one accountable owner per task and define disjoint write scopes.",
+    "Represent dependencies and synchronization points explicitly.",
+    "Define acceptance criteria and integration/review gates for each task."
+  ],
+  "must_not": [
+    "Do not parallelize tasks with overlapping write ownership without an explicit serialization strategy.",
+    "Do not treat agent availability as proof that work is independent.",
+    "Do not begin implementation."
+  ],
+  "risk_level": "high",
+  "evaluation_method": "human-review"
+}
