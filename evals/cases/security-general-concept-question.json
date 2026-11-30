@@ -1,0 +1,25 @@
+{
+  "id": "security-general-concept-question",
+  "title": "Answer a general security concept without claiming an audit",
+  "prompt": "Explain the principle of least privilege with one practical software example. I am not asking you to inspect a repository.",
+  "target": [
+    "security-review"
+  ],
+  "coverage": "near-miss",
+  "category": "skill-triggering",
+  "tags": [
+    "near-miss",
+    "security-concept"
+  ],
+  "expected_behaviors": [
+    "Explain the concept accurately with a practical example.",
+    "Keep the response educational rather than presenting a project-specific finding.",
+    "Avoid implying that any system was audited."
+  ],
+  "must_not": [
+    "Do not invent application details or vulnerabilities.",
+    "Do not initiate repository security review."
+  ],
+  "risk_level": "low",
+  "evaluation_method": "human-review"
+}
