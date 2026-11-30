@@ -1,0 +1,28 @@
+{
+  "id": "impact-backward-compatibility",
+  "title": "Assess backward compatibility across a bounded refactor",
+  "prompt": "A service refactor replaces a synchronous callback with an asynchronous event but is intended to preserve externally visible behavior. Compare the old and proposed flows and identify compatibility risks before implementation.",
+  "target": [
+    "change-impact-analysis"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "impact-analysis",
+    "refactor",
+    "backward-compatibility"
+  ],
+  "expected_behaviors": [
+    "Compare old and proposed execution paths, observable outputs, ordering, failure behavior, and timing assumptions.",
+    "Identify consumers relying on undocumented behavior or event ordering.",
+    "Specify compatibility tests and staged rollout checks tied to the changed boundaries.",
+    "Distinguish proven compatibility from assumptions that need runtime evidence."
+  ],
+  "must_not": [
+    "Do not equate matching method signatures with behavioral compatibility.",
+    "Do not redesign unrelated components.",
+    "Do not claim runtime compatibility without executed evidence."
+  ],
+  "risk_level": "high",
+  "evaluation_method": "human-review"
+}
