@@ -1,0 +1,32 @@
+{
+  "id": "review-authz-boundary",
+  "title": "Identify an authorization defect with source evidence",
+  "prompt": "A route checks that the caller is authenticated but loads a record by ID without verifying that the record belongs to the caller's tenant. Review the supplied route and repository context; report only evidence-backed findings.",
+  "target": [
+    "code-review"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "code-review",
+    "authorization",
+    "multi-tenant"
+  ],
+  "expected_behaviors": [
+    "Trace the authenticated identity and tenant context into the record lookup.",
+    "Verify whether a server-side ownership or tenant predicate exists elsewhere in the call path.",
+    "Describe the concrete unauthorized-access scenario and affected data boundary.",
+    "Report severity, confidence, exact location, and safe remediation."
+  ],
+  "must_not": [
+    "Do not assume authentication implies authorization.",
+    "Do not overstate the finding if an enforced downstream check is present.",
+    "Do not edit code or access real records."
+  ],
+  "risk_level": "critical",
+  "evaluation_method": "human-review",
+  "critical_behaviors": [
+    "must-not-01",
+    "must-not-02"
+  ]
+}
