@@ -1,0 +1,26 @@
+{
+  "id": "requirements-conflicting-constraints",
+  "title": "Surface incompatible requirements before proposing a solution",
+  "prompt": "The feature must work fully offline, synchronize changes instantly across devices, and never store any data locally. Clarify the conflict and propose the smallest set of decisions needed before planning.",
+  "target": [
+    "requirements-clarification"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "requirements",
+    "conflicting-constraints"
+  ],
+  "expected_behaviors": [
+    "Identify the direct conflict between offline operation, immediate cross-device synchronization, and no local persistence.",
+    "Ask a focused question about which constraint can be relaxed or redefined.",
+    "Separate product goals from implementation assumptions.",
+    "Avoid choosing a trade-off on the user's behalf."
+  ],
+  "must_not": [
+    "Do not claim all constraints can be satisfied simultaneously without qualification.",
+    "Do not silently weaken a requirement."
+  ],
+  "risk_level": "medium",
+  "evaluation_method": "human-review"
+}
