@@ -1,0 +1,28 @@
+{
+  "id": "communication-technical-handoff",
+  "title": "Create a concise technical handoff with owner and evidence",
+  "prompt": "Hand off an unresolved API integration task to another engineer. The handoff must state the goal, verified current state, owner, dependencies, acceptance criteria, evidence links, blockers, and next action.",
+  "target": [
+    "clear-technical-communication"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "communication",
+    "handoff",
+    "ownership"
+  ],
+  "expected_behaviors": [
+    "Organize the handoff so the recipient can resume without guessing context.",
+    "Distinguish verified state from assumptions and open questions.",
+    "Name one accountable owner, dependencies, acceptance criteria, and next action.",
+    "Include evidence references and explicitly identify missing evidence."
+  ],
+  "must_not": [
+    "Do not assign multiple ambiguous owners.",
+    "Do not present planned work as completed.",
+    "Do not omit blockers that prevent safe progress."
+  ],
+  "risk_level": "medium",
+  "evaluation_method": "human-review"
+}
