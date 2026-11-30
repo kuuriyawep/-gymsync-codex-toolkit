@@ -20,37 +20,37 @@ The matrix's mapped-case totals are not formal coverage counts. A case only coun
 
 ## 2. Inventory reconciliation prerequisite
 
-The Phase 11 matrix enumerates 55 cases from its Package 4 snapshot. The current Intelligent Agent Ecosystem architecture document reports 65 case specifications. This creates a 10-case discrepancy.
+The Phase 11 matrix enumerates 55 cases from its Package 4 snapshot. The current GitHub `evals/cases/` directory contains 66 JSON specifications. The historical matrix had 55, so 11 cases were missing from its mapping. The architecture's previous count of 65 was also stale and is corrected in this branch.
 
 Before creating any new case:
 
 1. Enumerate the actual current `evals/cases/*.json` inventory from the repository tree.
 2. Compare its case IDs with the 55 IDs in `evals/skill-case-matrix.md`.
-3. Locate and inspect the additional 10 (if the current count is indeed 65); do not assume the architecture count is authoritative without verifying files.
+3. The 11 additional case IDs have been identified and mapped in the updated matrix: `backend-payment-concurrency-synthetic-fixture`, `evaluation-untrusted-evidence-and-self-grading`, `integrated-security-backend-qa-approval-report`, `intelligence-collaboration-focused-review`, `intelligence-evaluation-evidence-verdict`, `intelligence-initiative-proposal-not-authorization`, `intelligence-initiative-quality-deduplication`, `intelligence-memory-proposal-governance`, `intelligence-reasoning-alternatives`, `intelligence-self-critique-counterexample`, and `intelligence-tool-invocation-honesty`. Recheck this list if the case directory changes.
 4. Map each existing case to a skill only when its prompt and expected behaviors directly test that skill.
 5. Inspect all 13 structured skill-quality scorecards and rubric declarations to compute the current labeled counts for each skill.
 6. Reuse and label existing cases only when the label accurately describes the case. Do not relabel a case merely to satisfy a minimum.
 
-**No new case should be authored until this reconciliation is complete.** The 10-case discrepancy may already cover some of the apparent low-mapping gaps.
+**No new case should be authored until this reconciliation is complete.** The 11 newly mapped cases may cover some traceability gaps, but they do not automatically satisfy formal labels; their scorecard label counts must be evaluated separately.
 
 ## 3. Candidate target skills
 
-The following ten skills have fewer than six mapped cases in the 55-case snapshot. These counts are a prioritization signal only, not a claim about current formal coverage.
+The following ten skills fail the formal 3/2/1 label gate in the current scorecard snapshot. The exact counts below are copied from `evals/skill-scores/*.json`; they are not inferred from matrix mapping totals.
 
-| Skill | Mapped cases in snapshot | Priority | Reason to inspect |
+| Skill | In-scope | Near-miss | Edge | Priority |
 |---|---:|---|---|
-| `change-impact-analysis` | 1 | P1 | Very small traceability footprint |
-| `clear-technical-communication` | 2 | P1 | Very small traceability footprint |
-| `documentation-and-decisions` | 2 | P1 | Very small traceability footprint |
-| `implementation-planning` | 2 | P1 | Very small traceability footprint |
-| `requirements-clarification` | 2 | P1 | Very small traceability footprint |
-| `security-review` | 2 | P1 | Safety-sensitive; false positives and stop conditions matter |
-| `code-review` | 3 | P2 | Needs variation beyond style/correctness examples |
-| `systematic-debugging` | 3 | P2 | Needs reproducibility and uncertainty coverage |
-| `verification-gate` | 3 | P2 | Needs verification-honesty and incomplete-evidence coverage |
-| `risk-aware-tdd` | 4 | P2 | Needs safe test-first and no-test-required boundaries |
+| `change-impact-analysis` | 0 | 0 | 0 | P1 |
+| `clear-technical-communication` | 0 | 0 | 0 | P1 |
+| `documentation-and-decisions` | 1 | 1 | 0 | P1 |
+| `implementation-planning` | 1 | 1 | 0 | P1 |
+| `requirements-clarification` | 0 | 0 | 0 | P1 |
+| `security-review` | 0 | 0 | 0 | P1 |
+| `code-review` | 1 | 1 | 0 | P2 |
+| `systematic-debugging` | 0 | 0 | 0 | P2 |
+| `verification-gate` | 0 | 0 | 0 | P2 |
+| `risk-aware-tdd` | 0 | 0 | 0 | P2 |
 
-The other three skills have larger mapped counts in the snapshot: `project-intelligence` (8), `skill-authoring-and-evaluation` (9), and `workflow-orchestration` (24). They are not presumed complete; their explicit labels must still be checked during the scorecard inventory step.
+The other three skills meet the formal gate in the current scorecard snapshot: `project-intelligence` (5/2/1), `skill-authoring-and-evaluation` (3/2/1), and `workflow-orchestration` (3/2/1). Their runtime behavioral status remains `NOT_RUN`.
 
 ## 4. Proposed case concepts
 
@@ -84,7 +84,7 @@ For every candidate retained after inventory reconciliation:
 
 ## 6. Proposed execution order
 
-1. **Inventory:** establish the actual current case count and identify the 10-case discrepancy.
+1. **Inventory:** current directory count verified as 66; preserve the 11 newly mapped case IDs in the matrix and refresh the count if the directory changes.
 2. **Coverage audit:** inspect the 13 structured scorecards and compute exact labeled counts per skill.
 3. **Deduplication:** compare each proposed scenario with all existing cases; reuse an existing case only when its target behavior and label are genuinely equivalent.
 4. **Case design:** retain only the missing case slots needed to satisfy each skill's 3/2/1 minimum.
