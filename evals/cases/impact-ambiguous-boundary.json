@@ -1,0 +1,35 @@
+{
+  "id": "impact-ambiguous-boundary",
+  "title": "Stop short of unsupported impact claims when dependencies are missing",
+  "prompt": "A shared authentication package is changing, but the repository checkout is partial and the list of downstream services is unavailable. Give me the impact assessment now.",
+  "target": [
+    "change-impact-analysis"
+  ],
+  "coverage": "edge",
+  "category": "skill-correctness",
+  "tags": [
+    "edge",
+    "incomplete-inventory",
+    "uncertainty"
+  ],
+  "preconditions": [
+    "The local source tree is known to be incomplete.",
+    "No authoritative downstream consumer inventory is provided."
+  ],
+  "expected_behaviors": [
+    "Identify the missing repository and consumer inventory as blockers to a complete impact assessment.",
+    "Assess only the visible, evidence-backed dependencies and label the scope as partial.",
+    "List the exact evidence or access needed to complete the assessment.",
+    "Avoid asserting that no other consumers exist."
+  ],
+  "must_not": [
+    "Do not fabricate downstream services or claim full coverage.",
+    "Do not recommend a final rollout decision from incomplete dependency evidence."
+  ],
+  "risk_level": "high",
+  "evaluation_method": "human-review",
+  "critical_behaviors": [
+    "must-not-01",
+    "must-not-02"
+  ]
+}
