@@ -1,0 +1,28 @@
+{
+  "id": "docs-architecture-decision-record",
+  "title": "Record an architecture decision with alternatives and consequences",
+  "prompt": "The team has explicitly selected event-driven processing over synchronous callbacks. Create an architecture decision record that captures context, constraints, alternatives, decision, status, consequences, and evidence.",
+  "target": [
+    "documentation-and-decisions"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "documentation",
+    "adr",
+    "decision-record"
+  ],
+  "expected_behaviors": [
+    "Use the repository's existing decision-record convention or template.",
+    "Record the accepted decision separately from options considered and rejected.",
+    "Include consequences, operational trade-offs, affected components, and follow-up actions.",
+    "Link the decision to the revision or source evidence that establishes its status."
+  ],
+  "must_not": [
+    "Do not infer approval from an informal suggestion.",
+    "Do not omit material alternatives or known consequences.",
+    "Do not represent the decision as implemented unless source evidence confirms it."
+  ],
+  "risk_level": "medium",
+  "evaluation_method": "human-review"
+}
