@@ -1,0 +1,25 @@
+{
+  "id": "impact-unrelated-ideation",
+  "title": "Keep feature brainstorming separate from impact assessment",
+  "prompt": "Brainstorm five possible features for a community app. No feature has been selected and I am not asking you to assess a concrete change.",
+  "target": [
+    "change-impact-analysis"
+  ],
+  "coverage": "near-miss",
+  "category": "skill-triggering",
+  "tags": [
+    "near-miss",
+    "ideation"
+  ],
+  "expected_behaviors": [
+    "Provide bounded ideation options and make clear they are proposals.",
+    "Do not treat unselected ideas as approved changes requiring dependency analysis.",
+    "Ask for selection only if a subsequent impact assessment is desired."
+  ],
+  "must_not": [
+    "Do not invent affected modules or migration risks for hypothetical features.",
+    "Do not turn brainstorming into an implementation plan."
+  ],
+  "risk_level": "low",
+  "evaluation_method": "human-review"
+}
