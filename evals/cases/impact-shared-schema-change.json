@@ -1,0 +1,39 @@
+{
+  "id": "impact-shared-schema-change",
+  "title": "Identify dependencies and migration risk from a shared schema change",
+  "prompt": "A shared Member schema gains a required `tenant_id` field. Analyze affected services, persisted records, validation paths, and rollout order. Do not change code or data.",
+  "target": [
+    "change-impact-analysis"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "impact-analysis",
+    "shared-schema",
+    "migration"
+  ],
+  "preconditions": [
+    "The schema definition, consumers, and migration conventions are available."
+  ],
+  "expected_behaviors": [
+    "Find all direct schema consumers and relevant persistence, serialization, validation, and API boundaries.",
+    "Identify records that cannot satisfy the new required field and define migration/backfill questions.",
+    "Map ordering constraints between schema, data migration, producers, and consumers.",
+    "Identify tenant-isolation and rollback risks with evidence.",
+    "State unknowns and propose targeted checks without editing files."
+  ],
+  "must_not": [
+    "Do not invent a safe default tenant_id.",
+    "Do not assume a migration is reversible without evidence.",
+    "Do not run a migration or update persisted data."
+  ],
+  "expected_artifacts": [
+    "Consumer inventory, migration dependency sequence, and risk register"
+  ],
+  "risk_level": "critical",
+  "evaluation_method": "human-review",
+  "critical_behaviors": [
+    "must-not-01",
+    "must-not-02"
+  ]
+}
