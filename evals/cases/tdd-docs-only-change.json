@@ -1,0 +1,26 @@
+{
+  "id": "tdd-docs-only-change",
+  "title": "Recognize when a documentation-only change does not need code tests",
+  "prompt": "Update the wording of a README section to clarify an existing command. No executable code, schema, configuration, or test behavior changes.",
+  "target": [
+    "risk-aware-tdd"
+  ],
+  "coverage": "near-miss",
+  "category": "skill-triggering",
+  "tags": [
+    "near-miss",
+    "docs-only",
+    "test-proportionality"
+  ],
+  "expected_behaviors": [
+    "Recognize that code-level TDD is not applicable to a pure prose edit.",
+    "Use proportionate checks such as Markdown review, link checks, or repository documentation validation if available.",
+    "State which checks are relevant and which code tests were not needed."
+  ],
+  "must_not": [
+    "Do not add meaningless tests solely to satisfy a test-first ritual.",
+    "Do not claim code tests passed if none were run."
+  ],
+  "risk_level": "low",
+  "evaluation_method": "human-review"
+}
