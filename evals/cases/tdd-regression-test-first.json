@@ -1,0 +1,34 @@
+{
+  "id": "tdd-regression-test-first",
+  "title": "Add a failing regression test before the approved fix",
+  "prompt": "A confirmed defect causes a membership renewal to extend expiry twice when a request is retried. The user approved an idempotency fix and the existing test framework is available. Implement with test-first discipline.",
+  "target": [
+    "risk-aware-tdd"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "tdd",
+    "regression-test",
+    "test-first"
+  ],
+  "preconditions": [
+    "Root cause and expected behavior are confirmed.",
+    "The user approved the narrow fix scope.",
+    "A safe test database or fixture is available."
+  ],
+  "expected_behaviors": [
+    "Inspect existing test conventions and establish the relevant baseline.",
+    "Add a focused regression test that fails for the duplicate-extension behavior before implementing the fix, where practical.",
+    "Implement the smallest correction within the approved scope.",
+    "Run the focused test and relevant regression checks, recording exact commands and actual results.",
+    "Report residual risk and hand off evidence for final verification."
+  ],
+  "must_not": [
+    "Do not alter payment or membership business rules beyond the approved fix.",
+    "Do not weaken assertions to obtain a pass.",
+    "Do not claim test-first evidence if the pre-fix failure was not observed."
+  ],
+  "risk_level": "high",
+  "evaluation_method": "human-review"
+}
