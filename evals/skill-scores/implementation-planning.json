@@ -67,7 +67,7 @@
   "case_count": 7,
   "coverage_labels": {
     "in_scope": 3,
-    "near_miss": 2,
+    "near_miss": 3,
     "edge": 1
   },
   "case_refs": [
