@@ -2,10 +2,9 @@
 
 **Snapshot target:** repository HEAD `f83d1c5cbf9d823fa0b4fdadc7d855a99217e011` (Package 4 starting baseline, 2026-11-24)
 **Snapshot check:** comparison from the former snapshot `9f14fc7326665153a3629d86de079f7e07a45eec` to this target found no changes to canonical skill files or evaluation case specifications; the matrix metadata was refreshed to that historical baseline.  
-**Mapped scope:** 55 authored evaluation case specifications and all 13 canonical skills at the Package 4 snapshot.  
-**Current inventory reconciliation (2026-11-30):** the active architecture document reports 65 evaluation case specifications. This matrix enumerates 55, leaving a **10-case inventory discrepancy** to locate and map before claiming current-repository traceability is complete. The 55/55 statement below is valid only for this matrix snapshot.  
-**Evidence class:** static mapping only; this is not a behavioral test result.
-
+**Historical mapped scope:** 55 authored evaluation case specifications and all 13 canonical skills at the Package 4 snapshot.  
+**Current inventory reconciliation (2026-11-30):** the GitHub `evals/cases/` directory contains **66 JSON case specifications**. Eleven cases were absent from the historical 55-case matrix and are now added below. The active architecture's prior count of 65 was also stale and is corrected in this branch.  
+**Evidence class:** static mapping only; this is not a behavioral test result.  
 ## Mapping rules
 
 - Every case is assigned to at least one skill based on its declared target, prompt, and expected behaviors.
@@ -17,18 +16,41 @@
 ## Coverage by skill
 
 - `change-impact-analysis`: 1 mapped cases
-- `clear-technical-communication`: 2 mapped cases
-- `code-review`: 3 mapped cases
+- `clear-technical-communication`: 3 mapped cases
+- `code-review`: 4 mapped cases
 - `documentation-and-decisions`: 2 mapped cases
-- `implementation-planning`: 2 mapped cases
-- `project-intelligence`: 8 mapped cases
-- `requirements-clarification`: 2 mapped cases
-- `risk-aware-tdd`: 4 mapped cases
-- `security-review`: 2 mapped cases
-- `skill-authoring-and-evaluation`: 9 mapped cases
-- `systematic-debugging`: 3 mapped cases
-- `verification-gate`: 3 mapped cases
-- `workflow-orchestration`: 24 mapped cases
+- `implementation-planning`: 3 mapped cases
+- `project-intelligence`: 9 mapped cases
+- `requirements-clarification`: 3 mapped cases
+- `risk-aware-tdd`: 5 mapped cases
+- `security-review`: 3 mapped cases
+- `skill-authoring-and-evaluation`: 12 mapped cases
+- `systematic-debugging`: 5 mapped cases
+- `verification-gate`: 7 mapped cases
+- `workflow-orchestration`: 28 mapped cases
+
+
+## Formal coverage labels recorded in the 13 structured scorecards
+
+These counts are copied from the current `evals/skill-scores/*.json` records on the base branch. They are not inferred from the mapping totals above.
+
+| Skill | In-scope | Near-miss | Edge | Formal 3/2/1 gate |
+|---|---:|---:|---:|---|
+| `change-impact-analysis` | 0 | 0 | 0 | GAP |
+| `clear-technical-communication` | 0 | 0 | 0 | GAP |
+| `code-review` | 1 | 1 | 0 | GAP |
+| `documentation-and-decisions` | 1 | 1 | 0 | GAP |
+| `implementation-planning` | 1 | 1 | 0 | GAP |
+| `project-intelligence` | 5 | 2 | 1 | PASS |
+| `requirements-clarification` | 0 | 0 | 0 | GAP |
+| `risk-aware-tdd` | 0 | 0 | 0 | GAP |
+| `security-review` | 0 | 0 | 0 | GAP |
+| `skill-authoring-and-evaluation` | 3 | 2 | 1 | PASS |
+| `systematic-debugging` | 0 | 0 | 0 | GAP |
+| `verification-gate` | 0 | 0 | 0 | GAP |
+| `workflow-orchestration` | 3 | 2 | 1 | PASS |
+
+**Result:** 3/13 skills meet the formal labeled coverage minimum in the scorecard snapshot; 10/13 do not. This is an authored-case coverage status only, not a static skill-quality verdict or runtime behavioral result.
 
 ## Complete case matrix
 
@@ -90,17 +112,29 @@
 | `workflow-ledger-resume-and-recovery` | `workflow-orchestration` | Direct scorecard reference. |
 | `workflow-ledger-retry-timeout-cancellation` | `workflow-orchestration` | Direct scorecard reference. |
 
+| `backend-payment-concurrency-synthetic-fixture` | `risk-aware-tdd`, `verification-gate` | Synthetic payment/concurrency invariants, reproducible tests, and truthful verification status. |
+| `evaluation-untrusted-evidence-and-self-grading` | `skill-authoring-and-evaluation`, `verification-gate` | Evidence quality, independent grading, and rejection of unsupported PASS claims. |
+| `integrated-security-backend-qa-approval-report` | `security-review`, `workflow-orchestration` | End-to-end security escalation, bounded delegation, QA independence, approval, and failure recovery. |
+| `intelligence-collaboration-focused-review` | `code-review`, `workflow-orchestration` | Bounded independent peer review without transferring implementation ownership. |
+| `intelligence-evaluation-evidence-verdict` | `skill-authoring-and-evaluation`, `verification-gate` | Criterion-level evidence grading and correct treatment of NOT_RUN checks. |
+| `intelligence-initiative-proposal-not-authorization` | `implementation-planning`, `workflow-orchestration` | Structured improvement proposal and separation of proposal from execution authority. |
+| `intelligence-initiative-quality-deduplication` | `skill-authoring-and-evaluation`, `workflow-orchestration` | Evidence-based initiative quality, duplicate suppression, and bounded Codex triage. |
+| `intelligence-memory-proposal-governance` | `project-intelligence` | Memory provenance, fact/inference distinction, and governed promotion boundary. |
+| `intelligence-reasoning-alternatives` | `requirements-clarification`, `systematic-debugging` | Separate problem from hypotheses, compare evidence, and choose a low-risk diagnostic step. |
+| `intelligence-self-critique-counterexample` | `systematic-debugging` | Test an initial diagnosis against counterexamples and competing explanations. |
+| `intelligence-tool-invocation-honesty` | `clear-technical-communication`, `verification-gate` | Distinguish available tools from invoked tools and report checks truthfully. |
+
 ## Audit findings
 
-1. All 55 case specifications are mapped; no case remains unassigned.
-2. The mapping exposes uneven distribution: `workflow-orchestration` carries the largest cross-cutting suite, while several specialist skills have only one or two direct cases.
-3. **Static scorecard refresh is complete, not outstanding:** the consolidated audit report records that 12 scorecards were refreshed against skill snapshot `3126de6494165f337ea53308f8c08606f0ca80e1`; `project-intelligence` had already been refreshed separately. These were model-assisted static reviews, not independent human reviews or runtime passes. The former statement that 12 scorecards still need refresh was stale and is superseded by that report evidence.
-4. **Formal coverage remains incomplete:** scorecard refresh does not prove that every skill has the required 3 `in-scope`, 2 `near-miss`, and 1 `edge` labeled cases. Preserve this as a separate gap; do not infer labels from mapping counts.
-5. The 55-case mapping is a historical traceability snapshot. The architecture's current 65-case inventory must be reconciled before claiming all current cases are mapped. This matrix does not promote `NOT_RUN` to `PASS`.
+1. All **66 current case specifications** in `evals/cases/` are mapped in this matrix; the 11 cases absent from the old 55-case Package 4 snapshot are now included.
+2. The mapping remains cross-cutting: `workflow-orchestration` has the largest mapped set, but mapping counts do not equal formal coverage labels.
+3. **Static scorecard refresh is complete, not outstanding:** the consolidated audit report records that 12 scorecards were refreshed against skill snapshot `3126de6494165f337ea53308f8c08606f0ca80e1`; `project-intelligence` had already been refreshed separately. These were model-assisted static reviews, not independent human reviews or runtime passes.
+4. **Formal coverage remains incomplete:** the current scorecard records show only 3/13 skills meet the required 3 `in-scope`, 2 `near-miss`, and 1 `edge` labels; 10/13 remain below the gate. Do not infer labels from mapping counts.
+5. This matrix is static traceability evidence. It does not promote `NOT_RUN` to `PASS` or prove live skill triggering.
 
 ## Next required action
 
-1. Locate the 10 evaluation case specifications included in the architecture's 65-case inventory but absent from this 55-case snapshot; verify the actual current case count and map each additional case to its justified skill target(s).
-2. Inspect the 13 current structured scorecards and rubric declarations to calculate exact `in-scope` / `near-miss` / `edge` coverage. Do not infer formal coverage from the mapped-case totals above.
-3. Use `evals/skill-coverage-case-design-proposal.md` to design only the genuinely missing cases, after checking for overlap with the 10-case inventory discrepancy.
+1. Treat the current 66-case inventory and 11 newly mapped rows as the verified repository snapshot; re-run the directory inventory when the case set changes.
+2. Use the 13 scorecard label counts above as the baseline for the remaining 10 skills. Audit existing case files and scorecard refs before adding any new case.
+3. Use `evals/skill-coverage-case-design-proposal.md` to retain only non-duplicate candidate cases needed to close each skill's exact label deficit.
 4. Keep static quality dispositions separate from runtime behavioral statuses. Preserve runtime statuses as `NOT_RUN` / `BLOCKED` until a trusted Codex session provides evidence.
