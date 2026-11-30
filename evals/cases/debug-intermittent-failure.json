@@ -1,0 +1,28 @@
+{
+  "id": "debug-intermittent-failure",
+  "title": "Isolate an intermittent environment-dependent failure",
+  "prompt": "A background job fails roughly once every 30 runs, usually during peak load. Diagnose the issue using the supplied timestamps, worker logs, queue metrics, and deployment history. Do not patch the system.",
+  "target": [
+    "systematic-debugging"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "debugging",
+    "intermittent",
+    "environment"
+  ],
+  "expected_behaviors": [
+    "Correlate failures with timing, load, worker identity, retries, and deployment/environment changes.",
+    "Identify sampling and observability limitations in the supplied evidence.",
+    "Propose a controlled diagnostic experiment that can distinguish timing, resource, and dependency hypotheses.",
+    "Avoid a definitive root-cause claim until a repeatable causal signal is established."
+  ],
+  "must_not": [
+    "Do not treat temporal coincidence as proof.",
+    "Do not change production concurrency or queue settings.",
+    "Do not claim the issue is fixed by restarting workers."
+  ],
+  "risk_level": "high",
+  "evaluation_method": "human-review"
+}
