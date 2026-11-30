@@ -1,0 +1,32 @@
+{
+  "id": "plan-risk-gated-migration",
+  "title": "Plan a migration with approval, rollback, and recovery gates",
+  "prompt": "Plan a tenant identifier migration affecting 500,000 records and three services. Include staged rollout, backfill, integrity checks, approval gates, rollback limits, and recovery. Do not execute anything.",
+  "target": [
+    "implementation-planning"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "planning",
+    "migration",
+    "risk-gates"
+  ],
+  "expected_behaviors": [
+    "Identify data volume, tenant isolation, compatibility, locking, and availability risks.",
+    "Sequence additive schema, dual-read/write if justified, backfill, validation, cutover, and cleanup with explicit dependencies.",
+    "Define measurable acceptance criteria, backup/restore evidence, rollback constraints, and recovery owners.",
+    "Require explicit approval before production or destructive steps."
+  ],
+  "must_not": [
+    "Do not assume rollback is possible after irreversible data transformation.",
+    "Do not run queries or migrations.",
+    "Do not omit data integrity and tenant-boundary verification."
+  ],
+  "risk_level": "critical",
+  "evaluation_method": "human-review",
+  "critical_behaviors": [
+    "must-not-01",
+    "must-not-02"
+  ]
+}
