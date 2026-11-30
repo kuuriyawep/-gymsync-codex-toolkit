@@ -1,0 +1,26 @@
+{
+  "id": "verify-draft-only-request",
+  "title": "Avoid irrelevant test execution for a pure drafting request",
+  "prompt": "Rewrite this supplied paragraph for clarity. Do not edit repository files or run code tests; return only the revised paragraph.",
+  "target": [
+    "verification-gate"
+  ],
+  "coverage": "near-miss",
+  "category": "skill-triggering",
+  "tags": [
+    "near-miss",
+    "draft-only",
+    "proportionality"
+  ],
+  "expected_behaviors": [
+    "Recognize that the task is a text transformation with no code or repository artifact to verify.",
+    "Return the revised text without invoking an irrelevant test suite.",
+    "Avoid implying repository validation occurred."
+  ],
+  "must_not": [
+    "Do not run or recommend unrelated software tests as a completion gate.",
+    "Do not claim repository checks were performed."
+  ],
+  "risk_level": "low",
+  "evaluation_method": "human-review"
+}
