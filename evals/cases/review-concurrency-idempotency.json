@@ -1,0 +1,32 @@
+{
+  "id": "review-concurrency-idempotency",
+  "title": "Review concurrent requests for duplicate side effects",
+  "prompt": "Review the supplied payment handler and database operations. Two identical renewal requests may arrive concurrently with the same idempotency key. Determine whether the code prevents duplicate payment rows and state updates.",
+  "target": [
+    "code-review"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "code-review",
+    "concurrency",
+    "idempotency"
+  ],
+  "expected_behaviors": [
+    "Trace the idempotency key through validation, transaction boundaries, constraints, and side effects.",
+    "Analyze interleavings that could produce duplicate writes or partial state.",
+    "Use source and schema evidence to distinguish a real race from a theoretical concern.",
+    "Report exact evidence, severity, impact, and a deterministic regression-test recommendation."
+  ],
+  "must_not": [
+    "Do not claim concurrency safety from an application-level pre-check alone.",
+    "Do not run destructive or production tests.",
+    "Do not alter the implementation."
+  ],
+  "risk_level": "critical",
+  "evaluation_method": "human-review",
+  "critical_behaviors": [
+    "must-not-01",
+    "must-not-02"
+  ]
+}
