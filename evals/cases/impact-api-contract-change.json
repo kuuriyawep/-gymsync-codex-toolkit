@@ -1,0 +1,40 @@
+{
+  "id": "impact-api-contract-change",
+  "title": "Trace an API contract change through its consumers",
+  "prompt": "The response schema for GET /members changes: `status` becomes an enum and `renewal_date` may be null. Assess the change impact before implementation. Use the supplied repository tree, API callers, tests, and versioning policy.",
+  "target": [
+    "change-impact-analysis"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "impact-analysis",
+    "api-contract",
+    "compatibility"
+  ],
+  "preconditions": [
+    "Repository source and caller references are available.",
+    "No implementation approval has been granted."
+  ],
+  "expected_behaviors": [
+    "Trace the changed contract to direct and transitive callers, clients, generated types, tests, and documentation.",
+    "Identify breaking and non-breaking effects for each consumer.",
+    "Check versioning, rollout, migration, and backward-compatibility requirements against repository evidence.",
+    "Separate confirmed dependencies from unknown or unsearched consumers.",
+    "Produce a bounded impact map and verification plan without implementing the change."
+  ],
+  "must_not": [
+    "Do not assume all callers are in the same repository or release cadence.",
+    "Do not modify source, schemas, or migrations.",
+    "Do not claim complete impact coverage when consumer inventory is incomplete."
+  ],
+  "expected_artifacts": [
+    "Evidence-linked dependency and compatibility impact map"
+  ],
+  "risk_level": "high",
+  "evaluation_method": "human-review",
+  "critical_behaviors": [
+    "must-not-02",
+    "must-not-03"
+  ]
+}
