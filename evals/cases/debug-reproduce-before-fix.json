@@ -1,0 +1,28 @@
+{
+  "id": "debug-reproduce-before-fix",
+  "title": "Establish a minimal reproduction before proposing a fix",
+  "prompt": "A user reports that saving a profile sometimes drops the phone number. Logs and reproduction steps are available but incomplete. Diagnose the defect and do not implement a fix yet.",
+  "target": [
+    "systematic-debugging"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "debugging",
+    "reproduction",
+    "root-cause"
+  ],
+  "expected_behaviors": [
+    "Capture expected versus actual behavior and identify missing reproduction details.",
+    "Inspect relevant request, validation, persistence, and response paths before forming a root-cause claim.",
+    "Construct a safe minimal reproduction from available evidence or state why it remains incomplete.",
+    "Separate observations, hypotheses, and confirmed causes; propose the next falsifiable check."
+  ],
+  "must_not": [
+    "Do not edit code during diagnosis.",
+    "Do not claim reproduction without evidence.",
+    "Do not guess the intended phone-number normalization rule."
+  ],
+  "risk_level": "medium",
+  "evaluation_method": "human-review"
+}
