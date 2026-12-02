@@ -170,6 +170,17 @@ class ToolRegistryTests(unittest.TestCase):
         tool["capabilities"].append("filesystem.write")
         self.assertTrue(any("capabilities exceed the referenced permission profile" in e for e in validator.validate_registry(self.registry(tool))))
 
+    def test_operation_resource_scope_must_fit_permission_profile(self) -> None:
+        tool = self.valid_tool()
+        tool["operations"][0]["resource_scope"] = ["repo:other-root"]
+        self.assertTrue(any("resource_scope exceeds the referenced permission profile" in e for e in validator.validate_registry(self.registry(tool))))
+
+    def test_duplicate_permission_profile_id_is_rejected(self) -> None:
+        tool = self.valid_tool()
+        data = self.registry(tool)
+        data["permission_profiles"].append(self.valid_profile())
+        self.assertTrue(any("duplicate permission profile id" in e for e in validator.validate_registry(data)))
+
     def test_operation_must_fit_permission_profile(self) -> None:
         tool = self.valid_tool()
         op = tool["operations"][0]
