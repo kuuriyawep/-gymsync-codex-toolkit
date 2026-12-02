@@ -295,7 +295,10 @@ class WorkflowLedgerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as store_dir, tempfile.TemporaryDirectory() as outside_dir:
             store = Path(store_dir)
             outside = Path(outside_dir)
-            (store / "linked-workflow").symlink_to(outside, target_is_directory=True)
+            try:
+                (store / "linked-workflow").symlink_to(outside, target_is_directory=True)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks are not supported in this environment")
             ledger = WorkflowLedger(store, "linked-workflow")
             with self.assertRaises(LedgerError):
                 ledger.create(
@@ -313,7 +316,10 @@ class WorkflowLedgerTests(unittest.TestCase):
             outside = Path(outside_dir) / "external-events.jsonl"
             outside.write_text(self.ledger.events_path.read_text(encoding="utf-8"), encoding="utf-8")
             self.ledger.events_path.unlink()
-            self.ledger.events_path.symlink_to(outside)
+            try:
+                self.ledger.events_path.symlink_to(outside)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks are not supported in this environment")
             with self.assertRaises(LedgerError):
                 self.ledger.read_events()
             with self.assertRaises(LedgerError):
@@ -326,7 +332,10 @@ class WorkflowLedgerTests(unittest.TestCase):
             original = self.ledger.snapshot_path.read_text(encoding="utf-8")
             outside.write_text(original, encoding="utf-8")
             self.ledger.snapshot_path.unlink()
-            self.ledger.snapshot_path.symlink_to(outside)
+            try:
+                self.ledger.snapshot_path.symlink_to(outside)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks are not supported in this environment")
             with self.assertRaises(LedgerError):
                 self.ledger.read_snapshot()
             with self.assertRaises(LedgerError):
@@ -338,7 +347,10 @@ class WorkflowLedgerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as outside_dir:
             outside = Path(outside_dir) / "external-lock"
             outside.write_text("external-state\n", encoding="ascii")
-            self.ledger.lock_path.symlink_to(outside)
+            try:
+                self.ledger.lock_path.symlink_to(outside)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks are not supported in this environment")
             with self.assertRaises(LedgerError):
                 self.ledger.checkpoint("Must not follow lock link", "Stop", idempotency_key="lock-symlink-test")
             self.assertEqual(outside.read_text(encoding="ascii"), "external-state\n")
