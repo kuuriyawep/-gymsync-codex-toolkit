@@ -55,6 +55,52 @@ class SecretScannerTests(unittest.TestCase):
 
             self.assertEqual(scan_secrets.scan_repository(root), [])
 
+
+    def test_skips_file_symlinks_that_point_outside_repository(self) -> None:
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
+            root = Path(directory)
+            external = Path(outside) / "outside.env"
+            external.write_text("AWS_ACCESS_KEY_ID=AKIA1234567890ABCDEF", encoding="utf-8")
+            link = root / "linked.env"
+            try:
+                link.symlink_to(external)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks are not supported in this environment")
+
+            self.assertEqual(scan_secrets.scan_repository(root), [])
+            self.assertEqual(scan_secrets.scan_file(link, root), [])
+
+    def test_skips_symlinked_directories(self) -> None:
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
+            root = Path(directory)
+            external = Path(outside) / "credentials.env"
+            external.write_text("AWS_ACCESS_KEY_ID=AKIA1234567890ABCDEF", encoding="utf-8")
+            link_dir = root / "external"
+            try:
+                link_dir.symlink_to(Path(outside), target_is_directory=True)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks are not supported in this environment")
+
+            self.assertEqual(scan_secrets.scan_repository(root), [])
+
+    def test_direct_scan_rejects_paths_outside_repository(self) -> None:
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
+            root = Path(directory)
+            external = Path(outside) / "outside.txt"
+            external.write_text("key=AKIA1234567890ABCDEF", encoding="utf-8")
+
+            self.assertEqual(scan_secrets.scan_file(external, root), [])
+
+    def test_oversized_files_are_not_read_or_scanned(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "large.txt"
+            with target.open("wb") as stream:
+                stream.truncate(scan_secrets.MAX_FILE_BYTES + 1)
+
+            self.assertEqual(scan_secrets.scan_repository(root), [])
+            self.assertEqual(scan_secrets.scan_file(target, root), [])
+
     def test_reports_rule_and_location_not_secret_content(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

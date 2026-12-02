@@ -37,24 +37,44 @@ def shannon_entropy(value: str) -> float:
 
 
 def candidate_files(root: Path = ROOT):
-    for current, dirs, files in os.walk(root):
-        dirs[:] = sorted(name for name in dirs if name not in SKIP_DIRS)
+    """Yield bounded regular files under root; never traverse or follow symlinks."""
+    for current, dirs, files in os.walk(root, followlinks=False):
+        current_path = Path(current)
+        dirs[:] = sorted(
+            name for name in dirs
+            if name not in SKIP_DIRS and not (current_path / name).is_symlink()
+        )
         for filename in sorted(files):
-            path = Path(current) / filename
+            path = current_path / filename
             try:
-                if path.stat().st_size <= MAX_FILE_BYTES:
+                # lstat avoids following a file symlink merely to inspect its size.
+                if path.is_symlink() or not path.is_file():
+                    continue
+                if path.lstat().st_size <= MAX_FILE_BYTES:
                     yield path
             except OSError:
                 continue
 
 
 def scan_file(path: Path, root: Path = ROOT) -> list[tuple[str, int]]:
+    """Scan one regular file only when its resolved target remains inside root."""
     try:
-        raw = path.read_bytes()
-        if b"\x00" in raw:
+        root_resolved = root.resolve(strict=True)
+        if path.is_symlink():
+            return []
+        resolved = path.resolve(strict=True)
+        resolved.relative_to(root_resolved)
+        if not path.is_file():
+            return []
+        # O_NOFOLLOW closes the final-component symlink race where supported.
+        flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+        descriptor = os.open(path, flags)
+        with os.fdopen(descriptor, "rb") as stream:
+            raw = stream.read(MAX_FILE_BYTES + 1)
+        if len(raw) > MAX_FILE_BYTES or b"\x00" in raw:
             return []
         content = raw.decode("utf-8")
-    except (OSError, UnicodeDecodeError):
+    except (OSError, UnicodeDecodeError, ValueError):
         return []
 
     findings: set[tuple[str, int]] = set()
