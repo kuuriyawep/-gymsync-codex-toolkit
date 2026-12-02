@@ -104,6 +104,7 @@ def intelligence_result() -> dict:
                     "benefit": "Measure actual report compliance when Codex runtime is available.",
                     "risk": "Runtime evidence is currently unavailable.",
                     "effort": "medium",
+                    "affected_scope": ["schemas/agent-result.schema.json"],
                     "dependencies": ["trusted Codex runtime"],
                     "required_agents": ["test_engineer"],
                     "approval_level": "codex_review",

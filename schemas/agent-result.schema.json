@@ -401,10 +401,6 @@
     "initiative_proposals": {
       "type": "array",
       "items": {
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "$id": "urn:gymsync-codex-toolkit:schema:initiative-proposal",
-        "title": "Codex Initiative Proposal",
-        "description": "Agent-authored recommendation submitted for Codex triage. It is never an execution authorization.",
         "type": "object",
         "additionalProperties": false,
         "required": [
