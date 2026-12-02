@@ -514,5 +514,38 @@
         "verified_at": null
       }
     }
+  ],
+  "permission_profiles": [
+    {
+      "id": "graphify-readonly-candidate",
+      "description": "Read-only Graphify access for repository research and review roles; declarative constraint only, not runtime authorization.",
+      "allowed_roles": [
+        "codex",
+        "repo_explorer",
+        "planner",
+        "reviewer",
+        "security_auditor"
+      ],
+      "allowed_capabilities": [
+        "knowledge-graph.search",
+        "knowledge-graph.lookup",
+        "knowledge-graph.relationships",
+        "knowledge-graph.provenance"
+      ],
+      "allowed_resource_scopes": [
+        "local:configured-project-source",
+        "local:graphify-out"
+      ],
+      "allowed_actions": [
+        "read",
+        "list",
+        "search"
+      ],
+      "allowed_effects": [
+        "none",
+        "remote-read"
+      ],
+      "max_risk": "read"
+    }
   ]
 }
