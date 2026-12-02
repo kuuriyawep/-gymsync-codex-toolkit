@@ -333,6 +333,16 @@ class WorkflowLedgerTests(unittest.TestCase):
                 self.ledger.write_snapshot(json.loads(original))
             self.assertEqual(outside.read_text(encoding="utf-8"), original)
 
+
+    def test_symlinked_writer_lock_is_rejected_without_touching_target(self):
+        with tempfile.TemporaryDirectory() as outside_dir:
+            outside = Path(outside_dir) / "external-lock"
+            outside.write_text("external-state\n", encoding="ascii")
+            self.ledger.lock_path.symlink_to(outside)
+            with self.assertRaises(LedgerError):
+                self.ledger.checkpoint("Must not follow lock link", "Stop", idempotency_key="lock-symlink-test")
+            self.assertEqual(outside.read_text(encoding="ascii"), "external-state\n")
+
     def test_existing_lock_blocks_concurrent_writer(self):
         self.ledger.lock_path.write_text("pid=123\n", encoding="ascii")
         with self.assertRaises(module.LedgerLocked):
