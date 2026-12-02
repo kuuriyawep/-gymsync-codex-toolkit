@@ -16,6 +16,14 @@ Use adaptive routing for non-trivial engineering work: Explore → Clarify → T
 - Do not expose secrets; never copy credentials into logs, docs, prompts, or commits.
 - Complexity and risk are separate; high/critical risk requires strict gates regardless of task size.
 
+
+## Delegated toolkit PR merge authority and weekly cadence
+- The user has delegated Codex authority to merge PRs in this toolkit repository without a separate per-PR confirmation.
+- Before merge, verify the exact PR head SHA, passing required CI for that exact head, the complete diff and approved repository-only scope, and resolution of all known critical/high-severity or other blocking findings. Use the expected head SHA on the merge operation and record the resulting merge SHA/evidence in `PROJECT_STATE.md`.
+- Independent review is asynchronous weekly quality control, not a serial gate. Continue bounded, non-overlapping repository work while review is pending; incorporate actionable findings when they arrive.
+- This delegation does not authorize deployment, GymSync application/database/production changes, destructive actions beyond PR merge, permission/repository-setting changes, credentials, external integrations, or consequential external effects. Those remain separately gated.
+- Prepare a weekly report covering progress, PR/merge status, exact-head CI, review findings, blockers, runtime acceptance, and next work. Do not pause implementation merely to wait for the weekly report.
+
 ## Workflow orchestration
 - Use `.agents/skills/workflow-orchestration/SKILL.md` for non-trivial tasks that need classification, adaptive routing, state tracking, or delegation.
 - Use `workflows/registry.md` to select the primary workflow; the linked workflow file remains authoritative for its procedure.

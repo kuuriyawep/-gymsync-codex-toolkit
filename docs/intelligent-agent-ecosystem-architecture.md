@@ -1,6 +1,6 @@
 # GymSync Intelligent Agent Ecosystem — Architecture Specification
 
-**Status:** USER-APPROVED TARGET ARCHITECTURE; WS1–WS7 and cross-cutting Integration Readiness & End-to-End Validation are merged. PR #25 QA hardening and PR #26 documentation/evaluation reconciliation are also merged. PR #26 merge commit: `a74a6a2dea81fd40ebb9a2bef37b3506434504cb`; its exact-source-head CI run #464 passed repository quality gates. Live runtime/behavioral acceptance remains BLOCKED / NOT_RUN.  
+**Status:** USER-APPROVED TARGET ARCHITECTURE; WS1–WS7 and cross-cutting Integration Readiness & End-to-End Validation are merged. PR #25 QA hardening, PR #26 documentation/evaluation reconciliation, and PR #27 post-PR #26 checkpoint reconciliation are merged. PR #27 merge commit: `06d2c43e7fc684671367ea250185b276e804c2df`. PR #28 Initiative Proposal Lifecycle Hardening is in progress; current branch/CI status is recorded in `PROJECT_STATE.md`. Live runtime/behavioral acceptance remains BLOCKED / NOT_RUN.  
 **Authority:** The user is the final decision authority. Codex is the single accountable orchestrator.  
 **Scope:** This specification governs the reusable Codex toolkit repository only. It does not authorize changes to the GymSync application, production systems, external services, or credentials.  
 **Architecture principle:** **Autonomy without losing governance.**
@@ -138,10 +138,10 @@ Use existing evaluation cases, rubrics, runner, and result conventions where pos
 | R0 | Read repository/docs, inspect metadata | automatic within scope |
 | R1 | Analyze, research, draft plan, propose | automatic; report to Codex |
 | R2 | Changes in isolated worktree or disposable test fixture | policy-bounded; explicit task authorization and verification |
-| R3 | Shared branch/repository changes, shared state | Codex authorization and required review; user approval where repository policy requires |
-| R4 | Commit/merge/deploy, production or destructive database operation, permission/security changes, external consequential communication | explicit user approval bound to exact action |
+| R3 | Shared branch/repository changes, shared state | Codex authorization and bounded scope; independent review is asynchronous quality input, not a serial blocker |
+| R4 | Deploy, production or destructive database operation, permission/security changes, external consequential communication | Explicit user approval bound to exact action. Toolkit PR merges are delegated to Codex under the exact-head CI, diff/scope, and blocker-resolution gates in §13 |
 
-Use isolated worktrees, checkpoints, and rollback plans for changes. Agents cannot modify the risk policy or their own permissions. Existing repository-specific approval rules remain in force; this matrix does not weaken them.
+Use isolated worktrees, checkpoints, and rollback plans for changes. Agents cannot modify the risk policy or their own permissions. The user's delegated toolkit PR merge authority is the only merge exception documented here; all other repository-specific approval rules remain in force.
 
 ## 13. Failure, recovery, and escalation
 
@@ -257,3 +257,21 @@ For each workstream:
 
 **Approval record:** The user explicitly approved the architecture decisions and seven-workstream roadmap in the conversation on 2026-11-25.  
 **Current implementation status (2026-11-28):** WS1–WS7 and cross-cutting Integration Readiness & End-to-End Validation are merged into main. Repository-side deterministic CI acceptance passed; live runtime/behavioral acceptance remains BLOCKED / NOT_RUN.
+
+
+## 13. Delegated toolkit pull-request merge authority and work cadence
+
+The user has delegated authority to Codex to merge pull requests in this toolkit repository without a separate per-PR confirmation. This is a bounded repository-governance delegation, not a transfer of the user's final authority over production or external consequences.
+
+Before merging a toolkit PR, Codex must:
+1. Verify the exact PR head SHA and current base branch.
+2. Confirm all required CI checks passed for that exact head.
+3. Inspect the complete diff and confirm it remains within the approved toolkit-repository scope.
+4. Resolve all known critical/high-severity findings and any other correctness, security, or data-integrity blocker.
+5. Record the merge method, expected head SHA, resulting merge commit, and verification evidence in the canonical project checkpoint.
+
+Independent review is asynchronous quality control and is expected in the weekly reporting cycle. It must not become a serial dependency that pauses bounded, non-overlapping repository work. Codex should incorporate actionable review findings when available and continue with the next safe work package while review is pending.
+
+This delegation does not authorize deployment, GymSync application/database/production changes, destructive operations outside PR merging, permission or repository-setting changes, credential handling, external integrations, or consequential external communications. Those remain separately gated.
+
+Weekly reports summarize completed work, active and merged PRs, exact-head CI, review findings, blockers, runtime acceptance status, and the next work package. A weekly report is a reporting cadence, not a reason to defer implementation.
