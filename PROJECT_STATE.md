@@ -7,33 +7,34 @@
 >
 > If this checkpoint is contradictory or stale, stop and reconcile it before implementation. Historical sections below are retained for provenance and must not override the current state recorded here.
 
-**Checkpoint date:** 2026-11-30  
+**Checkpoint date:** 2026-12-02  
 **Repository:** `kuuriyawep/-gymsync-codex-toolkit`  
 **Default branch:** `main`  
-**Verified main HEAD:** `bbaf487a3765512743081c2ec7c29c42865cccde`  
-**PR #25:** Merged into main; merge commit is the verified HEAD above.  
-**Exact-main CI:** Workflow `Toolkit Quality Gates`, run #46313409701, for exact HEAD `bbaf487a3765512743081c2ec7c29c42865cccde` — SUCCESS. This proves repository quality gates for that revision, not live runtime behavior.  
-**Repository visibility:** Public according to the 2026-11-29 metadata check. This conflicts with the user's earlier private-repository intent. No visibility change is authorized or performed by this checkpoint.  
+**Verified main HEAD:** `06d2c43e7fc684671367ea250185b276e804c2df` — PR #27 squash merge commit.  
+**PR #27:** Merged by Codex under the user's delegated toolkit PR merge authority on 2026-12-02.  
+**PR #28:** Initiative Proposal Lifecycle Hardening; active branch `feat/initiative-proposal-lifecycle`; current work addresses four actionable P2 review findings and adds repository operating-governance rules.  
+**PR #27 exact-head CI:** Workflow run #467 (`46893146794`) passed on source head `3cbfdc5a5a5ccde996111e8c71aec7dd36c6d30a`.  
+**PR #28 exact-head CI:** Workflow run #470 (`46908042213`) passed on head `bf7fff406c38758a8ad7b02b9167aab22089401e`; subsequent finding fixes require a fresh exact-head run.  
+**Repository visibility:** GitHub metadata reported `public` in the last verified check. This conflicts with the user's earlier private-repository intent. No visibility change is authorized or performed.  
 **Project owner / final decision authority:** User  
 **Primary coordinator:** Codex  
-**Runtime status:** User confirms no trusted Codex runtime is currently available. Live runtime, behavioral, integration, and end-to-end acceptance remain BLOCKED / NOT_RUN.  
-**Change-control:** User approval is required before commits, merges, deployments, destructive changes, permission changes, or consequential external effects. This documentation reconciliation is authorized only on its review branch; it does not authorize merge.
+**Runtime status:** No trusted Codex runtime is currently available. Live runtime, behavioral, integration, host-permission enforcement, and end-to-end acceptance remain BLOCKED / NOT_RUN.  
+**Change-control:** User delegated merge authority for toolkit-repository PRs to Codex. Codex may merge after exact-head required CI passes, complete diff/scope verification, and resolution of known critical/high or other blocking findings. Independent review is a weekly quality-control input, not a mandatory serial blocker. This authority does not extend to deployment, GymSync production, external services, credentials, permissions, repository settings, or destructive operations outside PR merge.
 
 ## QUICK START / CURRENT STATE
 
 - **Canonical target architecture:** `docs/intelligent-agent-ecosystem-architecture.md`. It governs the Codex-first, event-driven, multi-agent target: Codex is the central orchestrator; specialist agents operate within bounded roles; agents may propose work; Codex triages proposals; the user retains final authority for high-risk actions.
-- **Completed repository work:** WS1–WS7 and the cross-cutting Integration Readiness & End-to-End Validation are merged. PR #25's independent QA hardening is also merged. Do not reopen or repeat completed work without new evidence.
-- **Current active workstream:** Documentation and evaluation-artifact reconciliation only, on branch `docs/reconcile-project-state-2026-11-30`, created from verified main HEAD above. Scope now includes the checkpoint, Phase 11 roadmap references, the 55-case matrix/report reconciliation, and a proposed skill-coverage case-design plan. It does not contain or authorize GymSync application changes.
-- **Next review gate:** PR #26 is open at [docs: reconcile project state and runtime roadmap](https://github.com/kuuriyawep/-gymsync-codex-toolkit/pull/26). Latest completed exact-head CI before this checkpoint refresh was run #419 (`46335751581`) on head `192b0d6334d3fcb3be1846018bb311c43f6c9a30` — SUCCESS. This checkpoint update creates a new head, so verify the new exact-head CI separately. Obtain independent review and wait for the user's separate merge approval. No merge is included in the current authorization.
-- **Runtime blocker:** The user has confirmed that no trusted Codex runtime is available. Do not claim runtime discovery, skill behavior, agent execution, persistent workflows, live permission enforcement, or end-to-end acceptance. Keep applicable criteria BLOCKED or NOT_RUN until direct evidence exists in a trusted runtime.
-- **Repository-side evidence:** Exact-main CI run #46313409701 succeeded on the verified main HEAD. CI success establishes only the checks executed by that workflow; it is not a substitute for runtime or behavioral acceptance.
-- **Toolkit inventory:** 13 canonical skills and 13 portable mirrors, six native agent definitions and six role briefs, workflow registry/procedures, typed tool and permission contracts, schemas, and **123 evaluation case specifications**. `evals/skill-case-matrix.md` maps all 123. The 13 structured skill scorecards now record all 13/13 meeting formal 3/2/1 labeled coverage. Twelve scorecards were refreshed against the reviewed skill snapshot and `project-intelligence` separately; these are model-assisted static reviews, not independent human sign-off or runtime passes. Artifact presence is not proof of runtime operation.
-- **Integrations:** WhatsApp/Twilio/n8n, Graphify runtime, persistent background execution, and live permission enforcement are not verified or installed. Graphify remains optional. No external integration, dependency installation, or credential setup is authorized by this checkpoint.
-- **Roadmap relationship:** The seven-workstream target architecture is the active product/architecture roadmap. The older Phase 11 document is retained as a runtime-validation plan/reference, not a competing implementation roadmap. Runtime execution is currently suspended by the missing trusted runtime.
-- **Known repository housekeeping:** PR #8 remains an old open draft and requires a separate decision; it has not been closed. Repository visibility remains public and requires a separate explicit decision before any change.
-- **Hard boundary:** Toolkit repository only. No GymSync application, database, production, deployment, external-service, or repository-visibility changes.
-- **Immediate next action:** Verify exact-head CI after this checkpoint refresh and obtain independent review of PR #26. Fifty-seven non-duplicate coverage cases have been authored and scorecards/matrix updated; exact-head CI and independent review are now required before merge. Keep PR #26 unmerged until independent review and the user's separate merge approval. Keep runtime behavioral acceptance BLOCKED / NOT_RUN.
-
+- **Completed repository work:** WS1–WS7, Integration Readiness & End-to-End Validation, PR #25 QA hardening, PR #26 evaluation reconciliation, and PR #27 post-PR #26 state reconciliation are merged. Do not reopen or repeat completed work without new evidence.
+- **Current active workstream:** Initiative Proposal Lifecycle Hardening on PR #28. Current fixes address fingerprint compatibility, event-specific status/sender enforcement, and canonical fingerprint serialization. Repository-only; no runtime/integration work.
+- **Evaluation inventory:** 123 case specifications are mapped; 13/13 skill scorecards meet the authored 3/2/1 coverage minimum. These are authored/static artifacts, not behavioral passes.
+- **Runtime blocker:** No trusted Codex runtime is available. Do not claim skill discovery/loading behavior, live agent delegation, persistent event execution, host-level permission enforcement, Graphify operation, WhatsApp/Twilio/n8n delivery, or end-to-end acceptance. Keep applicable criteria BLOCKED or NOT_RUN until direct evidence exists in a trusted runtime.
+- **Integrations:** WhatsApp/Twilio/n8n, Graphify runtime, persistent background execution, and live permission enforcement are not verified or installed. No external integration, dependency installation, credential setup, or runtime configuration is authorized.
+- **Roadmap relationship:** The seven-workstream target architecture is the active product/architecture roadmap. Phase 11 documents are runtime-validation plans/references, not competing implementation roadmaps. Runtime execution remains blocked by the missing trusted runtime.
+- **Known repository housekeeping:** PR #8 remains an old open draft and is untouched. Repository visibility is reported as public; do not change it without separate explicit approval.
+- **Hard boundary:** Toolkit repository only. No GymSync application, database, production, deployment, external-service, credential, permission, or repository-visibility changes.
+- **Operating cadence:** Continue bounded, non-overlapping work while independent review is pending. Record actionable findings and resolve them; do not wait for the weekly report cycle. Prepare a weekly report of progress, PRs, CI, review findings, blockers, and next steps.
+- **Merge procedure:** Codex may merge toolkit PRs after checking the exact PR head, required CI, full diff, approved scope, and absence of unresolved critical/high or blocking findings. Record merge SHA and evidence. No per-PR user confirmation is required within this delegated scope.
+- **Immediate next action:** Finish PR #28 remediation, rerun exact-head CI, perform final diff/self-audit, then merge if all gates pass. Continue with the next prioritized repository-only gap while independent review remains asynchronous. Keep runtime acceptance BLOCKED / NOT_RUN.
 ## Historical checkpoint archive
 
 The dated checkpoints and project history below are preserved for traceability. They describe the state and decisions at the time they were written; where they conflict with the Quick Start / Current State above or current repository evidence, the current checkpoint and verified source take precedence.

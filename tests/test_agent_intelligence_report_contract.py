@@ -105,6 +105,7 @@ def intelligence_result() -> dict:
                     "risk": "Runtime evidence is currently unavailable.",
                     "effort": "medium",
                     "affected_scope": ["schemas/agent-result.schema.json"],
+                    "fingerprint_scope": "schemas/agent-result.schema.json",
                     "dependencies": ["trusted Codex runtime"],
                     "required_agents": ["test_engineer"],
                     "approval_level": "codex_review",
@@ -181,6 +182,8 @@ class AgentIntelligenceReportContractTests(unittest.TestCase):
         self.assertEqual(proposal_schema["properties"]["execution_authorized"], {"const": False})
         self.assertIn("dependencies", proposal_schema["required"])
         self.assertIn("affected_scope", proposal_schema["required"])
+        self.assertIn("fingerprint_scope", proposal_schema["required"])
+        self.assertIn("fingerprint_scope", proposal_schema["properties"])
         self.assertIn("required_agents", proposal_schema["required"])
         self.assertIn("approval_level", proposal_schema["required"])
 

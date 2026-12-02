@@ -413,6 +413,7 @@
           "benefit",
           "risk",
           "effort",
+          "fingerprint_scope",
           "affected_scope",
           "dependencies",
           "required_agents",
@@ -522,6 +523,10 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "fingerprint_scope": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }

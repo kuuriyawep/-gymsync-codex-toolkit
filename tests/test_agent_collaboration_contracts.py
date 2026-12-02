@@ -46,6 +46,29 @@ class AgentCollaborationContractTests(unittest.TestCase):
                     if rule["if"]["properties"]["event_type"].get("const") == "incident_escalated")
         self.assertTrue({"severity", "dedupe_fingerprint"}.issubset(rule["then"]["required"]))
 
+    def test_initiative_lifecycle_enforces_event_status_and_sender_provenance(self):
+        expected = {
+            "initiative_proposal_submitted": ("submitted", {"repo_explorer", "planner", "implementer", "reviewer", "security_auditor", "test_engineer"}),
+            "initiative_proposal_triaged": ("triaged", {"codex"}),
+            "initiative_proposal_duplicate_linked": ("duplicate", {"codex"}),
+            "initiative_proposal_decision_recorded": ("decided", {"codex"}),
+        }
+        for event, (status, senders) in expected.items():
+            rule = next(rule for rule in SCHEMA["allOf"]
+                        if rule["if"]["properties"]["event_type"].get("const") == event)
+            self.assertEqual(rule["then"]["properties"]["status"]["const"], status)
+            sender_schema = rule["then"]["properties"]["sender"]
+            actual_senders = set(sender_schema.get("enum", [sender_schema.get("const")]))
+            self.assertEqual(actual_senders, senders)
+
+    def test_incident_fingerprint_remains_opaque_and_backward_compatible(self):
+        self.assertEqual(SCHEMA["properties"]["dedupe_fingerprint"]["minLength"], 8)
+        self.assertNotIn("pattern", SCHEMA["properties"]["dedupe_fingerprint"])
+        incident_rule = next(rule for rule in SCHEMA["allOf"]
+                             if rule["if"]["properties"]["event_type"].get("const") == "incident_escalated")
+        self.assertEqual(incident_rule["then"]["properties"]["dedupe_fingerprint"]["minLength"], 8)
+        self.assertNotIn("pattern", incident_rule["then"]["properties"]["dedupe_fingerprint"])
+
     def test_initiative_lifecycle_requires_stable_identity_and_codex_decision(self):
         events = set(SCHEMA["properties"]["event_type"]["enum"])
         self.assertTrue({
