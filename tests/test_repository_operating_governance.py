@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 AGENTS = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
 ARCHITECTURE = (ROOT / "docs" / "intelligent-agent-ecosystem-architecture.md").read_text(encoding="utf-8")
 PROJECT_STATE = (ROOT / "PROJECT_STATE.md").read_text(encoding="utf-8")
+PHASE11 = (ROOT / "docs" / "phase-11-execution-plan.md").read_text(encoding="utf-8")
 TOOL_PERMISSIONS = (ROOT / "references" / "tool-permission-matrix.md").read_text(encoding="utf-8")
 SPECIALIST_MATRIX = (ROOT / "docs" / "specialist-tool-capability-matrix.md").read_text(encoding="utf-8")
 APPROVAL_POLICY = (ROOT / "references" / "permissions-and-approval.md").read_text(encoding="utf-8")
@@ -18,9 +19,11 @@ class RepositoryOperatingGovernanceTests(unittest.TestCase):
             ("AGENTS.md", AGENTS),
             ("architecture", ARCHITECTURE),
             ("PROJECT_STATE.md", PROJECT_STATE),
+            ("Phase 11 plan", PHASE11),
             ("tool permissions", TOOL_PERMISSIONS),
             ("specialist matrix", SPECIALIST_MATRIX),
             ("approval policy", APPROVAL_POLICY),
+            ("Phase 11 plan", PHASE11),
         ):
             with self.subTest(source=source_name):
                 self.assertIn("delegated", source.lower())
