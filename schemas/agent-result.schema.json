@@ -404,6 +404,8 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
+          "proposal_id",
+          "dedupe_fingerprint",
           "proposal_type",
           "title",
           "reason",
@@ -411,9 +413,23 @@
           "benefit",
           "risk",
           "effort",
-          "recommended_status"
+          "fingerprint_scope",
+          "affected_scope",
+          "dependencies",
+          "required_agents",
+          "approval_level",
+          "recommended_status",
+          "execution_authorized"
         ],
         "properties": {
+          "proposal_id": {
+            "type": "string",
+            "pattern": "^IP-[a-z0-9-]+$"
+          },
+          "dedupe_fingerprint": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
           "proposal_type": {
             "type": "string",
             "enum": [
@@ -433,6 +449,7 @@
           "evidence_refs": {
             "type": "array",
             "minItems": 1,
+            "uniqueItems": true,
             "items": {
               "type": "string",
               "minLength": 1
@@ -455,6 +472,38 @@
               "unknown"
             ]
           },
+          "dependencies": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required_agents": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "repo_explorer",
+                "planner",
+                "implementer",
+                "reviewer",
+                "security_auditor",
+                "test_engineer"
+              ]
+            }
+          },
+          "approval_level": {
+            "type": "string",
+            "enum": [
+              "none",
+              "codex_review",
+              "user_approval",
+              "unknown"
+            ]
+          },
           "recommended_status": {
             "type": "string",
             "enum": [
@@ -462,6 +511,22 @@
               "defer",
               "reject"
             ]
+          },
+          "execution_authorized": {
+            "const": false
+          },
+          "affected_scope": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "fingerprint_scope": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }

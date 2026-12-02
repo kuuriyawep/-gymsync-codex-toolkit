@@ -82,3 +82,32 @@ The existing workflow ledger remains the workflow-state record. Collaboration re
 ## 9. Acceptance boundary
 
 Repository tests can validate schema shape, required fields, event vocabulary, and governance clauses. They cannot prove agent-to-agent delivery, independence, arbitration quality, incident response latency, or runtime enforcement. Those remain NOT_RUN / BLOCKED until a trusted Codex/runtime host exists and behavioral evaluations are executed.
+
+
+## 10. Initiative proposal lifecycle
+
+Initiative proposals are advisory records, not task assignments, approvals, or execution permissions. Agents submit a stable `proposal_id`, a deterministic `dedupe_fingerprint`, and one `fingerprint_scope` value selected as the proposal's primary affected scope. `fingerprint_scope` must also appear verbatim in `affected_scope`. Compute the fingerprint from the UTF-8 bytes of a compact JSON array `[proposal_type, normalized_title, normalized_fingerprint_scope]` serialized without whitespace and with Unicode characters preserved (no ASCII escaping). Normalize title and scope independently using Unicode NFC, trim leading/trailing whitespace, collapse every internal whitespace run to one ASCII space, then apply Unicode case-folding. Hash those bytes with SHA-256 and prefix the lowercase hex digest with `sha256:`. This makes scope selection and serialization unambiguous across agents. Retries of the same proposal reuse both identifiers; a materially different scope or problem receives a new identity. Codex checks for an existing fingerprint before triage and links duplicates to the canonical proposal rather than creating repeated work or notifications.
+
+The agent-result proposal contract requires evidence references, benefit, risk, effort, dependencies, required specialist roles, and a recommended approval level. `recommended_status` is only an agent recommendation. `execution_authorized` is always false in an agent proposal.
+
+Use append-only collaboration records for these lifecycle events:
+
+| Event | Sender / status | Meaning |
+|---|---|---|
+| `initiative_proposal_submitted` | Agent / `submitted` | Proposal entered Codex's triage queue |
+| `initiative_proposal_triaged` | Codex / `triaged` | Codex reviewed evidence, scope, duplication, dependencies, and risk |
+| `initiative_proposal_decision_recorded` | Codex / `decided` | Codex records accept, reject, defer, needs-more-evidence, or no-action with rationale and timestamp |
+| `initiative_proposal_duplicate_linked` | Codex / `duplicate` | Duplicate is linked to the canonical proposal; no second execution item is created |
+
+Every lifecycle event carries the same `proposal_id` and `dedupe_fingerprint`. Decision events must be authored by Codex and include `codex_decision`; a specialist cannot record or impersonate that decision. A Codex decision to accept means accepted for planning/triage only, not authorization to execute. Required user approval remains separate and must be obtained before any gated action. The workflow ledger remains the source of task execution state; proposal events do not create a parallel task engine.
+
+Schema and static tests validate the record shape and authority boundary only. Deduplication behavior, notification delivery, and live triage remain BLOCKED / NOT_RUN until a trusted runtime is available.
+
+
+## 11. Repository work cadence and merge authority
+
+The user has delegated toolkit-repository PR merge authority to Codex. For PRs in this repository, Codex may merge without asking for separate per-PR approval once the exact PR head has passing required CI, Codex has checked the complete diff against the approved scope, all known critical/high-severity findings are resolved, and no unresolved correctness or security blocker remains. Codex must verify the PR head SHA immediately before merge and use it as the expected head. Merge authority does not include deployment, GymSync application/database/production changes, permission or repository-setting changes, destructive actions outside the PR merge itself, credentials, or external-service effects.
+
+Independent review is a recurring quality-control input, not a serial gate that pauses implementation. Codex should continue bounded, non-overlapping repository work while review is pending, incorporate actionable findings when received, and avoid duplicating active work. A weekly report summarizes completed work, open PRs, exact-head CI evidence, review findings, blockers, and next work; the weekly reporting cycle does not delay work or otherwise imply that a PR has been independently approved.
+
+Before merging, Codex records the verification evidence and accurately distinguishes repository CI/static checks from live runtime acceptance. Runtime-dependent behavior remains BLOCKED / NOT_RUN until directly tested in a trusted runtime.

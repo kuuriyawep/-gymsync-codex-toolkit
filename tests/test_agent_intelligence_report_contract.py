@@ -95,6 +95,8 @@ def intelligence_result() -> dict:
             ],
             "initiative_proposals": [
                 {
+                    "proposal_id": "IP-ws1-runtime-report-validation",
+                    "dedupe_fingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
                     "proposal_type": "improvement",
                     "title": "Add runtime report validation",
                     "reason": "Static compatibility tests do not prove runtime agent behavior.",
@@ -102,7 +104,13 @@ def intelligence_result() -> dict:
                     "benefit": "Measure actual report compliance when Codex runtime is available.",
                     "risk": "Runtime evidence is currently unavailable.",
                     "effort": "medium",
+                    "affected_scope": ["schemas/agent-result.schema.json"],
+                    "fingerprint_scope": "schemas/agent-result.schema.json",
+                    "dependencies": ["trusted Codex runtime"],
+                    "required_agents": ["test_engineer"],
+                    "approval_level": "codex_review",
                     "recommended_status": "defer",
+                    "execution_authorized": False,
                 }
             ],
             "evaluation": {
@@ -166,6 +174,19 @@ class AgentIntelligenceReportContractTests(unittest.TestCase):
         errors = validator.validate_result(result, legacy_handoff())
         self.assertTrue(any("tools_used" in error for error in errors), errors)
 
+    def test_initiative_proposals_use_stable_identity_and_never_authorize_execution(self):
+        proposal = SCHEMA["properties"]["initiative_proposals"]["items"]
+        proposal_schema = proposal
+        self.assertIn("proposal_id", proposal_schema["required"])
+        self.assertIn("dedupe_fingerprint", proposal_schema["required"])
+        self.assertEqual(proposal_schema["properties"]["execution_authorized"], {"const": False})
+        self.assertIn("dependencies", proposal_schema["required"])
+        self.assertIn("affected_scope", proposal_schema["required"])
+        self.assertIn("fingerprint_scope", proposal_schema["required"])
+        self.assertIn("fingerprint_scope", proposal_schema["properties"])
+        self.assertIn("required_agents", proposal_schema["required"])
+        self.assertIn("approval_level", proposal_schema["required"])
+
     def test_collaboration_report_can_link_auditable_interactions(self):
         properties = SCHEMA["properties"]["collaboration"]["items"]["properties"]
         self.assertEqual(properties["interaction_ids"]["type"], "array")
@@ -209,7 +230,7 @@ class AgentIntelligenceReportContractTests(unittest.TestCase):
         ):
             with self.subTest(heading=heading):
                 self.assertIn(heading, TEMPLATE)
-        self.assertIn("proposal is not authorization", TEMPLATE)
+        self.assertIn("A recommendation is not a Codex decision, task assignment, approval, or authorization.", TEMPLATE)
         self.assertIn("Do not silently write or overwrite canonical shared memory.", TEMPLATE)
 
 

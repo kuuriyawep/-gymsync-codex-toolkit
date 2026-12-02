@@ -59,7 +59,7 @@ Do not silently write or overwrite canonical shared memory.
 - Evidence references:
 
 ## Initiative proposals
-For each proposal: type (problem | improvement | opportunity), title, reason, evidence, expected benefit, risk, effort, and recommended triage status. Codex alone triages; proposal is not authorization.
+For each proposal, include: stable proposal ID (IP-...), SHA-256 deduplication fingerprint, type, title, reason, evidence references, expected benefit, risk, effort, dependencies, required specialist roles, recommended approval level, and recommended triage status. Set execution_authorized to false. Reuse the same IDs on retry; Codex links duplicate proposals to the canonical record. A recommendation is not a Codex decision, task assignment, approval, or authorization.
 
 ## Evaluation
 - Criteria assessed:

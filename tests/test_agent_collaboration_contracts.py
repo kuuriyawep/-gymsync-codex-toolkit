@@ -23,6 +23,8 @@ class AgentCollaborationContractTests(unittest.TestCase):
             "review_requested", "review_submitted",
             "disagreement_raised", "disagreement_resolved",
             "incident_escalated", "incident_acknowledged", "incident_closed",
+            "initiative_proposal_submitted", "initiative_proposal_triaged",
+            "initiative_proposal_decision_recorded", "initiative_proposal_duplicate_linked",
         }.issubset(events))
 
     def test_records_link_interactions_and_preserve_evidence(self):
@@ -43,6 +45,45 @@ class AgentCollaborationContractTests(unittest.TestCase):
         rule = next(rule for rule in SCHEMA["allOf"]
                     if rule["if"]["properties"]["event_type"].get("const") == "incident_escalated")
         self.assertTrue({"severity", "dedupe_fingerprint"}.issubset(rule["then"]["required"]))
+
+    def test_initiative_lifecycle_enforces_event_status_and_sender_provenance(self):
+        expected = {
+            "initiative_proposal_submitted": ("submitted", {"repo_explorer", "planner", "implementer", "reviewer", "security_auditor", "test_engineer"}),
+            "initiative_proposal_triaged": ("triaged", {"codex"}),
+            "initiative_proposal_duplicate_linked": ("duplicate", {"codex"}),
+            "initiative_proposal_decision_recorded": ("decided", {"codex"}),
+        }
+        for event, (status, senders) in expected.items():
+            rule = next(rule for rule in SCHEMA["allOf"]
+                        if rule["if"]["properties"]["event_type"].get("const") == event)
+            self.assertEqual(rule["then"]["properties"]["status"]["const"], status)
+            sender_schema = rule["then"]["properties"]["sender"]
+            actual_senders = set(sender_schema.get("enum", [sender_schema.get("const")]))
+            self.assertEqual(actual_senders, senders)
+
+    def test_incident_fingerprint_remains_opaque_and_backward_compatible(self):
+        self.assertEqual(SCHEMA["properties"]["dedupe_fingerprint"]["minLength"], 8)
+        self.assertNotIn("pattern", SCHEMA["properties"]["dedupe_fingerprint"])
+        incident_rule = next(rule for rule in SCHEMA["allOf"]
+                             if rule["if"]["properties"]["event_type"].get("const") == "incident_escalated")
+        self.assertEqual(incident_rule["then"]["properties"]["dedupe_fingerprint"]["minLength"], 8)
+        self.assertNotIn("pattern", incident_rule["then"]["properties"]["dedupe_fingerprint"])
+
+    def test_initiative_lifecycle_requires_stable_identity_and_codex_decision(self):
+        events = set(SCHEMA["properties"]["event_type"]["enum"])
+        self.assertTrue({
+            "initiative_proposal_submitted", "initiative_proposal_triaged",
+            "initiative_proposal_decision_recorded", "initiative_proposal_duplicate_linked",
+        }.issubset(events))
+        self.assertEqual(SCHEMA["properties"]["proposal_id"]["pattern"], "^IP-[a-z0-9-]+$")
+        decision_rule = next(rule for rule in SCHEMA["allOf"]
+                             if rule["if"]["properties"]["event_type"].get("const") == "initiative_proposal_decision_recorded")
+        self.assertIn("codex_decision", decision_rule["then"]["required"])
+        self.assertEqual(decision_rule["then"]["properties"]["sender"]["const"], "codex")
+        triage_rule = next(rule for rule in SCHEMA["allOf"]
+                           if "initiative_proposal_triaged" in rule["if"]["properties"]["event_type"].get("enum", [])
+                           and "sender" in rule["then"].get("properties", {}))
+        self.assertEqual(triage_rule["then"]["properties"]["sender"]["const"], "codex")
 
     def test_contract_preserves_codex_authority_and_ownership(self):
         for phrase in (
