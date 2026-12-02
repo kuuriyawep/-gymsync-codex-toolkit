@@ -19,6 +19,8 @@ EFFECTS = {"none", "local-write", "remote-read", "remote-state-change", "externa
 APPROVALS = {"none", "required", "conditional"}
 AVAILABILITY = {"planned", "configured", "verified", "disabled"}
 EVIDENCE = {"not-run", "static-reviewed", "runtime-verified", "blocked"}
+ROLE_IDS = {"codex", "repo_explorer", "planner", "implementer", "reviewer", "security_auditor", "test_engineer"}
+RISK_RANK = {"read": 0, "write": 1, "external": 2, "destructive": 3}
 
 
 def _validate_io_schema(value: Any, path: str, errors: list[str]) -> None:
@@ -53,7 +55,7 @@ def validate_registry(data: Any) -> list[str]:
     errors: list[str] = []
     if not isinstance(data, dict):
         return ["registry root must be an object"]
-    root_keys = {"schema_version", "registry_id", "default_policy", "tools"}
+    root_keys = {"schema_version", "registry_id", "default_policy", "permission_profiles", "tools"}
     if set(data) - root_keys:
         errors.append(f"unexpected registry properties: {sorted(set(data) - root_keys)}")
     if root_keys - set(data):
@@ -64,6 +66,49 @@ def validate_registry(data: Any) -> list[str]:
         errors.append("registry_id must be a lowercase stable identifier")
     if data.get("default_policy") != "deny":
         errors.append("default_policy must be 'deny'")
+    profiles = data.get("permission_profiles")
+    profile_by_id: dict[str, dict[str, Any]] = {}
+    if not isinstance(profiles, list) or not profiles:
+        errors.append("permission_profiles must be a non-empty array")
+    else:
+        for i, profile in enumerate(profiles):
+            p = f"permission_profiles[{i}]"
+            if not isinstance(profile, dict):
+                errors.append(f"{p} must be an object")
+                continue
+            required_profile = {"id", "description", "allowed_roles", "allowed_capabilities",
+                                "allowed_resource_scopes", "allowed_actions", "allowed_effects", "max_risk"}
+            if set(profile) != required_profile:
+                errors.append(f"{p} must contain exactly the required permission-profile fields")
+            pid = profile.get("id")
+            if not isinstance(pid, str) or not re.fullmatch(r"^[a-z][a-z0-9-]*$", pid):
+                errors.append(f"{p}.id must be a stable lowercase identifier")
+            elif pid in profile_by_id:
+                errors.append(f"duplicate permission profile id: {pid}")
+            else:
+                profile_by_id[pid] = profile
+            if not isinstance(profile.get("description"), str) or len(profile["description"].strip()) < 10:
+                errors.append(f"{p}.description must be a non-empty explanatory string")
+            for field in ("allowed_roles", "allowed_capabilities", "allowed_resource_scopes",
+                          "allowed_actions", "allowed_effects"):
+                values = profile.get(field)
+                if not isinstance(values, list) or not values or any(not isinstance(x, str) or not x.strip() for x in values):
+                    errors.append(f"{p}.{field} must be a non-empty array of strings")
+                elif len(values) != len(set(values)):
+                    errors.append(f"{p}.{field} must contain unique values")
+            roles = profile.get("allowed_roles")
+            if isinstance(roles, list) and any(isinstance(x, str) and x not in ROLE_IDS for x in roles):
+                errors.append(f"{p}.allowed_roles contains an unknown agent role")
+            actions = profile.get("allowed_actions")
+            if isinstance(actions, list) and any(isinstance(x, str) and x not in ACTIONS for x in actions):
+                errors.append(f"{p}.allowed_actions contains an unsupported action")
+            effects = profile.get("allowed_effects")
+            if isinstance(effects, list) and any(isinstance(x, str) and x not in EFFECTS for x in effects):
+                errors.append(f"{p}.allowed_effects contains an unsupported effect")
+            max_risk = profile.get("max_risk")
+            if not isinstance(max_risk, str) or max_risk not in RISKS:
+                errors.append(f"{p}.max_risk is unsupported")
+
     tools = data.get("tools")
     if not isinstance(tools, list):
         errors.append("tools must be an array")
@@ -92,6 +137,9 @@ def validate_registry(data: Any) -> list[str]:
         for field in ("name", "description", "provider", "permission_profile"):
             if not isinstance(tool.get(field), str) or not tool[field].strip():
                 errors.append(f"{p}.{field} must be a non-empty string")
+        profile = profile_by_id.get(tool.get("permission_profile")) if isinstance(tool.get("permission_profile"), str) else None
+        if profile is None:
+            errors.append(f"{p}.permission_profile must reference a declared permission profile")
         if not isinstance(tool.get("transport"), str) or tool["transport"] not in TRANSPORTS:
             errors.append(f"{p}.transport is unsupported")
         if not isinstance(tool.get("availability"), str) or tool["availability"] not in AVAILABILITY:
@@ -101,6 +149,10 @@ def validate_registry(data: Any) -> list[str]:
             errors.append(f"{p}.capabilities must be a non-empty array of strings")
         elif len(caps) != len(set(caps)):
             errors.append(f"{p}.capabilities must be unique")
+        if profile is not None and isinstance(caps, list) and all(isinstance(x, str) for x in caps):
+            allowed_caps = profile.get("allowed_capabilities", [])
+            if isinstance(allowed_caps, list) and not set(caps).issubset(set(x for x in allowed_caps if isinstance(x, str))):
+                errors.append(f"{p}.capabilities exceed the referenced permission profile")
         ops = tool.get("operations")
         if not isinstance(ops, list) or not ops:
             errors.append(f"{p}.operations must be a non-empty array")
@@ -129,6 +181,11 @@ def validate_registry(data: Any) -> list[str]:
                 scopes = op.get("resource_scope")
                 if not isinstance(scopes, list) or not scopes or any(not isinstance(x, str) or len(x.strip()) < 2 for x in scopes):
                     errors.append(f"{q}.resource_scope must be a non-empty array of scoped resource labels")
+                if profile is not None:
+                    allowed_scopes = profile.get("allowed_resource_scopes", [])
+                    if isinstance(scopes, list) and all(isinstance(x, str) for x in scopes) and isinstance(allowed_scopes, list):
+                        if not set(scopes).issubset(set(x for x in allowed_scopes if isinstance(x, str))):
+                            errors.append(f"{q}.resource_scope exceeds the referenced permission profile")
                 action = op.get("action")
                 if not isinstance(action, str) or action not in ACTIONS:
                     errors.append(f"{q}.action is unsupported")
@@ -138,6 +195,16 @@ def validate_registry(data: Any) -> list[str]:
                 risk = op.get("risk")
                 if not isinstance(risk, str) or risk not in RISKS:
                     errors.append(f"{q}.risk is unsupported")
+                if profile is not None:
+                    allowed_actions = profile.get("allowed_actions", [])
+                    allowed_effects = profile.get("allowed_effects", [])
+                    max_risk = profile.get("max_risk")
+                    if isinstance(action, str) and isinstance(allowed_actions, list) and action not in allowed_actions:
+                        errors.append(f"{q}.action is outside the referenced permission profile")
+                    if isinstance(effect, str) and isinstance(allowed_effects, list) and effect not in allowed_effects:
+                        errors.append(f"{q}.effect is outside the referenced permission profile")
+                    if isinstance(risk, str) and isinstance(max_risk, str) and risk in RISK_RANK and max_risk in RISK_RANK and RISK_RANK[risk] > RISK_RANK[max_risk]:
+                        errors.append(f"{q}.risk exceeds the referenced permission profile ceiling")
                 if not isinstance(op.get("idempotent"), bool):
                     errors.append(f"{q}.idempotent must be boolean")
                 approval = op.get("approval")
@@ -201,6 +268,14 @@ def validate_files() -> list[str]:
             properties = schema.get("properties", {})
             if properties.get("default_policy", {}).get("const") != "deny":
                 errors.append("tool registry schema must enforce default_policy=deny")
+            required_root = {"schema_version", "registry_id", "default_policy", "permission_profiles", "tools"}
+            if set(schema.get("required", [])) != required_root:
+                errors.append("tool registry schema root required fields do not match validator contract")
+            profile_item = properties.get("permission_profiles", {}).get("items", {})
+            required_profile = {"id", "description", "allowed_roles", "allowed_capabilities",
+                                "allowed_resource_scopes", "allowed_actions", "allowed_effects", "max_risk"}
+            if set(profile_item.get("required", [])) != required_profile:
+                errors.append("tool registry schema permission-profile required fields do not match validator contract")
             tool_item = properties.get("tools", {}).get("items", {})
             tool_props = tool_item.get("properties", {}) if isinstance(tool_item, dict) else {}
             op_item = tool_props.get("operations", {}).get("items", {})

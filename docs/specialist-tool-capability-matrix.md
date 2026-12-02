@@ -8,7 +8,7 @@
 
 Map specialist responsibilities to concrete capabilities, tool-operation contracts, risk levels, permission profiles, and verifiable availability. A role name or registry declaration is not proof that a tool is installed, callable, authenticated, or enforced by a runtime.
 
-This matrix extends the existing six-agent model and `registry/tools.json`. It does not create a second agent registry, tool router, permission engine, or execution runtime.
+This matrix extends the existing six-agent model and `registry/tools.json`. Each registered tool's structured permission profile is cross-validated against this role/capability policy. This does not create a second agent registry, tool router, permission engine, or execution runtime.
 
 ## 2. Capability matrix
 
@@ -64,7 +64,7 @@ Every registered tool operation should define:
 - availability status and evidence reference;
 - failure behavior and audit fields.
 
-The existing Graphify candidate in `registry/tools.json` remains **planned**, read-only, and not installed/runtime-verified. Its operation schemas and configured-project boundary are declarations only. Do not connect or install Graphify as part of WS4.
+The existing Graphify candidate in `registry/tools.json` remains **planned**, read-only, and not installed/runtime-verified. Its `graphify-readonly-candidate` profile limits access to Codex, repo_explorer, planner, reviewer, and security_auditor; restricts capabilities to the four declared knowledge-graph capabilities; binds resources to the configured project source and graph output; permits only read/list/search with no side effects; and caps risk at `read`. Its operation schemas and configured-project boundary are declarations only. Do not connect or install Graphify as part of WS4.
 
 ## 6. Availability vocabulary
 
