@@ -59,7 +59,7 @@ class ToolRegistryTests(unittest.TestCase):
                 "output_schema": {"type": "object"}
             }],
             "availability": "configured",
-            "permission_profile": "repo-explorer",
+            "permission_profile": "repo-readonly",
             "credential_ref": None,
             "evidence": {
                 "status": "static-reviewed",
@@ -67,9 +67,21 @@ class ToolRegistryTests(unittest.TestCase):
             }
         }
 
+    def valid_profile(self) -> dict:
+        return {
+            "id": "repo-readonly",
+            "description": "Read-only repository access for bounded analysis roles.",
+            "allowed_roles": ["codex", "repo_explorer", "planner", "implementer", "reviewer", "security_auditor", "test_engineer"],
+            "allowed_capabilities": ["filesystem.read"],
+            "allowed_resource_scopes": ["repo:approved-root"],
+            "allowed_actions": ["read"],
+            "allowed_effects": ["none", "remote-read"],
+            "max_risk": "read"
+        }
+
     def registry(self, tool: dict) -> dict:
         return {"schema_version": "1.0.0", "registry_id": "codex-toolkit",
-                "default_policy": "deny", "tools": [tool]}
+                "default_policy": "deny", "permission_profiles": [self.valid_profile()], "tools": [tool]}
 
     def test_valid_declared_tool_is_accepted(self) -> None:
         self.assertEqual(validator.validate_registry(self.registry(self.valid_tool())), [])
@@ -134,6 +146,71 @@ class ToolRegistryTests(unittest.TestCase):
         tool["operations"][0]["effect"] = "remote-state-change"
         tool["operations"][0]["action"] = "delete"
         self.assertTrue(any("destructive/external operations must require approval" in e for e in validator.validate_registry(self.registry(tool))))
+
+    def test_unknown_permission_profile_reference_is_rejected(self) -> None:
+        tool = self.valid_tool()
+        tool["permission_profile"] = "missing-profile"
+        self.assertTrue(any("must reference a declared permission profile" in e for e in validator.validate_registry(self.registry(tool))))
+
+    def test_permission_profile_rejects_unknown_agent_role(self) -> None:
+        tool = self.valid_tool()
+        data = self.registry(tool)
+        data["permission_profiles"][0]["allowed_roles"].append("super_admin")
+        self.assertTrue(any("unknown agent role" in e for e in validator.validate_registry(data)))
+
+    def test_malformed_permission_profile_risk_is_rejected_without_crashing(self) -> None:
+        tool = self.valid_tool()
+        data = self.registry(tool)
+        data["permission_profiles"][0]["max_risk"] = {"unexpected": "object"}
+        errors = validator.validate_registry(data)
+        self.assertTrue(any("max_risk is unsupported" in e for e in errors))
+
+    def test_tool_capabilities_must_fit_permission_profile(self) -> None:
+        tool = self.valid_tool()
+        tool["capabilities"].append("filesystem.write")
+        self.assertTrue(any("capabilities exceed the referenced permission profile" in e for e in validator.validate_registry(self.registry(tool))))
+
+    def test_operation_resource_scope_must_fit_permission_profile(self) -> None:
+        tool = self.valid_tool()
+        tool["operations"][0]["resource_scope"] = ["repo:other-root"]
+        self.assertTrue(any("resource_scope exceeds the referenced permission profile" in e for e in validator.validate_registry(self.registry(tool))))
+
+    def test_duplicate_permission_profile_id_is_rejected(self) -> None:
+        tool = self.valid_tool()
+        data = self.registry(tool)
+        data["permission_profiles"].append(self.valid_profile())
+        self.assertTrue(any("duplicate permission profile id" in e for e in validator.validate_registry(data)))
+
+    def test_destructive_risk_exceeds_external_profile_ceiling(self) -> None:
+        tool = self.valid_tool()
+        profile = self.valid_profile()
+        profile["max_risk"] = "external"
+        profile["allowed_actions"].append("delete")
+        profile["allowed_effects"].append("remote-state-change")
+        tool["operations"][0]["action"] = "delete"
+        tool["operations"][0]["effect"] = "remote-state-change"
+        tool["operations"][0]["risk"] = "destructive"
+        tool["operations"][0]["approval"] = "required"
+        errors = validator.validate_registry({
+            "schema_version": "1.0.0",
+            "registry_id": "codex-toolkit",
+            "default_policy": "deny",
+            "permission_profiles": [profile],
+            "tools": [tool],
+        })
+        self.assertTrue(any("risk exceeds the referenced permission profile ceiling" in e for e in errors))
+
+    def test_operation_must_fit_permission_profile(self) -> None:
+        tool = self.valid_tool()
+        op = tool["operations"][0]
+        op["action"] = "update"
+        op["effect"] = "local-write"
+        op["risk"] = "write"
+        op["approval"] = "required"
+        errors = validator.validate_registry(self.registry(tool))
+        self.assertTrue(any("action is outside the referenced permission profile" in e for e in errors))
+        self.assertTrue(any("effect is outside the referenced permission profile" in e for e in errors))
+        self.assertTrue(any("risk exceeds the referenced permission profile ceiling" in e for e in errors))
 
 
 if __name__ == "__main__":

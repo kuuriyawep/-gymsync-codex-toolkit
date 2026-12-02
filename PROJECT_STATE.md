@@ -10,10 +10,12 @@
 **Checkpoint date:** 2026-12-02  
 **Repository:** `kuuriyawep/-gymsync-codex-toolkit`  
 **Default branch:** `main`  
-**Verified main HEAD:** `1aeae9c3e5bc950285d8573a21ee055f0edcdf9c` — PR #29 squash merge commit.  
+**Verified main HEAD:** `9ff1aaba37d623c2c93c3b6166dd3e4c2aef884a` — PR #32 squash merge commit.  
 **PR #27:** Merged; `06d2c43e7fc684671367ea250185b276e804c2df`.  
 **PR #28:** Merged; `6cb0ea7285eadd3dd74355f0e9592422e787f00b`; exact-head CI #46918650948 passed (236 tests).  
 **PR #29:** Merged; `1aeae9c3e5bc950285d8573a21ee055f0edcdf9c`; exact-head CI #46920044244 passed (241 tests). Main-branch CI #46920354132 also passed on the PR #29 merge commit.  
+**PR #31:** Merged; source head `07b580531f6039d5900e21c353b63c1eb57c024b`; merge commit `d82206d375ee540868a7553d732927a006be9ce7`; exact-head CI run #46927368234 passed.  
+**PR #32:** Merged; source head `991ad6fe7da1f0e721e36dba8af954ceaadaef63`; merge commit `9ff1aaba37d623c2c93c3b6166dd3e4c2aef884a`; exact-head CI run #46927475941 passed.  
 **Repository visibility:** GitHub metadata reports `public`; this conflicts with the user's earlier private-repository intent. No visibility change is authorized or performed.  
 **Project owner / final decision authority:** User  
 **Primary coordinator:** Codex  
@@ -23,14 +25,23 @@
 ## QUICK START / CURRENT STATE
 
 - **Canonical target architecture:** `docs/intelligent-agent-ecosystem-architecture.md`. Codex remains the central orchestrator; specialist agents operate within bounded roles; proposals are advisory; Codex triages them.
-- **Completed repository work:** WS1–WS7, Integration Readiness & End-to-End Validation, PR #25 QA hardening, PR #26 evaluation reconciliation, PR #27 checkpoint reconciliation, PR #28 Initiative Proposal Lifecycle Hardening, and PR #29 Secret Scanner Symlink Boundary Hardening are merged.
-- **Current active workstream:** PR #31 — Workflow Ledger Symlink Boundary Hardening on branch `fix/workflow-ledger-symlink-boundary-final`. PR #30 was closed without merge and superseded by PR #31. Always obtain the current exact head from live PR metadata; CI is valid for merge only when its SHA exactly matches that head. Read-only audit found that an existing symlinked workflow directory can be accepted by `mkdir(exist_ok=True)`, and event/snapshot file reads can follow symlinks. The remediation rejects symlinked workflow directories and data files, constrains resolved paths to the private store, uses no-follow file opens, and adds regression tests for external directory/event/snapshot links.
+- **Completed repository work:** WS1–WS7, Integration Readiness & End-to-End Validation, PR #25 QA hardening, PR #26 evaluation reconciliation, PR #27 checkpoint reconciliation, PR #28 Initiative Proposal Lifecycle Hardening, PR #29 Secret Scanner Symlink Boundary Hardening, PR #31 Workflow Ledger Symlink Boundary Hardening, and PR #32 Secret Scanner Symlink Boundary Hardening are merged.
+- **Current active workstream:** PR #34 — Tool Permission Profile Boundaries on branch `feat/tool-registry-permission-profiles-main-sync`. Always obtain its exact head from live PR metadata; accept CI only when the run SHA matches that exact head. The PR is based directly on main `9ff1aaba37d623c2c93c3b6166dd3e4c2aef884a`. The original PR #33 became non-mergeable after main advanced and was closed unmerged; its seven-file implementation was carried onto this branch. PR #31 and PR #32 are merged; PR #30 remains closed unmerged and was superseded by PR #31. The branch is kept as a clean, main-based change set. Always obtain its exact head from live PR metadata and require fresh exact-head CI after each update.
 - **Evaluation inventory:** 123 authored case specifications are mapped; 13/13 skill scorecards meet the authored 3/2/1 coverage minimum. These are static artifacts, not behavioral passes.
 - **Runtime blocker:** No trusted Codex runtime is available. Keep skill discovery/loading, live agent delegation, persistent event execution, host-level permission enforcement, Graphify operation, WhatsApp/Twilio/n8n delivery, and end-to-end acceptance BLOCKED / NOT_RUN until direct evidence exists.
 - **Integrations:** WhatsApp/Twilio/n8n, Graphify runtime, persistent background execution, and live permission enforcement are not verified or installed. No external integration, dependency installation, credential setup, or runtime configuration is authorized.
-- **Known repository housekeeping:** PR #8 remains an old open draft and is untouched. Repository visibility is public; do not change it without separate explicit approval.
+- **Known repository housekeeping:** PR #8 remains an old open, stale verification PR and is untouched. Repository visibility is public; this conflicts with the user's earlier private-repository intent. Main branch protection is currently disabled (`protected: false`); no repository setting has been changed. Do not alter visibility or branch protection without separate explicit approval.
 - **Operating cadence:** Continue bounded, non-overlapping work while review is pending. Prepare a weekly report covering progress, PRs, CI, review findings, blockers, runtime acceptance, and next work; do not pause implementation for the reporting cycle.
-- **Immediate next action:** Verify required CI against the live exact PR #31 head, inspect the complete diff and latest review/security findings, then merge using the expected head SHA only if all delegated gates pass.
+- **Immediate next action:** Inspect the complete PR #34 diff and review/security findings; verify the required quality-gate run against its live exact head, then merge using the expected head SHA only if all delegated gates pass. Afterward, reconcile this checkpoint with the resulting main SHA.
+## PR #31 and PR #32 merge reconciliation — 2026-12-02
+
+- PR #31 (Workflow Ledger Symlink Boundary Hardening) was squash-merged after exact-head CI passed on `07b580531f6039d5900e21c353b63c1eb57c024b`; GitHub merge commit: `d82206d375ee540868a7553d732927a006be9ce7`.
+- PR #32 (Secret Scanner Symlink Boundary Hardening) passed exact-head CI run #46927475941 on `991ad6fe7da1f0e721e36dba8af954ceaadaef63`, then was squash-merged; merge commit: `9ff1aaba37d623c2c93c3b6166dd3e4c2aef884a`.
+- PR #32 changes are limited to `tools/scan_secrets.py` and `tests/test_scan_secrets.py`. The scanner now anchors file traversal with directory descriptors and no-follow opens, fails closed where required host primitives are unavailable, bounds file reads, and adds a parent-symlink-swap regression test.
+- PR #33's permission-profile implementation passed CI on its original head but became non-mergeable after main advanced. It was closed unmerged and its seven-file implementation was transferred to PR #34, based on the then-current main. Do not treat PR #33 as merged.
+- Main branch protection was observed disabled; repository visibility was observed public. Neither setting was changed.
+- Runtime Codex behavior, host-enforced permission profiles, WhatsApp/Twilio/n8n delivery, Graphify execution, and end-to-end acceptance remain BLOCKED / NOT_RUN.
+
 ## Historical checkpoint archive
 
 The dated checkpoints and project history below are preserved for traceability. They describe the state and decisions at the time they were written; where they conflict with the Quick Start / Current State above or current repository evidence, the current checkpoint and verified source take precedence.

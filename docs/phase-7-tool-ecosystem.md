@@ -11,7 +11,7 @@ Create one safe, typed, Codex-first inventory for tools that Codex may use. The 
 
 | Component | Owner | Responsibility |
 |---|---|---|
-| Tool registry | `registry/tools.json` | Inventory adapter identity, transport, operations, availability, evidence |
+| Tool registry | `registry/tools.json` | Inventory adapter identity, transport, operations, referenced role/capability/resource permission profiles, availability, evidence |
 | Schema | `schemas/tool-registry.schema.json` | Validate registry and operation metadata |
 | Permission policy | `references/tool-permission-matrix.md` | Role access, resource/action/effect rules, approval defaults |
 | Adapter implementation | Future `tools/adapters/` or host configuration | Call a real provider through a supported transport |
@@ -30,7 +30,7 @@ Each future entry must identify:
 - Capability tags and typed operations.
 - Per-operation risk, idempotency, approval requirement, input schema, output schema.
 - Availability: planned, configured, verified, disabled.
-- Permission profile ID.
+- Permission profile ID, cross-validated against allowed roles, capabilities, resource scopes, actions, effects, and a maximum risk ceiling.
 - Credential reference only; never raw secret values.
 - Timeout/retry behavior where applicable.
 - Evidence status and references.
@@ -39,7 +39,7 @@ The schema is a declaration/validation contract, not a runtime authorization mec
 
 ## Initial registry state
 
-`registry/tools.json` uses `default_policy: deny`. It now contains one real, pinned, static-reviewed Graphify candidate with `availability: planned`; this does not mean the package is installed, connected, or approved for use. No runtime-verified adapter is registered. Codex-native tools exposed by a particular host session must not be hard-coded as universally available.
+`registry/tools.json` uses `default_policy: deny` and contains structured permission profiles. Each tool references one profile that constrains agent roles, capabilities, resource scopes, actions, effects, and maximum risk. It contains one real, pinned, static-reviewed Graphify candidate with `availability: planned`; this does not mean the package is installed, connected, or approved for use. No runtime-verified adapter is registered. Codex-native tools exposed by a particular host session must not be hard-coded as universally available.
 
 Do not populate the registry with hypothetical MCP servers, API endpoints, shell commands, or credentials. Use the runtime discovery procedure and a per-server review before selecting a provider.
 
@@ -75,8 +75,8 @@ Detailed evidence is in `audits/source-reviews/`.
 - Registry manifest: deny-by-default; contains one static-reviewed Graphify candidate marked `planned`.
 - Permission matrix: authored.
 - Threat model: documented.
-- Deterministic validator: authored in `tools/validate_tool_registry.py` and wired into `tools/validate_toolkit.py`; schema enums, required operation fields, and input/output schema structure are checked.
-- Unit tests: added in `tests/test_tool_registry.py` for the committed Graphify candidate, valid declarations, duplicate IDs, raw credentials, runtime evidence, destructive approval, malformed risk types, secret-path traversal, resource/action/effect invariants, and malformed input schemas.
+- Deterministic validator: authored in `tools/validate_tool_registry.py` and wired into `tools/validate_toolkit.py`; schema enums, required operation fields, input/output schema structure, permission-profile references, role IDs, capability/resource allowlists, action/effect limits, and risk ceilings are checked.
+- Unit tests: added in `tests/test_tool_registry.py` for the committed Graphify candidate, valid declarations, duplicate IDs, raw credentials, runtime evidence, destructive approval, malformed risk types, secret-path traversal, resource/action/effect invariants, malformed input schemas, unknown profile references/roles, and profile-bound capability/scope/action/effect/risk violations.
 - Runtime discovery: `tools/discover_codex_runtime.py` performs read-only CLI/MCP/plugin preflight, emits sanitized JSON, uses no shell, applies timeouts, extracts names only, discards raw command output and has mocked tests in `tests/test_runtime_discovery.py`.
 - Runtime snapshot schema: `schemas/runtime-capability-snapshot.schema.json`.
 - MCP adapter lifecycle and security contract: `docs/mcp-adapter-contract.md`.
