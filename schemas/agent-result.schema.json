@@ -401,69 +401,7 @@
     "initiative_proposals": {
       "type": "array",
       "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "proposal_type",
-          "title",
-          "reason",
-          "evidence_refs",
-          "benefit",
-          "risk",
-          "effort",
-          "recommended_status"
-        ],
-        "properties": {
-          "proposal_type": {
-            "type": "string",
-            "enum": [
-              "problem",
-              "improvement",
-              "opportunity"
-            ]
-          },
-          "title": {
-            "type": "string",
-            "minLength": 3
-          },
-          "reason": {
-            "type": "string",
-            "minLength": 5
-          },
-          "evidence_refs": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "benefit": {
-            "type": "string",
-            "minLength": 3
-          },
-          "risk": {
-            "type": "string",
-            "minLength": 3
-          },
-          "effort": {
-            "type": "string",
-            "enum": [
-              "small",
-              "medium",
-              "large",
-              "unknown"
-            ]
-          },
-          "recommended_status": {
-            "type": "string",
-            "enum": [
-              "accept_for_triage",
-              "defer",
-              "reject"
-            ]
-          }
-        }
+        "$ref": "initiative-proposal.schema.json"
       }
     },
     "evaluation": {

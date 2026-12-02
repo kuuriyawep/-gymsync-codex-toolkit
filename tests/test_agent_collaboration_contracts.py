@@ -23,6 +23,8 @@ class AgentCollaborationContractTests(unittest.TestCase):
             "review_requested", "review_submitted",
             "disagreement_raised", "disagreement_resolved",
             "incident_escalated", "incident_acknowledged", "incident_closed",
+            "initiative_proposal_submitted", "initiative_proposal_triaged",
+            "initiative_proposal_decision_recorded", "initiative_proposal_duplicate_linked",
         }.issubset(events))
 
     def test_records_link_interactions_and_preserve_evidence(self):
@@ -43,6 +45,18 @@ class AgentCollaborationContractTests(unittest.TestCase):
         rule = next(rule for rule in SCHEMA["allOf"]
                     if rule["if"]["properties"]["event_type"].get("const") == "incident_escalated")
         self.assertTrue({"severity", "dedupe_fingerprint"}.issubset(rule["then"]["required"]))
+
+    def test_initiative_lifecycle_requires_stable_identity_and_codex_decision(self):
+        events = set(SCHEMA["properties"]["event_type"]["enum"])
+        self.assertTrue({
+            "initiative_proposal_submitted", "initiative_proposal_triaged",
+            "initiative_proposal_decision_recorded", "initiative_proposal_duplicate_linked",
+        }.issubset(events))
+        self.assertEqual(SCHEMA["properties"]["proposal_id"]["pattern"], "^IP-[a-z0-9-]+$")
+        decision_rule = next(rule for rule in SCHEMA["allOf"]
+                             if rule["if"]["properties"]["event_type"].get("const") == "initiative_proposal_decision_recorded")
+        self.assertIn("codex_decision", decision_rule["then"]["required"])
+        self.assertEqual(decision_rule["then"]["properties"]["sender"]["const"], "codex")
 
     def test_contract_preserves_codex_authority_and_ownership(self):
         for phrase in (

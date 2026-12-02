@@ -44,7 +44,11 @@
         "disagreement_resolved",
         "incident_escalated",
         "incident_acknowledged",
-        "incident_closed"
+        "incident_closed",
+        "initiative_proposal_submitted",
+        "initiative_proposal_triaged",
+        "initiative_proposal_decision_recorded",
+        "initiative_proposal_duplicate_linked"
       ]
     },
     "status": {
@@ -58,7 +62,11 @@
         "resolved",
         "escalated",
         "acknowledged",
-        "closed"
+        "closed",
+        "submitted",
+        "triaged",
+        "decided",
+        "duplicate"
       ]
     },
     "workflow_id": {
@@ -219,7 +227,14 @@
         "string",
         "null"
       ],
-      "minLength": 8
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "proposal_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^IP-[a-z0-9-]+$"
     }
   },
   "allOf": [
@@ -274,6 +289,67 @@
         "required": [
           "severity",
           "dedupe_fingerprint"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "initiative_proposal_submitted",
+              "initiative_proposal_triaged",
+              "initiative_proposal_decision_recorded",
+              "initiative_proposal_duplicate_linked"
+            ]
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "proposal_id": {
+            "type": "string",
+            "pattern": "^IP-[a-z0-9-]+$"
+          },
+          "dedupe_fingerprint": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "proposal_id",
+          "dedupe_fingerprint"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "initiative_proposal_decision_recorded"
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "decided"
+          },
+          "sender": {
+            "const": "codex"
+          },
+          "codex_decision": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "codex_decision"
         ]
       }
     }

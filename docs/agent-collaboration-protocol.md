@@ -82,3 +82,23 @@ The existing workflow ledger remains the workflow-state record. Collaboration re
 ## 9. Acceptance boundary
 
 Repository tests can validate schema shape, required fields, event vocabulary, and governance clauses. They cannot prove agent-to-agent delivery, independence, arbitration quality, incident response latency, or runtime enforcement. Those remain NOT_RUN / BLOCKED until a trusted Codex/runtime host exists and behavioral evaluations are executed.
+
+
+## 10. Initiative proposal lifecycle
+
+Initiative proposals are advisory records, not task assignments, approvals, or execution permissions. Agents may submit a proposal with a stable `proposal_id` and a deterministic `dedupe_fingerprint` (SHA-256 over the normalized proposal identity: proposal type, normalized title, and primary affected scope). Retries of the same proposal reuse both identifiers; a materially different scope or problem receives a new identity. Codex checks for an existing fingerprint before triage and links duplicates to the canonical proposal rather than creating repeated work or notifications.
+
+The agent-result proposal contract requires evidence references, benefit, risk, effort, dependencies, required specialist roles, and a recommended approval level. `recommended_status` is only an agent recommendation. `execution_authorized` is always false in an agent proposal.
+
+Use append-only collaboration records for these lifecycle events:
+
+| Event | Sender / status | Meaning |
+|---|---|---|
+| `initiative_proposal_submitted` | Agent / `submitted` | Proposal entered Codex's triage queue |
+| `initiative_proposal_triaged` | Codex / `triaged` | Codex reviewed evidence, scope, duplication, dependencies, and risk |
+| `initiative_proposal_decision_recorded` | Codex / `decided` | Codex records accept, reject, defer, needs-more-evidence, or no-action with rationale and timestamp |
+| `initiative_proposal_duplicate_linked` | Codex / `duplicate` | Duplicate is linked to the canonical proposal; no second execution item is created |
+
+Every lifecycle event carries the same `proposal_id` and `dedupe_fingerprint`. Decision events must be authored by Codex and include `codex_decision`; a specialist cannot record or impersonate that decision. A Codex decision to accept means accepted for planning/triage only, not authorization to execute. Required user approval remains separate and must be obtained before any gated action. The workflow ledger remains the source of task execution state; proposal events do not create a parallel task engine.
+
+Schema and static tests validate the record shape and authority boundary only. Deduplication behavior, notification delivery, and live triage remain BLOCKED / NOT_RUN until a trusted runtime is available.
