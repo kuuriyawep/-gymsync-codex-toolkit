@@ -91,6 +91,22 @@ class SecretScannerTests(unittest.TestCase):
 
             self.assertEqual(scan_secrets.scan_file(external, root), [])
 
+
+    def test_direct_scan_rejects_symlinked_parent_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            actual = root / "actual"
+            actual.mkdir()
+            target = actual / "credentials.env"
+            target.write_text("AWS_ACCESS_KEY_ID=AKIA1234567890ABCDEF", encoding="utf-8")
+            alias = root / "alias"
+            try:
+                alias.symlink_to(actual, target_is_directory=True)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks are not supported in this environment")
+
+            self.assertEqual(scan_secrets.scan_file(alias / "credentials.env", root), [])
+
     def test_oversized_files_are_not_read_or_scanned(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
