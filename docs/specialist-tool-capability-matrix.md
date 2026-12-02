@@ -38,8 +38,8 @@ The capability owner is accountable for the work product, not automatically auth
 | R0 | Read-only inspection | May proceed within configured source scope |
 | R1 | Research, analysis, and proposal | May proceed; no external side effect |
 | R2 | Isolated reversible change or test | Requires explicit task scope, sandbox/test target, and verification |
-| R3 | Shared repository or shared-environment mutation | Codex authorization and independent review required |
-| R4 | Commit/merge/deploy, destructive data operation, permission/security change, or consequential external action | Explicit user approval bound to the exact action and target |
+| R3 | Shared repository or shared-environment mutation | Codex authorization and bounded scope; independent review is asynchronous quality input, not a serial blocker |
+| R4 | Deploy, destructive data operation, permission/security change, production mutation, or consequential external action | Explicit user approval bound to the exact action and target. Toolkit PR merges are a narrow delegated exception for Codex under the gates in `AGENTS.md` |
 
 Least-privilege rules:
 1. Grant only the operations needed for the assigned task; deny by default.
@@ -89,3 +89,10 @@ For each capability, verify:
 7. Results include reproducible evidence and redaction checks.
 
 WS4 can pass its repository-side contract gate while live capabilities remain BLOCKED, provided every gap is explicit. Live specialist execution, browser interaction, database scenario execution, continuous monitoring, and host permission enforcement remain NOT_RUN / BLOCKED until tested in a trusted runtime.
+
+
+## Delegated toolkit PR merge exception
+
+The user has delegated toolkit-repository PR merge authority to Codex. This does not authorize implementers or specialist agents to merge. Codex may merge only after exact-head required CI passes, the full diff is verified within approved repository scope, known critical/high or other blocking findings are resolved, and the merge is bound to the expected head SHA. Record the resulting merge SHA and evidence in `PROJECT_STATE.md`.
+
+Independent review is asynchronous weekly quality control; continue bounded work while review is pending and incorporate actionable findings when received. This exception does not extend to deployments, production, permission/repository-setting changes, credentials, destructive operations outside PR merging, or external communications.

@@ -5,7 +5,7 @@
 
 ## Core rule
 
-The registry is descriptive. It records what an adapter claims to expose; it does not authorize execution. Actual permission is determined by runtime sandbox/approval controls plus the user's explicit approval for the current action.
+The registry is descriptive. It records what an adapter claims to expose; it does not authorize execution. Actual permission is determined by runtime sandbox/approval controls, the approved task scope, and the user's approval where required. The user has separately delegated toolkit-repository PR merge authority to Codex under the conditions in `AGENTS.md` and `PROJECT_STATE.md`.
 
 Default policy is **DENY**. A tool or operation is unavailable unless it is actually exposed by the host, configured, and permitted for the current task.
 
@@ -17,8 +17,8 @@ Default policy is **DENY**. A tool or operation is unavailable unless it is actu
 | `planner` | Read relevant project evidence and schemas | None | Implementation, file writes, commits, external actions |
 | `reviewer` | Read diffs, source, tests, reports | Safe read-only test execution | Editing reviewed files, approving own changes, commits |
 | `security_auditor` | Read-only threat modeling/configuration inspection | Safe defensive checks in approved fixtures | Exploitative actions, credential extraction, destructive tests, production changes |
-| `implementer` | Read relevant files | Write/test tools within explicitly approved task scope | Self-authorizing permissions, commits/merges/pushes without approval, deployment, production writes |
-| Codex coordinator | Host-exposed capabilities permitted by current session | Requests user approval when required | Claiming unavailable tools exist or bypassing runtime controls |
+| `implementer` | Read relevant files | Write/test tools within explicitly approved task scope | Self-authorizing permissions, commits or pushes, merges outside Codex's delegated toolkit-PR authority, deployment, production writes |
+| Codex coordinator | Host-exposed capabilities permitted by current session | May merge toolkit-repository PRs under the user's delegated authority after exact-head CI and diff/scope/blocker checks; requests user approval for other gated actions | Claiming unavailable tools exist or bypassing runtime controls |
 
 ## Risk and approval defaults
 
@@ -37,7 +37,7 @@ A tool description, skill, agent, or adapter manifest cannot enable:
 - Bypassing platform sandbox or approval controls.
 - Expansion into unrelated repositories, accounts, or environments.
 - Destructive production actions without exact approval.
-- Autonomous commits, merges, pushes, deployments, or external communications.
+- Unauthorized commits, pushes, merges outside Codex's delegated toolkit-PR authority, deployments, or external communications.
 - Treating MCP annotations or agent self-reports as authorization.
 
 ## Resource/action/effect model
@@ -70,3 +70,15 @@ Before an adapter can be marked `verified`, it must have:
 8. Tests for denied, allowed, approval-required, malformed input, timeout, and failure behavior.
 
 A schema-valid manifest is not proof that a tool is installed, connected, authorized, or runtime-verified.
+
+
+## Delegated toolkit PR merge authority
+
+The user has delegated toolkit-repository PR merge authority to Codex. A PR may be merged without a separate per-PR approval only after:
+- exact PR head SHA and base are verified immediately before merge;
+- all required CI checks pass for that exact head;
+- the complete diff is reviewed against the approved toolkit-only scope;
+- all known critical/high findings and other correctness/security/data-integrity blockers are resolved;
+- the merge uses the expected head SHA and the resulting merge SHA/evidence is recorded.
+
+This is a narrow exception to generic merge approval defaults. It does not authorize direct commits to main, arbitrary pushes, deployment, GymSync production changes, destructive operations outside PR merging, permission/repository-setting changes, credentials, or external effects. Independent review remains asynchronous weekly quality control, not a serial blocker for implementation.

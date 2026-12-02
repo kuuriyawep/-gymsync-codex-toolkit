@@ -34,3 +34,12 @@ For these tasks, Codex may perform safe read-only discovery and prepare a concis
 - Do not interrupt the user for routine implementation details that are within the approved plan. Ask only when a product decision, missing requirement, or material trade-off cannot be safely inferred.
 - Keep the user informed at meaningful checkpoints. Occasionally invite additional ideas at natural decision points, without making every small step wait for a response.
 - Codex remains the primary coordinator and is accountable for the final outcome. Delegated agents do not receive broader authority than Codex has.
+
+
+## Delegated toolkit pull-request merge authority
+
+The user has explicitly delegated merge authority for pull requests in `kuuriyawep/-gymsync-codex-toolkit` to Codex. A separate per-PR approval prompt is not required when all of these conditions hold: exact PR head and base are verified; required CI passes for that exact head; the complete diff is within the approved toolkit-repository scope; known critical/high and other correctness, security, or data-integrity blockers are resolved; and the merge is executed with the expected head SHA. Codex records the merge SHA and verification evidence in `PROJECT_STATE.md`.
+
+Independent review is asynchronous weekly quality control, not a serial implementation or merge gate when the above conditions pass. Codex continues safe, bounded, non-overlapping work while review is pending and incorporates actionable findings when received.
+
+This delegation is limited to PR merges in this toolkit repository. It does not authorize deployment, GymSync application/database/production changes, direct arbitrary pushes, permission or repository-setting changes, credential handling, destructive operations outside PR merging, or external-service effects. Those remain subject to their existing approval gates.

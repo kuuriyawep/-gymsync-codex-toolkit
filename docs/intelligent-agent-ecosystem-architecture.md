@@ -138,10 +138,10 @@ Use existing evaluation cases, rubrics, runner, and result conventions where pos
 | R0 | Read repository/docs, inspect metadata | automatic within scope |
 | R1 | Analyze, research, draft plan, propose | automatic; report to Codex |
 | R2 | Changes in isolated worktree or disposable test fixture | policy-bounded; explicit task authorization and verification |
-| R3 | Shared branch/repository changes, shared state | Codex authorization and required review; user approval where repository policy requires |
-| R4 | Commit/merge/deploy, production or destructive database operation, permission/security changes, external consequential communication | explicit user approval bound to exact action |
+| R3 | Shared branch/repository changes, shared state | Codex authorization and bounded scope; independent review is asynchronous quality input, not a serial blocker |
+| R4 | Deploy, production or destructive database operation, permission/security changes, external consequential communication | Explicit user approval bound to exact action. Toolkit PR merges are delegated to Codex under the exact-head CI, diff/scope, and blocker-resolution gates in §13 |
 
-Use isolated worktrees, checkpoints, and rollback plans for changes. Agents cannot modify the risk policy or their own permissions. Existing repository-specific approval rules remain in force; this matrix does not weaken them.
+Use isolated worktrees, checkpoints, and rollback plans for changes. Agents cannot modify the risk policy or their own permissions. The user's delegated toolkit PR merge authority is the only merge exception documented here; all other repository-specific approval rules remain in force.
 
 ## 13. Failure, recovery, and escalation
 
