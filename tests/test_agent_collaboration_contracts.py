@@ -58,7 +58,8 @@ class AgentCollaborationContractTests(unittest.TestCase):
         self.assertIn("codex_decision", decision_rule["then"]["required"])
         self.assertEqual(decision_rule["then"]["properties"]["sender"]["const"], "codex")
         triage_rule = next(rule for rule in SCHEMA["allOf"]
-                           if "initiative_proposal_triaged" in rule["if"]["properties"]["event_type"].get("enum", []))
+                           if "initiative_proposal_triaged" in rule["if"]["properties"]["event_type"].get("enum", [])
+                           and "sender" in rule["then"].get("properties", {}))
         self.assertEqual(triage_rule["then"]["properties"]["sender"]["const"], "codex")
 
     def test_contract_preserves_codex_authority_and_ownership(self):

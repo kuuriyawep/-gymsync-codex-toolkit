@@ -227,7 +227,7 @@ class AgentIntelligenceReportContractTests(unittest.TestCase):
         ):
             with self.subTest(heading=heading):
                 self.assertIn(heading, TEMPLATE)
-        self.assertIn("proposal is not authorization", TEMPLATE)
+        self.assertIn("A recommendation is not a Codex decision, task assignment, approval, or authorization.", TEMPLATE)
         self.assertIn("Do not silently write or overwrite canonical shared memory.", TEMPLATE)
 
 
