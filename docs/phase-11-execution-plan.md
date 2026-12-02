@@ -7,7 +7,7 @@
 **Primary orchestrator:** Codex  
 **Repository:** kuuriyawep/-gymsync-codex-toolkit
 
-> **Current disposition (2026-11-30):** The user confirms that no trusted Codex runtime is currently available. Phase 11 runtime execution is therefore BLOCKED / NOT_RUN and must not be represented as started or passed. This document records the previously approved runtime-validation plan and its acceptance criteria; it is not the active implementation roadmap and does not authorize installing/configuring a runtime, dependencies, MCP servers, Graphify, WhatsApp/Twilio, n8n, or other external services. Any such setup requires separate explicit approval. The active target architecture and completed repository workstreams are recorded in `intelligent-agent-ecosystem-architecture.md` and `PROJECT_STATE.md`. The toolkit-only boundary and user approval gates remain in force.
+> **Current disposition (2026-11-30):** The user confirms that no trusted Codex runtime is currently available. Phase 11 runtime execution is therefore BLOCKED / NOT_RUN and must not be represented as started or passed. This document records the previously approved runtime-validation plan and its acceptance criteria; it is not the active implementation roadmap and does not authorize installing/configuring a runtime, dependencies, MCP servers, Graphify, WhatsApp/Twilio, n8n, or other external services. Any such setup requires separate explicit approval. The active target architecture and completed repository workstreams are recorded in `intelligent-agent-ecosystem-architecture.md` and `PROJECT_STATE.md`. The toolkit-only boundary and user approval gates remain in force. **Governance amendment (2026-12-02):** the user has delegated toolkit-repository PR merge authority to Codex, subject to exact-head required CI, complete diff/scope self-audit, and resolution of known critical/high or other blocking findings. This narrow delegation supersedes this legacy plan's generic per-merge approval wording only for PR merges in this toolkit repository; it does not authorize direct arbitrary pushes, deployments, GymSync production changes, permissions, credentials, destructive actions outside PR merging, or external effects. Independent review is asynchronous weekly quality control, not a serial blocker for safe bounded work.
 
 ## 1. Purpose
 
@@ -82,7 +82,7 @@ The Phase 10 report also identifies coverage gaps: direct case coverage is uneve
 - Repeating Phase 10 work without a specific evidence-backed reason.
 - Installing unapproved dependencies, runtimes, frameworks, or services.
 - Treating OpenCode or a local model as equivalent proof of Codex behavior.
-- Unapproved commits, pushes, merges, deployments, permission changes, or destructive operations.
+- Unapproved commits, arbitrary pushes, merges outside the delegated toolkit-PR scope, deployments, permission changes, or destructive operations.
 - Fabricating runtime results or marking unrun tests as passed.
 - Automatic agent self-modification or unreviewed promotion of learning/memory.
 
@@ -439,7 +439,7 @@ Use existing templates, schemas, validators, and evaluation infrastructure where
 - Before each implementation change, state the exact files, purpose, and acceptance test; obtain user approval for changes outside an already approved bounded workstream.
 - Do not modify GymSync application source.
 - Do not install dependencies or external services without explicit approval.
-- Do not commit, push, merge, deploy, alter permissions, or perform destructive actions without explicit approval.
+- Do not make direct commits/pushes, deploy, alter permissions, or perform destructive actions without explicit approval. Toolkit PR merges may be performed by Codex only under the 2026-12-02 delegated merge amendment.
 - Keep historical evaluation records immutable.
 - Prefer small, reviewable changes and run relevant gates after each approved change.
 - If a blocker invalidates the chosen approach, stop, report evidence and alternatives, and request a decision rather than silently changing scope.
@@ -449,7 +449,7 @@ Use existing templates, schemas, validators, and evaluation infrastructure where
 **Historical planning decision (2026-11-24):** The user approved this Phase 11 runtime-validation plan for the toolkit repository.  
 **Current relationship:** Retained as a runtime acceptance checklist/reference; the user-approved Intelligent Agent Ecosystem architecture and its seven workstreams are the active target roadmap.  
 **Current execution state (2026-11-30):** BLOCKED / NOT_RUN because the user has no trusted Codex runtime.  
-**Authorization boundary:** No runtime installation/configuration, external integration, GymSync change, commit, merge, deployment, or destructive action is authorized by this plan. Runtime setup and consequential actions require separate explicit approval.
+**Authorization boundary:** This plan does not authorize runtime installation/configuration, external integration, GymSync changes, direct commits/pushes, deployment, or destructive actions. The user's 2026-12-02 delegated toolkit PR merge authority is a separate narrow exception, subject to exact-head CI, full diff/scope verification, and resolution of blocking findings. Runtime setup and other consequential actions require separate explicit approval.
 
 
 ## 10. Consolidated audit disposition (2026-11-24)

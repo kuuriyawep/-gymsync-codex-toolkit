@@ -1,6 +1,6 @@
 # GymSync Intelligent Agent Ecosystem — Architecture Specification
 
-**Status:** USER-APPROVED TARGET ARCHITECTURE; WS1–WS7 and cross-cutting Integration Readiness & End-to-End Validation are merged. PR #25 QA hardening and PR #26 documentation/evaluation reconciliation are also merged. PR #26 merge commit: `a74a6a2dea81fd40ebb9a2bef37b3506434504cb`; its exact-source-head CI run #464 passed repository quality gates. Live runtime/behavioral acceptance remains BLOCKED / NOT_RUN.  
+**Status:** USER-APPROVED TARGET ARCHITECTURE; WS1–WS7 and cross-cutting Integration Readiness & End-to-End Validation are merged. PR #25 QA hardening, PR #26 documentation/evaluation reconciliation, and PR #27 post-PR #26 checkpoint reconciliation are merged. PR #27 merge commit: `06d2c43e7fc684671367ea250185b276e804c2df`. PR #28 Initiative Proposal Lifecycle Hardening is in progress; current branch/CI status is recorded in `PROJECT_STATE.md`. Live runtime/behavioral acceptance remains BLOCKED / NOT_RUN.  
 **Authority:** The user is the final decision authority. Codex is the single accountable orchestrator.  
 **Scope:** This specification governs the reusable Codex toolkit repository only. It does not authorize changes to the GymSync application, production systems, external services, or credentials.  
 **Architecture principle:** **Autonomy without losing governance.**
