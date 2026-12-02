@@ -10,31 +10,26 @@
 **Checkpoint date:** 2026-12-02  
 **Repository:** `kuuriyawep/-gymsync-codex-toolkit`  
 **Default branch:** `main`  
-**Verified main HEAD:** `06d2c43e7fc684671367ea250185b276e804c2df` — PR #27 squash merge commit.  
-**PR #27:** Merged by Codex under the user's delegated toolkit PR merge authority on 2026-12-02.  
-**PR #28:** Initiative Proposal Lifecycle Hardening; active branch `feat/initiative-proposal-lifecycle`; current work addresses four actionable P2 review findings and adds repository operating-governance rules.  
-**PR #27 exact-head CI:** Workflow run #467 (`46893146794`) passed on source head `3cbfdc5a5a5ccde996111e8c71aec7dd36c6d30a`.  
-**PR #28 implementation CI:** Workflow run #46918347762 passed on exact head `a7be3cc2532ddbb02d6052de1eb9d88824691633` after the four review findings were fixed, governance policies reconciled, and canonical fingerprint validation added. The final checkpoint-only update is covered by the latest PR checks.  
-**Repository visibility:** GitHub metadata reported `public` in the last verified check. This conflicts with the user's earlier private-repository intent. No visibility change is authorized or performed.  
+**Verified main HEAD:** `6cb0ea7285eadd3dd74355f0e9592422e787f00b` — PR #28 squash merge commit.  
+**PR #27:** Merged; merge commit `06d2c43e7fc684671367ea250185b276e804c2df`.  
+**PR #28:** Merged; merge commit `6cb0ea7285eadd3dd74355f0e9592422e787f00b`. Exact PR-head CI run #46918650948 passed on source head `5870a408f5a81e6f71a6f877255aec9097cbd5e8`, with 236 unit tests and all quality-gate steps successful.  
+**Repository visibility:** GitHub metadata reports `public`; this conflicts with the user's earlier private-repository intent. No visibility change is authorized or performed.  
 **Project owner / final decision authority:** User  
 **Primary coordinator:** Codex  
 **Runtime status:** No trusted Codex runtime is currently available. Live runtime, behavioral, integration, host-permission enforcement, and end-to-end acceptance remain BLOCKED / NOT_RUN.  
-**Change-control:** User delegated merge authority for toolkit-repository PRs to Codex. Codex may merge after exact-head required CI passes, complete diff/scope verification, and resolution of known critical/high or other blocking findings. Independent review is a weekly quality-control input, not a mandatory serial blocker. This authority does not extend to deployment, GymSync production, external services, credentials, permissions, repository settings, or destructive operations outside PR merge.
+**Change-control:** User delegated merge authority for toolkit-repository PRs to Codex. Merge only after exact-head required CI, complete diff/scope self-audit, and resolution of known critical/high or other blocking findings. Independent review is weekly asynchronous quality input, not a serial blocker. No deployment, GymSync production changes, external integrations, credentials, permissions, repository settings, or destructive actions outside PR merging are authorized.
 
 ## QUICK START / CURRENT STATE
 
-- **Canonical target architecture:** `docs/intelligent-agent-ecosystem-architecture.md`. It governs the Codex-first, event-driven, multi-agent target: Codex is the central orchestrator; specialist agents operate within bounded roles; agents may propose work; Codex triages proposals; the user retains final authority for high-risk actions.
-- **Completed repository work:** WS1–WS7, Integration Readiness & End-to-End Validation, PR #25 QA hardening, PR #26 evaluation reconciliation, and PR #27 post-PR #26 state reconciliation are merged. Do not reopen or repeat completed work without new evidence.
-- **Current active workstream:** Initiative Proposal Lifecycle Hardening on PR #28. Current fixes address fingerprint compatibility, event-specific status/sender enforcement, and canonical fingerprint serialization. Repository-only; no runtime/integration work.
-- **Evaluation inventory:** 123 case specifications are mapped; 13/13 skill scorecards meet the authored 3/2/1 coverage minimum. These are authored/static artifacts, not behavioral passes.
-- **Runtime blocker:** No trusted Codex runtime is available. Do not claim skill discovery/loading behavior, live agent delegation, persistent event execution, host-level permission enforcement, Graphify operation, WhatsApp/Twilio/n8n delivery, or end-to-end acceptance. Keep applicable criteria BLOCKED or NOT_RUN until direct evidence exists in a trusted runtime.
+- **Canonical target architecture:** `docs/intelligent-agent-ecosystem-architecture.md`. Codex remains the central orchestrator; specialist agents operate within bounded roles; proposals are advisory; Codex triages them.
+- **Completed repository work:** WS1–WS7, Integration Readiness & End-to-End Validation, PR #25 QA hardening, PR #26 evaluation reconciliation, PR #27 checkpoint reconciliation, and PR #28 Initiative Proposal Lifecycle Hardening are merged.
+- **Current active workstream:** Secret Scanner Symlink Boundary Hardening on branch `fix/secret-scanner-symlink-boundary`. Read-only audit found that the scanner's file walk and direct file reader followed symlinks, allowing a repository scan to read a target outside the configured root. The remediation skips symlink files/directories, enforces resolved-root containment for direct scans, caps bytes read, and adds regression tests.
+- **Evaluation inventory:** 123 authored case specifications are mapped; 13/13 skill scorecards meet the authored 3/2/1 coverage minimum. These are static artifacts, not behavioral passes.
+- **Runtime blocker:** No trusted Codex runtime is available. Keep skill discovery/loading, live agent delegation, persistent event execution, host-level permission enforcement, Graphify operation, WhatsApp/Twilio/n8n delivery, and end-to-end acceptance BLOCKED / NOT_RUN until direct evidence exists.
 - **Integrations:** WhatsApp/Twilio/n8n, Graphify runtime, persistent background execution, and live permission enforcement are not verified or installed. No external integration, dependency installation, credential setup, or runtime configuration is authorized.
-- **Roadmap relationship:** The seven-workstream target architecture is the active product/architecture roadmap. Phase 11 documents are runtime-validation plans/references, not competing implementation roadmaps. Runtime execution remains blocked by the missing trusted runtime.
-- **Known repository housekeeping:** PR #8 remains an old open draft and is untouched. Repository visibility is reported as public; do not change it without separate explicit approval.
-- **Hard boundary:** Toolkit repository only. No GymSync application, database, production, deployment, external-service, credential, permission, or repository-visibility changes.
-- **Operating cadence:** Continue bounded, non-overlapping work while independent review is pending. Record actionable findings and resolve them; do not wait for the weekly report cycle. Prepare a weekly report of progress, PRs, CI, review findings, blockers, and next steps.
-- **Merge procedure:** Codex may merge toolkit PRs after checking the exact PR head, required CI, full diff, approved scope, and absence of unresolved critical/high or blocking findings. Record merge SHA and evidence. No per-PR user confirmation is required within this delegated scope.
-- **Immediate next action:** Finish PR #28 remediation, rerun exact-head CI, perform final diff/self-audit, then merge if all gates pass. Continue with the next prioritized repository-only gap while independent review remains asynchronous. Keep runtime acceptance BLOCKED / NOT_RUN.
+- **Known repository housekeeping:** PR #8 remains an old open draft and is untouched. Repository visibility is public; do not change it without separate explicit approval.
+- **Operating cadence:** Continue bounded, non-overlapping work while review is pending. Prepare a weekly report covering progress, PRs, CI, review findings, blockers, runtime acceptance, and next work; do not pause implementation for the reporting cycle.
+- **Immediate next action:** Complete scanner symlink/root-boundary regression coverage, run exact-head CI, inspect the full diff, and merge only if all gates pass.
 ## Historical checkpoint archive
 
 The dated checkpoints and project history below are preserved for traceability. They describe the state and decisions at the time they were written; where they conflict with the Quick Start / Current State above or current repository evidence, the current checkpoint and verified source take precedence.
