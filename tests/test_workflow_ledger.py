@@ -311,6 +311,21 @@ class WorkflowLedgerTests(unittest.TestCase):
             self.assertFalse((outside / "events.jsonl").exists())
             self.assertFalse((outside / "snapshot.json").exists())
 
+
+    def test_workflow_directory_symlink_to_sibling_is_rejected(self):
+        with tempfile.TemporaryDirectory() as store_dir:
+            store = Path(store_dir)
+            sibling = store / "real-workflow"
+            sibling.mkdir()
+            link = store / "linked-workflow"
+            try:
+                link.symlink_to(sibling, target_is_directory=True)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks are not supported in this environment")
+            ledger = WorkflowLedger(store, "linked-workflow")
+            with self.assertRaises(LedgerError):
+                ledger.show()
+
     def test_event_log_symlink_is_rejected_for_reads_and_writes(self):
         with tempfile.TemporaryDirectory() as outside_dir:
             outside = Path(outside_dir) / "external-events.jsonl"
