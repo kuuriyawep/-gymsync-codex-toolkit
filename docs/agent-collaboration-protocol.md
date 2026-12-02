@@ -47,7 +47,7 @@ A recipient may decline or be unavailable. Do not silently treat no response as 
 4. Codex records the outcome and rationale. Outcomes: accept, reject, defer, needs_more_evidence, no_action.
 5. An unresolved disagreement remains explicitly unresolved and is reported to the user when it affects correctness, safety, or a consequential decision.
 
-Codex may arbitrate technical recommendations within approved scope. User approval remains mandatory for R3/R4 or other gated actions under repository governance. A decision record is not an approval token.
+Codex may arbitrate technical recommendations within approved scope. User approval remains mandatory for R3/R4 or other gated actions under repository governance, except toolkit-repository PR merges that fall within the user's explicit delegation to Codex and satisfy the merge gates in `AGENTS.md`. A decision record is not an approval token.
 
 ## 6. Incident escalation
 
