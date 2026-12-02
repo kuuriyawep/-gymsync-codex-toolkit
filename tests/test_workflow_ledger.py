@@ -290,6 +290,49 @@ class WorkflowLedgerTests(unittest.TestCase):
         self.ledger.recover()
         self.assertTrue(self.ledger.verify()[0])
 
+
+    def test_workflow_directory_symlink_is_rejected_before_external_write(self):
+        with tempfile.TemporaryDirectory() as store_dir, tempfile.TemporaryDirectory() as outside_dir:
+            store = Path(store_dir)
+            outside = Path(outside_dir)
+            (store / "linked-workflow").symlink_to(outside, target_is_directory=True)
+            ledger = WorkflowLedger(store, "linked-workflow")
+            with self.assertRaises(LedgerError):
+                ledger.create(
+                    objective="Reject linked workflow directory.",
+                    primary_workflow="security-test",
+                    scope=["docs/"],
+                    acceptance_criteria=["External store remains untouched."],
+                    idempotency_key="symlink-workflow-create",
+                )
+            self.assertFalse((outside / "events.jsonl").exists())
+            self.assertFalse((outside / "snapshot.json").exists())
+
+    def test_event_log_symlink_is_rejected_for_reads_and_writes(self):
+        with tempfile.TemporaryDirectory() as outside_dir:
+            outside = Path(outside_dir) / "external-events.jsonl"
+            outside.write_text(self.ledger.events_path.read_text(encoding="utf-8"), encoding="utf-8")
+            self.ledger.events_path.unlink()
+            self.ledger.events_path.symlink_to(outside)
+            with self.assertRaises(LedgerError):
+                self.ledger.read_events()
+            with self.assertRaises(LedgerError):
+                self.ledger.checkpoint("Must not append externally", "Stop", idempotency_key="event-link-append")
+            self.assertEqual(outside.read_text(encoding="utf-8").count("\n"), 1)
+
+    def test_snapshot_symlink_is_rejected_for_reads_and_writes(self):
+        with tempfile.TemporaryDirectory() as outside_dir:
+            outside = Path(outside_dir) / "external-snapshot.json"
+            original = self.ledger.snapshot_path.read_text(encoding="utf-8")
+            outside.write_text(original, encoding="utf-8")
+            self.ledger.snapshot_path.unlink()
+            self.ledger.snapshot_path.symlink_to(outside)
+            with self.assertRaises(LedgerError):
+                self.ledger.read_snapshot()
+            with self.assertRaises(LedgerError):
+                self.ledger.write_snapshot(json.loads(original))
+            self.assertEqual(outside.read_text(encoding="utf-8"), original)
+
     def test_existing_lock_blocks_concurrent_writer(self):
         self.ledger.lock_path.write_text("pid=123\n", encoding="ascii")
         with self.assertRaises(module.LedgerLocked):
