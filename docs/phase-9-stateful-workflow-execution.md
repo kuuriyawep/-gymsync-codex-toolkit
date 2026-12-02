@@ -2,7 +2,7 @@
 
 **Status:** IMPLEMENTATION COMPLETE — local append-only ledger, hash-chain, state/approval/task gates, explicit recovery, and deterministic tests are implemented. Latest CI passed 117 tests; live Codex behavior remains deferred to Phase 11.  
 **Date:** 2026-11-18  
-**Inputs:** [Workflow orchestration skill](../.agents/skills/workflow-orchestration/SKILL.md), [Workflow brief](../templates/workflow-brief.md), [Agent task graph schema](../schemas/agent-task-graph.schema.json), [Phase 8 handoff/result contracts](../docs/phase-8-agent-capability-audit.md)
+**Inputs:** [Workflow orchestration skill](../.agents/skills/workflow-orchestration/SKILL.md), [Workflow brief](../templates/workflow-brief.md), [Agent task graph schema](../schemas/agent-task-graph.schema.json), [Phase 8 handoff/result contracts](../docs/phase-8-agent-capability-audit.md), [Workflow ledger filesystem boundary](./workflow-ledger-security.md)
 
 ## 1. Existing behavior and gap
 
@@ -97,6 +97,7 @@ Proposed local layout:
 - Each event has sequence number, event ID, timestamp, actor, event type, idempotency key, previous hash, minimal payload, and event hash.
 - `snapshot.json` is an atomically replaced projection containing current state, tasks, approval status, checkpoint, sequence number, and last event hash.
 - POSIX store/workflow directories must be private (mode `0700`) and ledger/lock files are created with restrictive permissions. On Windows, filesystem ACLs remain authoritative.
+- Workflow-ID directories and `events.jsonl`, `snapshot.json`, and writer-lock paths must be real filesystem entries, not symlinks. Directories and data files must remain beneath the configured store/workflow directory; no-follow opens are used where supported. A boundary violation fails closed without reading or writing the target. See [Workflow Ledger Filesystem Boundary](./workflow-ledger-security.md).
 - On startup/resume, verify the event chain and compare the snapshot to a replayed projection.
 - If the event chain is valid but the snapshot is stale/missing, rebuild it from events.
 - If the event chain is corrupt or has a sequence gap, stop and report BLOCKED; do not silently repair or truncate.
