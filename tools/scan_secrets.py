@@ -59,6 +59,14 @@ def candidate_files(root: Path = ROOT):
 def scan_file(path: Path, root: Path = ROOT) -> list[tuple[str, int]]:
     """Scan one regular file only when its resolved target remains inside root."""
     try:
+        root_absolute = root.absolute()
+        path_absolute = path.absolute()
+        relative_path = path_absolute.relative_to(root_absolute)
+        parent = root_absolute
+        for part in relative_path.parts[:-1]:
+            parent = parent / part
+            if parent.is_symlink():
+                return []
         root_resolved = root.resolve(strict=True)
         if path.is_symlink():
             return []
