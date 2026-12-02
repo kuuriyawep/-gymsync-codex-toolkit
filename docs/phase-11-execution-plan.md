@@ -35,13 +35,13 @@ A capability is not considered verified merely because its files, schemas, or de
 | Environment | Flexible execution environments, subject to evidence and security review |
 | Agent communication | Structured communication protocol; Codex controls workflow |
 | Approval governance | Risk-based approval |
-| User authority | High-risk actions require explicit user approval |
+| User authority | High-risk actions require explicit user approval, except toolkit PR merges delegated to Codex under the 2026-12-02 amendment |
 
 ### Risk-based approval
 
 - **Low risk:** reversible, bounded actions may run autonomously when repository instructions permit.
 - **Medium risk:** edits must remain within an explicitly approved task scope and ownership boundary.
-- **High risk:** commits, merges, deployments, destructive actions, permission changes, production writes, and consequential external side effects require explicit user approval.
+- **High risk:** deployments, destructive actions, permission changes, production writes, and consequential external side effects require explicit user approval. Toolkit PR merges are a narrow delegated exception for Codex after exact-head required CI, full diff/scope verification, and resolution of critical/high or other blocking findings.
 
 A subagent handoff never expands the parent task's permissions or user approval.
 
