@@ -60,7 +60,7 @@ class SecretScannerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
             root = Path(directory)
             external = Path(outside) / "outside.env"
-            external.write_text("AWS_ACCESS_KEY_ID=AKIA1234567890ABCDEF", encoding="utf-8")
+            external.write_text("AWS_ACCESS_KEY_ID=" + "AKIA" + "1234567890ABCDEF", encoding="utf-8")
             link = root / "linked.env"
             try:
                 link.symlink_to(external)
@@ -74,7 +74,7 @@ class SecretScannerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
             root = Path(directory)
             external = Path(outside) / "credentials.env"
-            external.write_text("AWS_ACCESS_KEY_ID=AKIA1234567890ABCDEF", encoding="utf-8")
+            external.write_text("AWS_ACCESS_KEY_ID=" + "AKIA" + "1234567890ABCDEF", encoding="utf-8")
             link_dir = root / "external"
             try:
                 link_dir.symlink_to(Path(outside), target_is_directory=True)
@@ -87,7 +87,7 @@ class SecretScannerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
             root = Path(directory)
             external = Path(outside) / "outside.txt"
-            external.write_text("key=AKIA1234567890ABCDEF", encoding="utf-8")
+            external.write_text("key=AKIA" + "1234567890ABCDEF", encoding="utf-8")
 
             self.assertEqual(scan_secrets.scan_file(external, root), [])
 
@@ -98,7 +98,7 @@ class SecretScannerTests(unittest.TestCase):
             actual = root / "actual"
             actual.mkdir()
             target = actual / "credentials.env"
-            target.write_text("AWS_ACCESS_KEY_ID=AKIA1234567890ABCDEF", encoding="utf-8")
+            target.write_text("AWS_ACCESS_KEY_ID=" + "AKIA" + "1234567890ABCDEF", encoding="utf-8")
             alias = root / "alias"
             try:
                 alias.symlink_to(actual, target_is_directory=True)
