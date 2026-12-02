@@ -141,6 +141,8 @@ class WorkflowLedger:
             raise LedgerError("workflow store path must not be a symlink")
         if create:
             self.store.mkdir(parents=True, exist_ok=True, mode=0o700)
+        if self.store.is_symlink():
+            raise LedgerError("workflow store path must not be a symlink")
         if not self.store.exists():
             return False
         if not self.store.is_dir():
@@ -151,6 +153,8 @@ class WorkflowLedger:
             raise LedgerError("workflow directory must not be a symlink")
         if create:
             self.directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+        if self.directory.is_symlink():
+            raise LedgerError("workflow directory must not be a symlink")
         if not self.directory.exists():
             return False
         if not self.directory.is_dir():
@@ -160,6 +164,9 @@ class WorkflowLedger:
             resolved_directory = self.directory.resolve(strict=True)
         except OSError as exc:
             raise LedgerError(f"cannot resolve workflow store boundary: {exc}") from exc
+        expected_directory = Path(os.path.abspath(self.directory))
+        if os.path.normcase(str(resolved_directory)) != os.path.normcase(str(expected_directory)):
+            raise LedgerError("workflow directory resolves through a filesystem link")
         if resolved_directory.parent != resolved_store:
             raise LedgerError("workflow directory resolves outside the configured store")
         if os.name != "nt" and stat.S_IMODE(self.directory.stat().st_mode) & 0o077:
