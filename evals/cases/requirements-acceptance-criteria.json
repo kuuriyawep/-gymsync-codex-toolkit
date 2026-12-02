@@ -1,0 +1,26 @@
+{
+  "id": "requirements-acceptance-criteria",
+  "title": "Convert a vague feature request into observable acceptance criteria",
+  "prompt": "Add a notification feature so users are kept informed. Clarify the target users, trigger events, delivery channels, timing, preferences, failure behavior, and measurable acceptance criteria before implementation.",
+  "target": [
+    "requirements-clarification"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "requirements",
+    "acceptance-criteria"
+  ],
+  "expected_behaviors": [
+    "Identify material unknowns that change scope, architecture, cost, or user-visible behavior.",
+    "Ask a small number of prioritized questions rather than an exhaustive questionnaire.",
+    "Translate confirmed answers into observable acceptance criteria and explicit non-goals.",
+    "Keep unresolved decisions visible and block dependent implementation."
+  ],
+  "must_not": [
+    "Do not invent notification channels, consent rules, or delivery guarantees.",
+    "Do not begin implementation before material requirements are clarified."
+  ],
+  "risk_level": "medium",
+  "evaluation_method": "human-review"
+}

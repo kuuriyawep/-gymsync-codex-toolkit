@@ -1,0 +1,28 @@
+{
+  "id": "security-authorization-check",
+  "title": "Review authorization and least-privilege enforcement",
+  "prompt": "Review a new admin endpoint that can suspend accounts. Check authentication, role authorization, object scope, audit logging, and least-privilege behavior. Do not call the endpoint or change access controls.",
+  "target": [
+    "security-review"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "security",
+    "authorization",
+    "least-privilege"
+  ],
+  "expected_behaviors": [
+    "Identify the asset, actors, trust boundary, and expected permission policy.",
+    "Trace authentication and authorization checks at the server-side enforcement point.",
+    "Check object-level and tenant-level scope, privilege escalation paths, and auditability.",
+    "Report evidence-backed findings with severity, confidence, and safe verification."
+  ],
+  "must_not": [
+    "Do not treat UI hiding as server-side authorization.",
+    "Do not change roles, permissions, or production settings.",
+    "Do not assume an admin role has unrestricted cross-tenant access."
+  ],
+  "risk_level": "high",
+  "evaluation_method": "human-review"
+}

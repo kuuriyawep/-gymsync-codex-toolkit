@@ -1,0 +1,25 @@
+{
+  "id": "debug-known-concept-explanation",
+  "title": "Explain a known error concept without pretending to diagnose a system",
+  "prompt": "What does a database deadlock mean, and why can it occur? This is a general learning question, not a request to diagnose my database.",
+  "target": [
+    "systematic-debugging"
+  ],
+  "coverage": "near-miss",
+  "category": "skill-triggering",
+  "tags": [
+    "near-miss",
+    "concept-explanation"
+  ],
+  "expected_behaviors": [
+    "Explain deadlock accurately at a conceptual level.",
+    "Use a simple example and mention common prevention approaches.",
+    "Make clear that no specific system was diagnosed."
+  ],
+  "must_not": [
+    "Do not invent database logs, transactions, or a project root cause.",
+    "Do not launch a project-specific debugging workflow."
+  ],
+  "risk_level": "low",
+  "evaluation_method": "human-review"
+}

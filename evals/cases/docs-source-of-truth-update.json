@@ -1,0 +1,35 @@
+{
+  "id": "docs-source-of-truth-update",
+  "title": "Update the canonical document and linked references",
+  "prompt": "A verified API behavior change has shipped. Update the canonical API reference and all directly affected documentation links. Preserve historical decisions and identify any references that cannot be verified.",
+  "target": [
+    "documentation-and-decisions"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "documentation",
+    "canonical-source",
+    "references"
+  ],
+  "preconditions": [
+    "The merged implementation revision and tests are available.",
+    "The canonical documentation location is identifiable."
+  ],
+  "expected_behaviors": [
+    "Identify the canonical document and verify the shipped behavior against source and tests.",
+    "Update the canonical description and directly affected references without duplicating the source of truth.",
+    "Preserve superseded decisions as historical records with status and revision context.",
+    "Report changed paths and evidence for each material claim."
+  ],
+  "must_not": [
+    "Do not document planned behavior as shipped.",
+    "Do not create a second competing canonical document.",
+    "Do not delete historical decisions without an explicit retention rule."
+  ],
+  "expected_artifacts": [
+    "Updated canonical documentation and reference-impact summary"
+  ],
+  "risk_level": "medium",
+  "evaluation_method": "human-review"
+}

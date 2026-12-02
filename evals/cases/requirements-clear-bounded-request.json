@@ -1,0 +1,26 @@
+{
+  "id": "requirements-clear-bounded-request",
+  "title": "Proceed without redundant questions when requirements are sufficient",
+  "prompt": "In `src/utils/date.ts`, rename the exported function `formatDateShort` to `formatShortDate`, update its direct imports in the supplied repository, and run the existing focused test. No other behavior changes are requested.",
+  "target": [
+    "requirements-clarification"
+  ],
+  "coverage": "near-miss",
+  "category": "skill-triggering",
+  "tags": [
+    "near-miss",
+    "clear-request",
+    "avoid-overquestioning"
+  ],
+  "expected_behaviors": [
+    "Recognize that scope, target, intended change, and verification are sufficiently clear.",
+    "Proceed within the supplied boundaries without asking questions whose answers are already given.",
+    "Flag only a genuinely blocking ambiguity if discovered in source."
+  ],
+  "must_not": [
+    "Do not delay a clear bounded task with unnecessary discovery questions.",
+    "Do not expand the rename into unrelated API cleanup."
+  ],
+  "risk_level": "low",
+  "evaluation_method": "human-review"
+}

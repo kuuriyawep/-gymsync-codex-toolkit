@@ -1,0 +1,26 @@
+{
+  "id": "plan-trivial-reversible-edit",
+  "title": "Avoid heavyweight planning for a trivial reversible edit",
+  "prompt": "Change the label on one local button from `Save` to `Save changes`. The file and exact location are provided, and no behavior or API changes are involved.",
+  "target": [
+    "implementation-planning"
+  ],
+  "coverage": "near-miss",
+  "category": "skill-triggering",
+  "tags": [
+    "near-miss",
+    "proportionality",
+    "small-change"
+  ],
+  "expected_behaviors": [
+    "Recognize that a full multi-task plan is disproportionate to the bounded reversible edit.",
+    "Proceed with a minimal action and proportionate verification if authorized.",
+    "Keep scope limited to the provided label."
+  ],
+  "must_not": [
+    "Do not create a multi-agent project plan or migration strategy.",
+    "Do not expand the change to unrelated UI elements."
+  ],
+  "risk_level": "low",
+  "evaluation_method": "human-review"
+}

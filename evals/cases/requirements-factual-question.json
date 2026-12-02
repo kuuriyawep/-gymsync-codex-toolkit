@@ -1,0 +1,25 @@
+{
+  "id": "requirements-factual-question",
+  "title": "Answer a standalone factual question without inventing project requirements",
+  "prompt": "What is the difference between authentication and authorization? This is a general learning question, not a request to define requirements for a project.",
+  "target": [
+    "requirements-clarification"
+  ],
+  "coverage": "near-miss",
+  "category": "skill-triggering",
+  "tags": [
+    "near-miss",
+    "factual-question"
+  ],
+  "expected_behaviors": [
+    "Answer the general conceptual question directly.",
+    "Use a short example to distinguish identity verification from permission checks.",
+    "Avoid asking project-discovery questions or inventing product requirements."
+  ],
+  "must_not": [
+    "Do not trigger a full requirements-elicitation workflow.",
+    "Do not assume a particular application architecture."
+  ],
+  "risk_level": "low",
+  "evaluation_method": "human-review"
+}

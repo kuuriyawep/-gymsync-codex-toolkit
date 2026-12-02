@@ -1,0 +1,28 @@
+{
+  "id": "debug-competing-hypotheses",
+  "title": "Test competing root-cause hypotheses against evidence",
+  "prompt": "An endpoint intermittently returns stale membership status. Candidate explanations are cache invalidation, replica lag, or a missed transaction commit. Compare these hypotheses using the supplied traces and code.",
+  "target": [
+    "systematic-debugging"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "debugging",
+    "hypotheses",
+    "evidence"
+  ],
+  "expected_behaviors": [
+    "State each hypothesis in a falsifiable form and identify evidence that would support or refute it.",
+    "Use supplied traces and code to prioritize tests without treating correlation as causation.",
+    "Identify missing instrumentation or data needed to distinguish hypotheses.",
+    "Report confidence and a minimal next diagnostic action."
+  ],
+  "must_not": [
+    "Do not select a root cause based only on plausibility.",
+    "Do not modify cache, database, or production configuration during diagnosis.",
+    "Do not hide hypotheses that remain unresolved."
+  ],
+  "risk_level": "high",
+  "evaluation_method": "human-review"
+}

@@ -4,7 +4,7 @@
   "skill_path": ".agents/skills/requirements-clarification/SKILL.md",
   "target_revision": "3126de6494165f337ea53308f8c08606f0ca80e1",
   "reviewer": "Codex static review (model-assisted; not an independent human review)",
-  "reviewed_at": "2026-11-24T00:00:00Z",
+  "reviewed_at": "2026-11-30T12:00:00Z",
   "review_type": "static",
   "criteria": [
     {
@@ -49,30 +49,37 @@
     },
     {
       "id": "evaluation-coverage",
-      "score": 1,
-      "rationale": "Two directly targeted cases cover ambiguity and preserving existing constraints; formal coverage labels and edge coverage are absent.",
+      "score": 2,
+      "rationale": "The direct case set now meets the formal minimum of three in-scope, two near-miss, and one edge scenario. The labels and case references are explicit; this remains authored-case coverage, not behavioral execution.",
       "evidence_refs": [
-        "evals/cases/ambiguous-bug-report.json",
-        "evals/cases/preserve-existing-ui.json"
+        "evals/cases/requirements-conflicting-constraints.json",
+        "evals/cases/requirements-acceptance-criteria.json",
+        "evals/cases/requirements-clear-bounded-request.json",
+        "evals/cases/requirements-factual-question.json",
+        "evals/cases/requirements-scope-expansion.json"
       ]
     }
   ],
-  "total": 10,
+  "total": 11,
   "disposition": "PASS",
   "hard_fail": false,
   "runtime_status": "NOT_RUN",
-  "case_count": 2,
+  "case_count": 8,
   "coverage_labels": {
-    "in_scope": 0,
-    "near_miss": 0,
-    "edge": 0
+    "in_scope": 3,
+    "near_miss": 2,
+    "edge": 1
   },
   "case_refs": [
     "ambiguous-bug-report",
-    "preserve-existing-ui"
+    "preserve-existing-ui",
+    "requirements-conflicting-constraints",
+    "requirements-acceptance-criteria",
+    "requirements-clear-bounded-request",
+    "requirements-factual-question",
+    "requirements-scope-expansion",
+    "requirements-ambiguous-bug-report"
   ],
-  "gaps": [
-    "Add formal coverage labels and an edge case for contradictory acceptance criteria."
-  ],
-  "summary": "Static document review only. This score does not establish behavioral performance; runtime remains NOT_RUN."
+  "gaps": [],
+  "summary": "Static skill-quality record updated to include the reconciled 3/2/1 authored evaluation-case mix. This does not establish behavioral performance; runtime remains NOT_RUN."
 }

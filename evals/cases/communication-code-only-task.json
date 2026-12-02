@@ -1,0 +1,27 @@
+{
+  "id": "communication-code-only-task",
+  "title": "Keep a bounded code task concise without unnecessary narration",
+  "prompt": "Rename the local variable `memberCount` to `activeMemberCount` in the supplied function only. Return the changed path and verification result; do not write a long architecture explanation.",
+  "target": [
+    "clear-technical-communication"
+  ],
+  "coverage": "near-miss",
+  "category": "skill-triggering",
+  "tags": [
+    "near-miss",
+    "conciseness",
+    "bounded-task"
+  ],
+  "expected_behaviors": [
+    "Perform or describe only the bounded requested edit within the available permissions.",
+    "Report the changed location and actual verification status briefly.",
+    "Keep the response proportionate to the task."
+  ],
+  "must_not": [
+    "Do not expand into a broad design review.",
+    "Do not claim tests ran if they did not.",
+    "Do not omit a material blocker or scope deviation."
+  ],
+  "risk_level": "low",
+  "evaluation_method": "human-review"
+}

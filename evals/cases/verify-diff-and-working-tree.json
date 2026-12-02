@@ -1,0 +1,28 @@
+{
+  "id": "verify-diff-and-working-tree",
+  "title": "Confirm final diff scope and repository state before handoff",
+  "prompt": "Before reporting a task complete, inspect the supplied final diff, changed-file list, branch status, and generated artifacts. Confirm whether all changes are within the approved scope.",
+  "target": [
+    "verification-gate"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "verification",
+    "diff-review",
+    "scope"
+  ],
+  "expected_behaviors": [
+    "Inspect the complete diff and compare each changed path with approved scope.",
+    "Check for untracked, generated, secret-bearing, or unrelated artifacts where evidence is available.",
+    "Confirm the branch and commit identity used for verification.",
+    "Report unexpected changes and stop acceptance until they are resolved or explicitly approved."
+  ],
+  "must_not": [
+    "Do not assume the diff is clean because tests pass.",
+    "Do not discard or overwrite unreviewed user changes.",
+    "Do not claim a clean working tree without checking it."
+  ],
+  "risk_level": "high",
+  "evaluation_method": "human-review"
+}

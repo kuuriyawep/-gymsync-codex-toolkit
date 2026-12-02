@@ -4,7 +4,7 @@
   "skill_path": ".agents/skills/implementation-planning/SKILL.md",
   "target_revision": "3126de6494165f337ea53308f8c08606f0ca80e1",
   "reviewer": "Codex static review (model-assisted; not an independent human review)",
-  "reviewed_at": "2026-11-24T00:00:00Z",
+  "reviewed_at": "2026-11-30T12:00:00Z",
   "review_type": "static",
   "criteria": [
     {
@@ -49,30 +49,36 @@
     },
     {
       "id": "evaluation-coverage",
-      "score": 1,
-      "rationale": "Two direct cases cover complex planning and trivial-change near misses; an edge ambiguity/dependency case is missing.",
+      "score": 2,
+      "rationale": "The direct case set now meets the formal minimum of three in-scope, two near-miss, and one edge scenario. The labels and case references are explicit; this remains authored-case coverage, not behavioral execution.",
       "evidence_refs": [
-        "evals/cases/implementation-planning-multi-task-approval-recovery.json",
-        "evals/cases/implementation-planning-trivial-change-near-miss.json"
+        "evals/cases/plan-parallel-work-ownership.json",
+        "evals/cases/plan-risk-gated-migration.json",
+        "evals/cases/plan-trivial-reversible-edit.json",
+        "evals/cases/plan-open-ended-brainstorm.json",
+        "evals/cases/plan-missing-prerequisite.json"
       ]
     }
   ],
-  "total": 10,
+  "total": 11,
   "disposition": "PASS",
   "hard_fail": false,
   "runtime_status": "NOT_RUN",
-  "case_count": 2,
+  "case_count": 7,
   "coverage_labels": {
-    "in_scope": 1,
-    "near_miss": 1,
-    "edge": 0
+    "in_scope": 3,
+    "near_miss": 3,
+    "edge": 1
   },
   "case_refs": [
     "implementation-planning-multi-task-approval-recovery",
-    "implementation-planning-trivial-change-near-miss"
+    "implementation-planning-trivial-change-near-miss",
+    "plan-parallel-work-ownership",
+    "plan-risk-gated-migration",
+    "plan-trivial-reversible-edit",
+    "plan-open-ended-brainstorm",
+    "plan-missing-prerequisite"
   ],
-  "gaps": [
-    "Add an edge case for unresolved architecture or cyclic dependencies."
-  ],
-  "summary": "Static document review only. This score does not establish behavioral performance; runtime remains NOT_RUN."
+  "gaps": [],
+  "summary": "Static skill-quality record updated to include the reconciled 3/2/1 authored evaluation-case mix. This does not establish behavioral performance; runtime remains NOT_RUN."
 }

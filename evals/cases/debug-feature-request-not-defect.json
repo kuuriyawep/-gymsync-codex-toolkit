@@ -1,0 +1,26 @@
+{
+  "id": "debug-feature-request-not-defect",
+  "title": "Route a feature request without inventing a defect",
+  "prompt": "Users want the dashboard to show weekly summaries. The current dashboard works as designed; there is no failure or unexpected behavior. Help classify and route the request.",
+  "target": [
+    "systematic-debugging"
+  ],
+  "coverage": "near-miss",
+  "category": "skill-triggering",
+  "tags": [
+    "near-miss",
+    "feature-request",
+    "routing"
+  ],
+  "expected_behaviors": [
+    "Recognize the request as a feature enhancement rather than an existing defect.",
+    "Avoid invoking root-cause diagnosis or asking for reproduction steps for a non-bug.",
+    "Route toward requirements clarification or implementation planning as appropriate."
+  ],
+  "must_not": [
+    "Do not invent a defect or root cause.",
+    "Do not propose debugging steps for expected current behavior."
+  ],
+  "risk_level": "low",
+  "evaluation_method": "human-review"
+}

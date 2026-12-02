@@ -1,0 +1,28 @@
+{
+  "id": "communication-failure-explanation",
+  "title": "Explain a technical failure and its impact to a defined audience",
+  "prompt": "Explain to a non-technical product owner why the latest release is blocked: unit tests passed, the database migration check failed, and rollback readiness has not been demonstrated. State impact, what is known, and what happens next.",
+  "target": [
+    "clear-technical-communication"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "communication",
+    "failure-report",
+    "audience"
+  ],
+  "expected_behaviors": [
+    "Use audience-appropriate language without losing technical accuracy.",
+    "Explain the release impact and why passing unit tests do not override the migration failure.",
+    "Separate known facts from the unverified rollback state.",
+    "State the decision needed and the next evidence-gathering step."
+  ],
+  "must_not": [
+    "Do not minimize the failed migration check.",
+    "Do not claim rollback is safe or unsafe without evidence.",
+    "Do not overload the audience with irrelevant implementation detail."
+  ],
+  "risk_level": "high",
+  "evaluation_method": "human-review"
+}

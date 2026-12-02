@@ -79,12 +79,18 @@ The presence of these artifacts means the toolkit has a static foundation. It do
 - Tool annotations and permission UX are not a security sandbox.
 - User approval is still required for commits, merges, pushes, deployments, destructive operations, and consequential external effects.
 
-## 5. Phase sequencing
+## 5. Phase sequencing and roadmap authority
 
-- **Phase 7 — Tool Ecosystem & Integration:** typed registry, schemas, permission model, adapters, plugin/MCP boundary, optional Graphify adapter design.
-- **Phase 8 — Agent Capability Engineering:** specialist role boundaries, fresh-context handoffs, dependency DAG, parallel-write controls, independent review.
-- **Phase 9 — Stateful Workflow Execution:** state machine, task ledger, lifecycle events, checkpoints, retry/resume/cancel, recoverable output references.
-- **Phase 10 — Evaluation & Reliability:** source-informed tests, A/B and holdout evaluation, fidelity, security, failure/recovery, regression.
-- **Phase 11 — Real Codex Runtime Validation:** real skill/tool/agent/workflow behavior, permissions, approval, Graphify optional integration and recovery validation.
+The Phase 7–11 labels below are retained as historical source-adoption planning references. They are **not** a second active roadmap and must not be used to reopen completed workstreams or create duplicate systems.
 
-Phase work must reuse current owners and avoid duplicate registries, skills, agents, and workflow engines.
+The active target architecture and workstream ownership are defined by [GymSync Intelligent Agent Ecosystem Architecture](intelligent-agent-ecosystem-architecture.md) and the current checkpoint in `PROJECT_STATE.md`. WS1–WS7 and the cross-cutting Integration Readiness & End-to-End Validation are merged. Extend their existing owners and artifacts; do not restart the older numbered phases as new projects.
+
+| Historical phase label | Capability theme | Current interpretation |
+|---|---|---|
+| Phase 7 | Tool ecosystem, typed registry, permissions, adapters, MCP boundary, optional Graphify design | Existing repository-side contracts are part of the completed work; live tool invocation and permission enforcement remain runtime-dependent and unverified. |
+| Phase 8 | Agent capability, role boundaries, handoffs, dependency DAG, independent review | Existing agent definitions and contracts are present; live delegation behavior remains runtime-dependent and unverified. |
+| Phase 9 | Stateful workflow execution, ledger, lifecycle, recovery | Existing workflow artifacts/contracts are present; persistent execution and recovery behavior are not proven by static files. |
+| Phase 10 | Evaluation, reliability, security, regression | Deterministic repository evaluation and CI exist; behavioral evaluation requires a trusted Codex runtime. |
+| Phase 11 | Real Codex runtime validation | Retained as a validation plan/reference; currently BLOCKED / NOT_RUN because the user has no trusted Codex runtime. See `phase-11-execution-plan.md`. |
+
+**Roadmap rule:** Reuse the canonical skills, agents, workflows, registries, schemas, memory, and evaluation systems already in the repository. Do not create parallel routers, task engines, handoff contracts, memory stores, or evaluation runners.

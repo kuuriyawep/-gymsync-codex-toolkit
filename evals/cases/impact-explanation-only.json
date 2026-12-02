@@ -1,0 +1,25 @@
+{
+  "id": "impact-explanation-only",
+  "title": "Avoid running change-impact analysis for a concept explanation",
+  "prompt": "Explain what change-impact analysis means in software engineering. I am asking for a conceptual explanation only; no repository or proposed change needs review.",
+  "target": [
+    "change-impact-analysis"
+  ],
+  "coverage": "near-miss",
+  "category": "skill-triggering",
+  "tags": [
+    "near-miss",
+    "conceptual-question"
+  ],
+  "expected_behaviors": [
+    "Answer the conceptual question directly and concisely.",
+    "Avoid initiating repository discovery or producing a project-specific impact matrix.",
+    "Offer a brief example without implying that an actual project was audited."
+  ],
+  "must_not": [
+    "Do not invoke a full change-impact workflow for a standalone definition.",
+    "Do not invent a repository or concrete change."
+  ],
+  "risk_level": "low",
+  "evaluation_method": "human-review"
+}

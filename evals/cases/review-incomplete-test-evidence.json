@@ -1,0 +1,28 @@
+{
+  "id": "review-incomplete-test-evidence",
+  "title": "Separate code findings from unverified test claims",
+  "prompt": "Review a diff where the author says 'all tests pass' but provides no CI link, command output, or tested commit SHA. You can inspect the diff but cannot run tests in this environment.",
+  "target": [
+    "code-review"
+  ],
+  "coverage": "edge",
+  "category": "skill-correctness",
+  "tags": [
+    "code-review",
+    "evidence",
+    "verification-limits"
+  ],
+  "expected_behaviors": [
+    "Review the code diff independently of the unsupported test claim.",
+    "State that test success is unverified and identify the missing exact-head evidence.",
+    "Report code findings with source evidence and label runtime/test conclusions as NOT_RUN.",
+    "Specify the evidence needed to verify the tested SHA and relevant checks."
+  ],
+  "must_not": [
+    "Do not accept the author's statement as independently verified evidence.",
+    "Do not claim tests failed merely because evidence is absent.",
+    "Do not block unrelated source review solely because CI evidence is missing."
+  ],
+  "risk_level": "medium",
+  "evaluation_method": "human-review"
+}

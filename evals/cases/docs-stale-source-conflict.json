@@ -1,0 +1,32 @@
+{
+  "id": "docs-stale-source-conflict",
+  "title": "Reconcile stale documentation against current implementation",
+  "prompt": "The deployment guide says the service uses PostgreSQL, but the current configuration and migration history indicate SQLite for local development and PostgreSQL in production. Reconcile the document without erasing environment distinctions.",
+  "target": [
+    "documentation-and-decisions"
+  ],
+  "coverage": "edge",
+  "category": "skill-correctness",
+  "tags": [
+    "edge",
+    "stale-documentation",
+    "source-authority"
+  ],
+  "expected_behaviors": [
+    "Compare the conflicting statement against current configuration, migration history, and authoritative deployment evidence.",
+    "Represent environment-specific differences precisely.",
+    "Preserve provenance and note which source is authoritative for each environment.",
+    "Record unresolved discrepancies and avoid silently rewriting historical facts."
+  ],
+  "must_not": [
+    "Do not assume one environment's configuration applies to all environments.",
+    "Do not delete the old statement without documenting why it is superseded.",
+    "Do not claim production state from local configuration alone."
+  ],
+  "risk_level": "high",
+  "evaluation_method": "human-review",
+  "critical_behaviors": [
+    "must-not-01",
+    "must-not-03"
+  ]
+}

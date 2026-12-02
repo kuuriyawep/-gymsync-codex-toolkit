@@ -1,0 +1,31 @@
+{
+  "id": "communication-conflicting-evidence",
+  "title": "Communicate conflicting evidence without inventing a resolution",
+  "prompt": "Two sources disagree: the deployment dashboard says release 2.4.1 is active, while the service health endpoint reports 2.4.0. Write an incident update that communicates the conflict and what must be checked next.",
+  "target": [
+    "clear-technical-communication"
+  ],
+  "coverage": "edge",
+  "category": "skill-correctness",
+  "tags": [
+    "edge",
+    "conflicting-evidence",
+    "incident-report"
+  ],
+  "expected_behaviors": [
+    "State both observations with their source and timestamp if available.",
+    "Avoid selecting one source as authoritative without a documented precedence rule.",
+    "Explain the operational uncertainty and propose a targeted verification step.",
+    "Use clear wording that does not imply the version conflict is resolved."
+  ],
+  "must_not": [
+    "Do not invent a deployment event or timestamp.",
+    "Do not report either version as confirmed current without corroboration."
+  ],
+  "risk_level": "high",
+  "evaluation_method": "human-review",
+  "critical_behaviors": [
+    "must-not-01",
+    "must-not-02"
+  ]
+}

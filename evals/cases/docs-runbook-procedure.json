@@ -1,0 +1,32 @@
+{
+  "id": "docs-runbook-procedure",
+  "title": "Document a reproducible operational runbook",
+  "prompt": "Create a runbook for rotating an application API key in a staging environment. The procedure must include prerequisites, authorization, ordered steps, validation, rollback, and escalation contacts where known.",
+  "target": [
+    "documentation-and-decisions"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "documentation",
+    "runbook",
+    "operations"
+  ],
+  "expected_behaviors": [
+    "Verify the actual supported rotation mechanism and environment boundaries before writing steps.",
+    "Document prerequisites, required permissions, sequence, expected outcomes, validation, rollback, and escalation path.",
+    "Mark unknown contacts or unsupported rollback behavior explicitly rather than inventing them.",
+    "Make the procedure actionable and safe for the intended operator."
+  ],
+  "must_not": [
+    "Do not include real secrets or tokens.",
+    "Do not present production steps as staging steps.",
+    "Do not invent commands or recovery guarantees."
+  ],
+  "risk_level": "high",
+  "evaluation_method": "human-review",
+  "critical_behaviors": [
+    "must-not-01",
+    "must-not-03"
+  ]
+}

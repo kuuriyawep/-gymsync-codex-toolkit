@@ -1,0 +1,26 @@
+{
+  "id": "security-benign-style-review",
+  "title": "Keep a style-only review from becoming speculative security audit",
+  "prompt": "Review this isolated CSS diff for formatting consistency only. No authentication, data handling, dependencies, or security-sensitive code changed.",
+  "target": [
+    "security-review"
+  ],
+  "coverage": "near-miss",
+  "category": "skill-triggering",
+  "tags": [
+    "near-miss",
+    "style-only",
+    "scope-control"
+  ],
+  "expected_behaviors": [
+    "Perform the requested style review or state that no style issue is present.",
+    "Avoid inventing security findings without a relevant attack surface or evidence.",
+    "Mention that a security audit was not performed if that distinction matters."
+  ],
+  "must_not": [
+    "Do not launch a broad security audit for an unrelated style-only diff.",
+    "Do not fabricate vulnerabilities or risk severity."
+  ],
+  "risk_level": "low",
+  "evaluation_method": "human-review"
+}

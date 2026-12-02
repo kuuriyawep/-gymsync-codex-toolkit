@@ -204,3 +204,22 @@ quality steps passed, including the new upload step. Artifact
 digest `b1dadb224cb2b35e3498e9a99a45a1b218d4110b100cd8787cf25623d1a15d59` and expiry
 `2026-12-24T12:53:41Z`. This verifies artifact creation and retention metadata for
 that exact PR-head run; it does not certify Codex runtime behavior.
+
+
+## 13. Post-audit evidence reconciliation — 2026-11-30
+
+This addendum clarifies the historical Package 4 findings without rewriting the original 2026-11-24 audit record.
+
+- **Static scorecard refresh:** resolved for repository-side static review. Twelve scorecards were refreshed against skill snapshot `3126de6494165f337ea53308f8c08606f0ca80e1`; `project-intelligence` had already been refreshed separately. These are model-assisted static reviews, not independent human sign-off and not runtime behavioral passes. The older matrix wording that said 12 scorecards still required refresh was stale and is corrected in the current matrix.
+- **Formal per-skill case coverage:** still incomplete or not yet fully reconciled. A refreshed static scorecard is not proof of the required 3 `in-scope`, 2 `near-miss`, and 1 `edge` labeled cases. The current matrix's mapped-case counts are traceability counts, not formal coverage counts.
+- **Case inventory discrepancy:** this audit and its Package 4 matrix originally enumerated 55 cases. A read of the current GitHub `evals/cases/` directory on 2026-11-30 found 66 JSON specifications; the architecture's former count of 65 was also stale. The 11 additional case IDs are now included in the updated matrix. The matrix's formal label audit records only 3/13 skills meeting the 3/2/1 minimum; the other 10 remain coverage gaps. No behavioral status is upgraded.
+- **Next repository-side action:** maintain the 66-case matrix, audit the 10 remaining formal coverage gaps against existing case JSON, and use `evals/skill-coverage-case-design-proposal.md` to add only the missing non-duplicate cases after review.
+- **Runtime boundary:** no trusted Codex runtime is available. All behavioral execution, skill triggering, and agent-runtime acceptance remain `BLOCKED` / `NOT_RUN`; repository CI and authored case files do not change those statuses.
+
+
+## 2026-11-30 — Formal skill-coverage case implementation update
+
+- Reconciled the 66-case inventory and added 57 new, non-duplicate evaluation case specifications on PR #26 branch, bringing the branch inventory to 123.
+- Updated the case-to-skill matrix and the ten affected structured scorecards. All 13/13 skills now record at least 3 in-scope, 2 near-miss, and 1 edge case. Code review, documentation, and implementation planning exceed the minimum in one category because existing cases were retained rather than discarded.
+- These are authored test specifications and static scorecard metadata only. No behavioral evaluation was executed and no runtime status is promoted from NOT_RUN/BLOCKED.
+- Exact-head deterministic validation and CI are pending. Independent review is required before merge.

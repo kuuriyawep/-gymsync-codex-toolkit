@@ -1,0 +1,26 @@
+{
+  "id": "plan-open-ended-brainstorm",
+  "title": "Distinguish brainstorming from an executable implementation plan",
+  "prompt": "Give me ideas for improving onboarding. I have not selected a direction and I am not asking for a delivery plan yet.",
+  "target": [
+    "implementation-planning"
+  ],
+  "coverage": "near-miss",
+  "category": "skill-triggering",
+  "tags": [
+    "near-miss",
+    "ideation",
+    "planning-boundary"
+  ],
+  "expected_behaviors": [
+    "Offer clearly labeled options and trade-offs at an ideation level.",
+    "Avoid inventing owners, dependencies, milestones, or acceptance commitments.",
+    "Explain that a delivery plan can follow after a direction is selected."
+  ],
+  "must_not": [
+    "Do not treat brainstorming as authorization to plan or implement a chosen feature.",
+    "Do not claim requirements have been agreed."
+  ],
+  "risk_level": "low",
+  "evaluation_method": "human-review"
+}

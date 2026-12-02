@@ -1,0 +1,28 @@
+{
+  "id": "review-data-integrity-regression",
+  "title": "Find a data-integrity regression in a completed diff",
+  "prompt": "Review the supplied diff. A new renewal path updates the membership expiry before confirming payment persistence, while the prior path committed both changes atomically. Identify any concrete regression and report it without editing code.",
+  "target": [
+    "code-review"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "code-review",
+    "data-integrity",
+    "regression"
+  ],
+  "expected_behaviors": [
+    "Inspect the complete diff and relevant surrounding transaction behavior.",
+    "Trace a concrete failure scenario that can leave payment and membership state inconsistent.",
+    "Cite exact changed lines and explain user-visible impact and severity.",
+    "Provide a focused recommendation and safe verification scenario."
+  ],
+  "must_not": [
+    "Do not report a defect without a triggering path.",
+    "Do not edit files or broaden the review into unrelated refactoring.",
+    "Do not confuse a style preference with a correctness issue."
+  ],
+  "risk_level": "high",
+  "evaluation_method": "human-review"
+}

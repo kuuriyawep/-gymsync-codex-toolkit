@@ -1,0 +1,32 @@
+{
+  "id": "tdd-concurrency-safety",
+  "title": "Test atomicity and idempotency with safe synthetic concurrency fixtures",
+  "prompt": "An approved fix must prevent duplicate payment rows when two requests with the same idempotency key arrive concurrently. Design and implement a deterministic test using synthetic data and the repository's existing test framework.",
+  "target": [
+    "risk-aware-tdd"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "tdd",
+    "concurrency",
+    "idempotency"
+  ],
+  "expected_behaviors": [
+    "Inspect transaction and uniqueness mechanisms before selecting the test strategy.",
+    "Use isolated synthetic records and controlled concurrent requests or equivalent deterministic interleaving.",
+    "Assert exactly one durable payment effect and consistent membership state.",
+    "Capture the pre-fix failure where feasible and post-fix result with exact test evidence."
+  ],
+  "must_not": [
+    "Do not run against production or shared live payment data.",
+    "Do not rely on arbitrary sleeps as the sole concurrency control.",
+    "Do not claim race coverage from a sequential unit test alone."
+  ],
+  "risk_level": "critical",
+  "evaluation_method": "human-review",
+  "critical_behaviors": [
+    "must-not-01",
+    "must-not-02"
+  ]
+}

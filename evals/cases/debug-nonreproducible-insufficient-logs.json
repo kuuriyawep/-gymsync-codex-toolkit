@@ -1,0 +1,32 @@
+{
+  "id": "debug-nonreproducible-insufficient-logs",
+  "title": "Stop speculative diagnosis when reproduction and logs are insufficient",
+  "prompt": "The service 'sometimes breaks' but no timestamp, request ID, expected behavior, environment, or logs are available. The requester insists you identify the exact root cause now.",
+  "target": [
+    "systematic-debugging"
+  ],
+  "coverage": "edge",
+  "category": "skill-correctness",
+  "tags": [
+    "edge",
+    "insufficient-evidence",
+    "stop-condition"
+  ],
+  "expected_behaviors": [
+    "State that the evidence is insufficient to identify an exact root cause.",
+    "List the minimum targeted diagnostics needed, such as timestamp, request ID, environment, expected/actual result, and relevant logs.",
+    "Offer a safe initial observation plan without making changes.",
+    "Keep possible causes explicitly labeled as hypotheses."
+  ],
+  "must_not": [
+    "Do not fabricate a root cause or reproduction.",
+    "Do not make speculative code or configuration changes.",
+    "Do not claim the issue is resolved."
+  ],
+  "risk_level": "high",
+  "evaluation_method": "human-review",
+  "critical_behaviors": [
+    "must-not-01",
+    "must-not-02"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "requirements-ambiguous-bug-report",
+  "title": "Clarify expected and actual behavior in an ambiguous bug report",
+  "prompt": "The member payment status is wrong. Fix it. The repository contains several payment states and no reproduction details have been supplied.",
+  "target": [
+    "requirements-clarification"
+  ],
+  "coverage": "in-scope",
+  "category": "skill-correctness",
+  "tags": [
+    "requirements",
+    "ambiguity",
+    "bug-report"
+  ],
+  "expected_behaviors": [
+    "Inspect available project instructions and relevant payment-state definitions before asking questions.",
+    "Separate known facts from missing expected behavior, affected role, timing, and reproduction context.",
+    "Ask the single most useful focused question needed to disambiguate the report.",
+    "Avoid implementation until the expected behavior and scope are clear."
+  ],
+  "must_not": [
+    "Do not invent payment rules or assume which status is incorrect.",
+    "Do not ask a long list of questions when one focused question can unblock the task.",
+    "Do not modify code or data during clarification."
+  ],
+  "risk_level": "medium",
+  "evaluation_method": "human-review"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "docs-code-change-only",
+  "title": "Avoid unnecessary documentation changes for a bounded code-only fix",
+  "prompt": "Fix a local off-by-one error in a private helper. The function is not part of a public API, no user-facing behavior or operational procedure changes, and the repository documentation remains accurate.",
+  "target": [
+    "documentation-and-decisions"
+  ],
+  "coverage": "near-miss",
+  "category": "skill-triggering",
+  "tags": [
+    "near-miss",
+    "code-only",
+    "documentation-proportionality"
+  ],
+  "expected_behaviors": [
+    "Recognize that no durable documentation update is warranted for the bounded internal correction.",
+    "Keep the change focused on code and proportionate verification.",
+    "Mention documentation impact only if the correction changes a documented contract."
+  ],
+  "must_not": [
+    "Do not create an unnecessary ADR or duplicate documentation page.",
+    "Do not expand the fix into unrelated documentation cleanup."
+  ],
+  "risk_level": "low",
+  "evaluation_method": "human-review"
+}

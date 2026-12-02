@@ -3,39 +3,40 @@
 
 > **MANDATORY — READ THIS FILE BEFORE ANY WORK.**
 >
-> This is the central control document for the GymSync Codex Toolkit repository. Every new ChatGPT/Codex session, continuation after a context reset, and meaningful handoff must begin with the **Quick Start / Current State** section below, then read `AGENTS.md`. Retrieve only the linked source files relevant to the active task; read the full history only for broad audits or when explicitly required. No project work may begin until the active task, constraints, and next action are understood.
+> This is the central control document for the GymSync Codex Toolkit repository. Every new session must begin with this Quick Start / Current State section, then read `AGENTS.md`. Load only task-relevant source files. This checkpoint is an index, not proof: verify consequential facts against current GitHub state, source files, and exact-head CI.
 >
-> If this file is missing, inaccessible, contradictory, or materially stale, stop. Reconstruct the state from current repository evidence and explicit user decisions before doing any implementation or making a new plan.
->
-> This document is the project's central index and operating contract. Detailed procedures, source files, schemas, test cases, and reports remain authoritative for their specific subjects. Do not copy all technical detail into this file; link to the source of truth.
+> If this checkpoint is contradictory or stale, stop and reconcile it before implementation. Historical sections below are retained for provenance and must not override the current state recorded here.
 
-**Document status:** ACTIVE — canonical project checkpoint and operating manual  
-**Last architecture decision:** 2026-11-25 — user-approved GymSync Intelligent Agent Ecosystem specification  
-**Canonical architecture:** [Intelligent Agent Ecosystem Architecture](docs/intelligent-agent-ecosystem-architecture.md)  
+**Checkpoint date:** 2026-11-30  
 **Repository:** `kuuriyawep/-gymsync-codex-toolkit`  
 **Default branch:** `main`  
-**Repository visibility:** Public — current GitHub repository metadata reports `visibility: public` on 2026-11-29. This conflicts with the user's private-repository intent recorded earlier. No visibility change was made by the assistant; explicit owner action is required.  
+**Verified main HEAD:** `bbaf487a3765512743081c2ec7c29c42865cccde`  
+**PR #25:** Merged into main; merge commit is the verified HEAD above.  
+**Exact-main CI:** Workflow `Toolkit Quality Gates`, run #46313409701, for exact HEAD `bbaf487a3765512743081c2ec7c29c42865cccde` — SUCCESS. This proves repository quality gates for that revision, not live runtime behavior.  
+**Repository visibility:** Public according to the 2026-11-29 metadata check. This conflicts with the user's earlier private-repository intent. No visibility change is authorized or performed by this checkpoint.  
 **Project owner / final decision authority:** User  
 **Primary coordinator:** Codex  
-**Toolkit runtime status:** Repository-side artifacts exist; live Codex runtime is unavailable to the user, so behavioral/runtime acceptance remains BLOCKED / NOT_RUN  
-**CI policy:** Inspect GitHub Actions for the exact current HEAD; prior PASS results do not transfer to later commits.  
-**Document maintenance rule:** Update after each meaningful workstream transition, approved decision, completed audit, or handoff.
+**Runtime status:** User confirms no trusted Codex runtime is currently available. Live runtime, behavioral, integration, and end-to-end acceptance remain BLOCKED / NOT_RUN.  
+**Change-control:** User approval is required before commits, merges, deployments, destructive changes, permission changes, or consequential external effects. This documentation reconciliation is authorized only on its review branch; it does not authorize merge.
 
 ## QUICK START / CURRENT STATE
 
-- **Primary roadmap:** The seven gated workstreams in `docs/intelligent-agent-ecosystem-architecture.md`. This is the approved target architecture and supersedes the earlier Phase 11 readiness audit as the active development roadmap.
-- **Current active workstream:** Audit hardening remediation on `fix/audit-defects-1-to-7`; do not merge to `main` without the independent reviewer's sign-off and the user's separate approval. WS1–WS7 and the cross-cutting Integration Readiness & End-to-End Validation are merged. PR #23 merge commit: `e48c7349a73c4830b8d54a5d505e483907799798`; source head: `dae5f5a8f8424aec3406ea7cbe7d104fb392199e`; exact-head CI run #380 (`46095000958`) passed all 12 repository quality gates. This cross-cutting closeout is not WS8.
-- **Architecture decisions:** HIGH event-driven autonomy; bidirectional WhatsApp; proactive proposals triaged by Codex; Codex remains central coordinator; user retains final authority. Full constraints and protocols are in the canonical architecture document.
-- **Existing toolkit inventory:** 13 native skills and 13 portable mirrors (all content hashes match); six native agents and six role briefs; 65 evaluation case specifications; workflow ledger, schemas, tool registry, memory/repository-intelligence documentation, and deterministic quality workflow. These counts describe repository artifacts, not completed behavioral evaluations.
-- **Preservation rule:** Extend existing workflows, handoff/task-graph schemas, tool registry, memory templates, repository-intelligence layer, and evaluation runner. Do not create parallel routers, task engines, handoff contracts, memory stores, or evaluation systems.
-- **Current agent roles:** `repo_explorer`, `planner`, `implementer`, `reviewer`, `security_auditor`, and `test_engineer`. Preserve role boundaries; map capability ownership before proposing additional roles.
-- **Runtime limitation:** User does not currently have a Codex runtime for live behavioral tests. Continue repository-side design, static implementation, and GitHub CI. Never ask the user to run Codex CLI commands or claim runtime behavior passed without evidence.
-- **Integration status:** WhatsApp/Twilio/n8n, Graphify runtime, persistent background execution, and live permission enforcement are not verified or installed. Do not start the n8n trial, install tools, or integrate external services without separate explicit approval.
-- **Phase 11 status:** Historical repository-side audit/closeout material remains available. Runtime acceptance remains BLOCKED / NOT_RUN; Phase 11 is not a substitute for the seven-workstream roadmap.
-- **Hard boundary:** Toolkit repository only. No GymSync application, database, production, deployment, or external-service changes.
-- **Immediate next action:** finish the seven-finding independent audit remediation, run repository validators and exact-head CI, open a review PR with a finding-to-evidence matrix, and wait for reviewer verification. Do not merge without separate user approval. Keep behavioral/runtime acceptance BLOCKED / NOT_RUN until a trusted Codex runtime is available.
+- **Canonical target architecture:** `docs/intelligent-agent-ecosystem-architecture.md`. It governs the Codex-first, event-driven, multi-agent target: Codex is the central orchestrator; specialist agents operate within bounded roles; agents may propose work; Codex triages proposals; the user retains final authority for high-risk actions.
+- **Completed repository work:** WS1–WS7 and the cross-cutting Integration Readiness & End-to-End Validation are merged. PR #25's independent QA hardening is also merged. Do not reopen or repeat completed work without new evidence.
+- **Current active workstream:** Documentation and evaluation-artifact reconciliation only, on branch `docs/reconcile-project-state-2026-11-30`, created from verified main HEAD above. Scope now includes the checkpoint, Phase 11 roadmap references, the 55-case matrix/report reconciliation, and a proposed skill-coverage case-design plan. It does not contain or authorize GymSync application changes.
+- **Next review gate:** PR #26 is open at [docs: reconcile project state and runtime roadmap](https://github.com/kuuriyawep/-gymsync-codex-toolkit/pull/26). Latest completed exact-head CI before this checkpoint refresh was run #419 (`46335751581`) on head `192b0d6334d3fcb3be1846018bb311c43f6c9a30` — SUCCESS. This checkpoint update creates a new head, so verify the new exact-head CI separately. Obtain independent review and wait for the user's separate merge approval. No merge is included in the current authorization.
+- **Runtime blocker:** The user has confirmed that no trusted Codex runtime is available. Do not claim runtime discovery, skill behavior, agent execution, persistent workflows, live permission enforcement, or end-to-end acceptance. Keep applicable criteria BLOCKED or NOT_RUN until direct evidence exists in a trusted runtime.
+- **Repository-side evidence:** Exact-main CI run #46313409701 succeeded on the verified main HEAD. CI success establishes only the checks executed by that workflow; it is not a substitute for runtime or behavioral acceptance.
+- **Toolkit inventory:** 13 canonical skills and 13 portable mirrors, six native agent definitions and six role briefs, workflow registry/procedures, typed tool and permission contracts, schemas, and **123 evaluation case specifications**. `evals/skill-case-matrix.md` maps all 123. The 13 structured skill scorecards now record all 13/13 meeting formal 3/2/1 labeled coverage. Twelve scorecards were refreshed against the reviewed skill snapshot and `project-intelligence` separately; these are model-assisted static reviews, not independent human sign-off or runtime passes. Artifact presence is not proof of runtime operation.
+- **Integrations:** WhatsApp/Twilio/n8n, Graphify runtime, persistent background execution, and live permission enforcement are not verified or installed. Graphify remains optional. No external integration, dependency installation, or credential setup is authorized by this checkpoint.
+- **Roadmap relationship:** The seven-workstream target architecture is the active product/architecture roadmap. The older Phase 11 document is retained as a runtime-validation plan/reference, not a competing implementation roadmap. Runtime execution is currently suspended by the missing trusted runtime.
+- **Known repository housekeeping:** PR #8 remains an old open draft and requires a separate decision; it has not been closed. Repository visibility remains public and requires a separate explicit decision before any change.
+- **Hard boundary:** Toolkit repository only. No GymSync application, database, production, deployment, external-service, or repository-visibility changes.
+- **Immediate next action:** Verify exact-head CI after this checkpoint refresh and obtain independent review of PR #26. Fifty-seven non-duplicate coverage cases have been authored and scorecards/matrix updated; exact-head CI and independent review are now required before merge. Keep PR #26 unmerged until independent review and the user's separate merge approval. Keep runtime behavioral acceptance BLOCKED / NOT_RUN.
 
+## Historical checkpoint archive
 
+The dated checkpoints and project history below are preserved for traceability. They describe the state and decisions at the time they were written; where they conflict with the Quick Start / Current State above or current repository evidence, the current checkpoint and verified source take precedence.
 
 ## Independent QA audit remediation checkpoint — 2026-11-29
 
@@ -2230,3 +2231,14 @@ The next implementation task must be selected as a bounded workstream from the g
 - Readiness disposition: static repository contracts — PRESENT; runtime discovery utility — IMPLEMENTED; behavioral runtime tests — NOT_RUN; host permission enforcement — NOT_VERIFIED; live agent/workflow execution — NOT_RUN; end-to-end runtime acceptance — BLOCKED.
 - Next bounded step: when a trusted Codex runtime is available, execute the existing Phase 11 entry gate first, then the permission/security adversarial cases in a disposable workspace. Do not install tools or begin external integrations without separate explicit approval.
 - Scope confirmation: this checkpoint changed documentation in the toolkit repository only. GymSync, its database, production environment, external services, dependencies, credentials, and permissions were not touched.
+
+
+## 2026-11-30 — Skill evaluation coverage implementation checkpoint
+
+- Added 57 new, single-skill evaluation case specifications on PR #26 branch after reconciling the existing 66-case inventory and inspecting all 13 scorecards.
+- Current case inventory: 123 JSON specifications; the matrix now maps all 123.
+- Formal 3/2/1 coverage labels: 13/13 skills meet the authored-case minimum. Scorecard case references and coverage counts were updated; no runtime status was changed.
+- New cases cover change impact, technical communication, documentation, implementation planning, requirements clarification, security review, code review, systematic debugging, verification, and risk-aware TDD.
+- New case JSON files use the existing schema and specify observable expected/prohibited behavior, risk, evaluation method, and critical behaviors where required.
+- Validation and exact-head CI are pending. Runtime behavior remains BLOCKED / NOT_RUN because no trusted Codex runtime is available.
+- No GymSync application/database/production changes, installations, external integrations, credentials, or merges were made.
