@@ -23,7 +23,6 @@ class RepositoryOperatingGovernanceTests(unittest.TestCase):
             ("tool permissions", TOOL_PERMISSIONS),
             ("specialist matrix", SPECIALIST_MATRIX),
             ("approval policy", APPROVAL_POLICY),
-            ("Phase 11 plan", PHASE11),
         ):
             with self.subTest(source=source_name):
                 self.assertIn("delegated", source.lower())
@@ -38,6 +37,7 @@ class RepositoryOperatingGovernanceTests(unittest.TestCase):
             ("tool permissions", TOOL_PERMISSIONS),
             ("specialist matrix", SPECIALIST_MATRIX),
             ("approval policy", APPROVAL_POLICY),
+            ("Phase 11 plan", PHASE11),
         ):
             with self.subTest(source=source_name):
                 self.assertIn("asynchronous", source.lower())
@@ -50,6 +50,7 @@ class RepositoryOperatingGovernanceTests(unittest.TestCase):
             ("tool permissions", TOOL_PERMISSIONS),
             ("specialist matrix", SPECIALIST_MATRIX),
             ("approval policy", APPROVAL_POLICY),
+            ("Phase 11 plan", PHASE11),
         ):
             with self.subTest(source=source_name):
                 self.assertIn("production", source.lower())
