@@ -158,6 +158,13 @@ class ToolRegistryTests(unittest.TestCase):
         data["permission_profiles"][0]["allowed_roles"].append("super_admin")
         self.assertTrue(any("unknown agent role" in e for e in validator.validate_registry(data)))
 
+    def test_malformed_permission_profile_risk_is_rejected_without_crashing(self) -> None:
+        tool = self.valid_tool()
+        data = self.registry(tool)
+        data["permission_profiles"][0]["max_risk"] = {"unexpected": "object"}
+        errors = validator.validate_registry(data)
+        self.assertTrue(any("max_risk is unsupported" in e for e in errors))
+
     def test_tool_capabilities_must_fit_permission_profile(self) -> None:
         tool = self.valid_tool()
         tool["capabilities"].append("filesystem.write")

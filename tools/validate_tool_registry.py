@@ -105,7 +105,8 @@ def validate_registry(data: Any) -> list[str]:
             effects = profile.get("allowed_effects")
             if isinstance(effects, list) and any(isinstance(x, str) and x not in EFFECTS for x in effects):
                 errors.append(f"{p}.allowed_effects contains an unsupported effect")
-            if profile.get("max_risk") not in RISKS:
+            max_risk = profile.get("max_risk")
+            if not isinstance(max_risk, str) or max_risk not in RISKS:
                 errors.append(f"{p}.max_risk is unsupported")
 
     tools = data.get("tools")
