@@ -10,12 +10,13 @@
 **Checkpoint date:** 2026-12-02  
 **Repository:** `kuuriyawep/-gymsync-codex-toolkit`  
 **Default branch:** `main`  
-**Verified main HEAD:** `9ff1aaba37d623c2c93c3b6166dd3e4c2aef884a` — PR #32 squash merge commit.  
+**Verified main HEAD:** `77ad2f0c15ef66137b03ce67a90f57aef75e5397` — PR #34 squash merge commit.  
 **PR #27:** Merged; `06d2c43e7fc684671367ea250185b276e804c2df`.  
 **PR #28:** Merged; `6cb0ea7285eadd3dd74355f0e9592422e787f00b`; exact-head CI #46918650948 passed (236 tests).  
 **PR #29:** Merged; `1aeae9c3e5bc950285d8573a21ee055f0edcdf9c`; exact-head CI #46920044244 passed (241 tests). Main-branch CI #46920354132 also passed on the PR #29 merge commit.  
 **PR #31:** Merged; source head `07b580531f6039d5900e21c353b63c1eb57c024b`; merge commit `d82206d375ee540868a7553d732927a006be9ce7`; exact-head CI run #46927368234 passed.  
 **PR #32:** Merged; source head `991ad6fe7da1f0e721e36dba8af954ceaadaef63`; merge commit `9ff1aaba37d623c2c93c3b6166dd3e4c2aef884a`; exact-head CI run #46927475941 passed.  
+**PR #34:** Merged; source head `b2d96f38dda52d3d732e49ceefb81ec8a38ff87a`; merge commit `77ad2f0c15ef66137b03ce67a90f57aef75e5397`; exact-head CI run #46942234018 passed.  
 **Repository visibility:** GitHub metadata reports `public`; this conflicts with the user's earlier private-repository intent. No visibility change is authorized or performed.  
 **Project owner / final decision authority:** User  
 **Primary coordinator:** Codex  
@@ -25,12 +26,12 @@
 ## QUICK START / CURRENT STATE
 
 - **Canonical target architecture:** `docs/intelligent-agent-ecosystem-architecture.md`. Codex remains the central orchestrator; specialist agents operate within bounded roles; proposals are advisory; Codex triages them.
-- **Completed repository work:** WS1–WS7, Integration Readiness & End-to-End Validation, PR #25 QA hardening, PR #26 evaluation reconciliation, PR #27 checkpoint reconciliation, PR #28 Initiative Proposal Lifecycle Hardening, PR #29 Secret Scanner Symlink Boundary Hardening, PR #31 Workflow Ledger Symlink Boundary Hardening, and PR #32 Secret Scanner Symlink Boundary Hardening are merged.
-- **Current active workstream:** PR #34 — Tool Permission Profile Boundaries on branch `feat/tool-registry-permission-profiles-main-sync`. Always obtain its exact head from live PR metadata; accept CI only when the run SHA matches that exact head. The PR is based directly on main `9ff1aaba37d623c2c93c3b6166dd3e4c2aef884a`. The original PR #33 became non-mergeable after main advanced and was closed unmerged; its seven-file implementation was carried onto this branch. PR #31 and PR #32 are merged; PR #30 remains closed unmerged and was superseded by PR #31. The branch is kept as a clean, main-based change set. Always obtain its exact head from live PR metadata and require fresh exact-head CI after each update.
+- **Completed repository work:** WS1–WS7, Integration Readiness & End-to-End Validation, PR #25 QA hardening, PR #26 evaluation reconciliation, PR #27 checkpoint reconciliation, PR #28 Initiative Proposal Lifecycle Hardening, PR #29 Secret Scanner Symlink Boundary Hardening, PR #31 Workflow Ledger Symlink Boundary Hardening, PR #32 Secret Scanner Symlink Boundary Hardening, and PR #34 Tool Permission Profile Boundaries are merged.
+- **Current active workstream:** PR #8 workflow reconciliation and repository branch hygiene follow-up. PR #34 is merged. PR #8 remains open but GitHub reports `draft=false` despite its `[DRAFT]` title; it is substantially redundant with `.github/workflows/quality.yml`. `tools/validate_toolkit.py` already invokes both the tool-registry and agent-contract validators. PR #8's unique checks are Python bytecode compilation and an informational inventory summary; the compilation check is being added to the canonical quality workflow by PR #35. Keep PR #8 open and unmerged until its final disposition is deliberately decided.
 - **Evaluation inventory:** 123 authored case specifications are mapped; 13/13 skill scorecards meet the authored 3/2/1 coverage minimum. These are static artifacts, not behavioral passes.
 - **Runtime blocker:** No trusted Codex runtime is available. Keep skill discovery/loading, live agent delegation, persistent event execution, host-level permission enforcement, Graphify operation, WhatsApp/Twilio/n8n delivery, and end-to-end acceptance BLOCKED / NOT_RUN until direct evidence exists.
 - **Integrations:** WhatsApp/Twilio/n8n, Graphify runtime, persistent background execution, and live permission enforcement are not verified or installed. No external integration, dependency installation, credential setup, or runtime configuration is authorized.
-- **Known repository housekeeping:** PR #8 remains an old open, stale verification PR and is untouched. Repository visibility is public; this conflicts with the user's earlier private-repository intent. Main branch protection is currently disabled (`protected: false`); no repository setting has been changed. Do not alter visibility or branch protection without separate explicit approval.
+- **Known repository housekeeping:** The read-only inventory enumerated 36 branch refs before this follow-up branch was created. Most map to merged or closed PRs; ahead/behind counts can remain after squash merges and are not grounds for deletion. `audit/phase-0-repository-stabilization` retains a unique historical Phase 0 audit report that is not on main; preserve it for reference. `fix/secret-scanner-dirfd-boundary` has scanner, tests, and documentation blobs identical to main and no unique content. PRs #4, #6, #30, and #33 were closed unmerged (duplicate/superseded content or later merged assets); PR #8 remains open. No branch was deleted. Repository visibility is public; this conflicts with the user's earlier private-repository intent. Main branch protection is disabled (`protected: false`); no repository setting has been changed. Do not alter visibility or branch protection without separate explicit approval.
 - **Operating cadence:** Continue bounded, non-overlapping work while review is pending. Prepare a weekly report covering progress, PRs, CI, review findings, blockers, runtime acceptance, and next work; do not pause implementation for the reporting cycle.
 - **Immediate next action:** Inspect the complete PR #34 diff and review/security findings; verify the required quality-gate run against its live exact head, then merge using the expected head SHA only if all delegated gates pass. Afterward, reconcile this checkpoint with the resulting main SHA.
 ## PR #31 and PR #32 merge reconciliation — 2026-12-02
@@ -47,6 +48,16 @@
 - Static review clarified the deterministic risk-ceiling order as `read < write < external < destructive`, matching the policy that destructive operations are the strictest category.
 - The registry validator and regression tests reject destructive operations when a profile's maximum risk is only `external`.
 - This remains a declarative consistency contract, not runtime permission enforcement. Host sandbox/approval controls remain authoritative; live runtime acceptance remains BLOCKED / NOT_RUN.
+
+## PR #34 merge and branch inventory reconciliation — 2026-12-02
+
+- PR #34 Tool Permission Profile Boundaries was squash-merged from exact head `b2d96f38dda52d3d732e49ceefb81ec8a38ff87a` to main at `77ad2f0c15ef66137b03ce67a90f57aef75e5397`. Exact-head quality workflow run #46942234018 passed.
+- The registry remains deny-by-default and declarative. Profile references, role/capability/resource/action/effect constraints, and risk ceilings are validated; risk strictness is `read < write < external < destructive`. This is not host/runtime permission enforcement.
+- A read-only inventory found 36 branch refs. Most are associated with merged or closed PRs; squash merges explain many ahead/behind comparisons. No branches were deleted.
+- `audit/phase-0-repository-stabilization` contains a unique historical audit report not present on main. Retain it as historical evidence; do not merge it as current-state documentation because its baseline and visibility findings are outdated.
+- `fix/secret-scanner-dirfd-boundary` has the same scanner, test, and secret-scanning documentation blobs as current main; it contains no unique remaining implementation.
+- PR #8's workflow overlaps the canonical quality workflow. `validate_toolkit.py` already calls the registry and agent-contract validators; the unique `compileall` check is being incorporated into the canonical workflow. PR #8's inventory summary is informational only. PR #8 remains open pending final disposition.
+- Repository visibility remains public and main branch protection remains disabled; no settings were changed. Runtime acceptance remains BLOCKED / NOT_RUN.
 
 ## Historical checkpoint archive
 
