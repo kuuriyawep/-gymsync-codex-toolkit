@@ -108,7 +108,7 @@ def intelligence_result() -> dict:
                     "required_agents": ["test_engineer"],
                     "approval_level": "codex_review",
                     "recommended_status": "defer",
-                    "execution_authorized": false,
+                    "execution_authorized": False,
                 }
             ],
             "evaluation": {
@@ -174,12 +174,12 @@ class AgentIntelligenceReportContractTests(unittest.TestCase):
 
     def test_initiative_proposals_use_stable_identity_and_never_authorize_execution(self):
         proposal = SCHEMA["properties"]["initiative_proposals"]["items"]
-        self.assertEqual(proposal["$ref"], "initiative-proposal.schema.json")
-        proposal_schema = json.loads((ROOT / "schemas" / "initiative-proposal.schema.json").read_text(encoding="utf-8"))
+        proposal_schema = proposal
         self.assertIn("proposal_id", proposal_schema["required"])
         self.assertIn("dedupe_fingerprint", proposal_schema["required"])
         self.assertEqual(proposal_schema["properties"]["execution_authorized"], {"const": False})
         self.assertIn("dependencies", proposal_schema["required"])
+        self.assertIn("affected_scope", proposal_schema["required"])
         self.assertIn("required_agents", proposal_schema["required"])
         self.assertIn("approval_level", proposal_schema["required"])
 

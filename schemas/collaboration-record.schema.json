@@ -352,6 +352,31 @@
           "codex_decision"
         ]
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "enum": [
+              "initiative_proposal_triaged",
+              "initiative_proposal_duplicate_linked"
+            ]
+          }
+        },
+        "required": [
+          "event_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "sender": {
+            "const": "codex"
+          }
+        },
+        "required": [
+          "sender"
+        ]
+      }
     }
   ]
 }
