@@ -42,6 +42,12 @@
 - Main branch protection was observed disabled; repository visibility was observed public. Neither setting was changed.
 - Runtime Codex behavior, host-enforced permission profiles, WhatsApp/Twilio/n8n delivery, Graphify execution, and end-to-end acceptance remain BLOCKED / NOT_RUN.
 
+## Tool permission-profile review hardening — 2026-12-02
+
+- Static review clarified the deterministic risk-ceiling order as `read < write < external < destructive`, matching the policy that destructive operations are the strictest category.
+- The registry validator and regression tests reject destructive operations when a profile's maximum risk is only `external`.
+- This remains a declarative consistency contract, not runtime permission enforcement. Host sandbox/approval controls remain authoritative; live runtime acceptance remains BLOCKED / NOT_RUN.
+
 ## Historical checkpoint archive
 
 The dated checkpoints and project history below are preserved for traceability. They describe the state and decisions at the time they were written; where they conflict with the Quick Start / Current State above or current repository evidence, the current checkpoint and verified source take precedence.
