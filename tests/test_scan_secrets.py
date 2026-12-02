@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from tools import scan_secrets
 
@@ -55,7 +57,6 @@ class SecretScannerTests(unittest.TestCase):
 
             self.assertEqual(scan_secrets.scan_repository(root), [])
 
-
     def test_skips_file_symlinks_that_point_outside_repository(self) -> None:
         with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
             root = Path(directory)
@@ -91,7 +92,6 @@ class SecretScannerTests(unittest.TestCase):
 
             self.assertEqual(scan_secrets.scan_file(external, root), [])
 
-
     def test_direct_scan_rejects_symlinked_parent_directory(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -106,6 +106,40 @@ class SecretScannerTests(unittest.TestCase):
                 self.skipTest("symlinks are not supported in this environment")
 
             self.assertEqual(scan_secrets.scan_file(alias / "credentials.env", root), [])
+
+    def test_rejects_parent_symlink_swap_after_root_is_opened(self) -> None:
+        if (
+            not hasattr(os, "O_NOFOLLOW")
+            or not hasattr(os, "O_DIRECTORY")
+            or os.open not in os.supports_dir_fd
+        ):
+            self.skipTest("descriptor-relative no-follow opens are unavailable")
+
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
+            root = Path(directory)
+            nested = root / "nested"
+            nested.mkdir()
+            target = nested / "credentials.env"
+            target.write_text("safe=ordinary-content", encoding="utf-8")
+            external = Path(outside) / "credentials.env"
+            external.write_text("AWS_ACCESS_KEY_ID=" + "AKIA" + "1234567890ABCDEF", encoding="utf-8")
+            displaced = root / "displaced"
+            real_open = os.open
+            root_opened = False
+
+            def swap_parent_after_root_open(path, flags, *args, **kwargs):
+                nonlocal root_opened
+                descriptor = real_open(path, flags, *args, **kwargs)
+                if not root_opened:
+                    root_opened = True
+                    nested.rename(displaced)
+                    nested.symlink_to(Path(outside), target_is_directory=True)
+                return descriptor
+
+            with patch("tools.scan_secrets.os.open", side_effect=swap_parent_after_root_open):
+                findings = scan_secrets.scan_file(target, root)
+
+            self.assertEqual(findings, [])
 
     def test_oversized_files_are_not_read_or_scanned(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

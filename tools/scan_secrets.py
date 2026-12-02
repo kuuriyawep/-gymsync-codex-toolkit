@@ -7,6 +7,7 @@ import argparse
 import math
 import os
 import re
+import stat
 import sys
 from collections import Counter
 from pathlib import Path
@@ -56,30 +57,64 @@ def candidate_files(root: Path = ROOT):
                 continue
 
 
-def scan_file(path: Path, root: Path = ROOT) -> list[tuple[str, int]]:
-    """Scan one regular file only when its resolved target remains inside root."""
+def _read_scoped_file(path: Path, root: Path) -> bytes | None:
+    """Open a file beneath root by directory descriptors, rejecting symlinks at every level."""
+    # Fail closed on hosts that cannot enforce no-follow directory traversal.
+    if (
+        not hasattr(os, "O_NOFOLLOW")
+        or not hasattr(os, "O_DIRECTORY")
+        or os.open not in os.supports_dir_fd
+    ):
+        return None
+
+    directory_fds: list[int] = []
+    file_fd: int | None = None
     try:
         root_absolute = root.absolute()
         path_absolute = path.absolute()
         relative_path = path_absolute.relative_to(root_absolute)
-        parent = root_absolute
-        for part in relative_path.parts[:-1]:
-            parent = parent / part
-            if parent.is_symlink():
-                return []
+        parts = relative_path.parts
+        if not parts or any(part in {"", ".", ".."} for part in parts):
+            return None
+
+        # Resolve the configured root once, then anchor all child opens to its fd.
         root_resolved = root.resolve(strict=True)
-        if path.is_symlink():
-            return []
-        resolved = path.resolve(strict=True)
-        resolved.relative_to(root_resolved)
-        if not path.is_file():
-            return []
-        # O_NOFOLLOW closes the final-component symlink race where supported.
-        flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
-        descriptor = os.open(path, flags)
-        with os.fdopen(descriptor, "rb") as stream:
+        directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+        directory_fds.append(os.open(root_resolved, directory_flags))
+
+        for part in parts[:-1]:
+            directory_fds.append(
+                os.open(part, directory_flags, dir_fd=directory_fds[-1])
+            )
+
+        file_fd = os.open(
+            parts[-1],
+            os.O_RDONLY | os.O_NOFOLLOW,
+            dir_fd=directory_fds[-1],
+        )
+        if not stat.S_ISREG(os.fstat(file_fd).st_mode):
+            return None
+
+        with os.fdopen(file_fd, "rb") as stream:
+            file_fd = None
             raw = stream.read(MAX_FILE_BYTES + 1)
         if len(raw) > MAX_FILE_BYTES or b"\x00" in raw:
+            return None
+        return raw
+    except (OSError, UnicodeDecodeError, ValueError):
+        return None
+    finally:
+        if file_fd is not None:
+            os.close(file_fd)
+        for descriptor in reversed(directory_fds):
+            os.close(descriptor)
+
+
+def scan_file(path: Path, root: Path = ROOT) -> list[tuple[str, int]]:
+    """Scan one regular file only when every path component is beneath root and not a symlink."""
+    try:
+        raw = _read_scoped_file(path, root)
+        if raw is None:
             return []
         content = raw.decode("utf-8")
     except (OSError, UnicodeDecodeError, ValueError):
