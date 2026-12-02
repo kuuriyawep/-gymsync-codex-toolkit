@@ -145,6 +145,8 @@ class WorkflowLedger:
             return False
         if not self.store.is_dir():
             raise LedgerError("workflow store must be a directory")
+        if os.name != "nt" and stat.S_IMODE(self.store.stat().st_mode) & 0o077:
+            raise LedgerError(f"workflow store directory must be private (0700): {self.store}")
         if self.directory.is_symlink():
             raise LedgerError("workflow directory must not be a symlink")
         if create:
@@ -160,6 +162,8 @@ class WorkflowLedger:
             raise LedgerError(f"cannot resolve workflow store boundary: {exc}") from exc
         if resolved_directory.parent != resolved_store:
             raise LedgerError("workflow directory resolves outside the configured store")
+        if os.name != "nt" and stat.S_IMODE(self.directory.stat().st_mode) & 0o077:
+            raise LedgerError(f"workflow store directory must be private (0700): {self.directory}")
         return True
 
     def _assert_safe_data_path(self, path: Path) -> None:
@@ -192,10 +196,6 @@ class WorkflowLedger:
     @contextlib.contextmanager
     def lock(self) -> Iterator[None]:
         self._ensure_safe_directory(create=True)
-        if os.name != "nt":
-            for private_dir in (self.store, self.directory):
-                if stat.S_IMODE(private_dir.stat().st_mode) & 0o077:
-                    raise LedgerError(f"workflow store directory must be private (0700): {private_dir}")
         try:
             if self.lock_path.is_symlink():
                 raise LedgerError("workflow lock path must not be a symlink")
@@ -579,7 +579,8 @@ class WorkflowLedger:
                 self.events_path, os.O_CREAT | os.O_APPEND | os.O_WRONLY, 0o600
             )
             with os.fdopen(descriptor, "a", encoding="utf-8") as handle:
-                os.fchmod(handle.fileno(), 0o600)
+                if hasattr(os, "fchmod"):
+                    os.fchmod(handle.fileno(), 0o600)
                 handle.write(canonical(event) + "\n")
                 handle.flush()
                 os.fsync(handle.fileno())
