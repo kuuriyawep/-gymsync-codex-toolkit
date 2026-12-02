@@ -257,3 +257,21 @@ For each workstream:
 
 **Approval record:** The user explicitly approved the architecture decisions and seven-workstream roadmap in the conversation on 2026-11-25.  
 **Current implementation status (2026-11-28):** WS1–WS7 and cross-cutting Integration Readiness & End-to-End Validation are merged into main. Repository-side deterministic CI acceptance passed; live runtime/behavioral acceptance remains BLOCKED / NOT_RUN.
+
+
+## 13. Delegated toolkit pull-request merge authority and work cadence
+
+The user has delegated authority to Codex to merge pull requests in this toolkit repository without a separate per-PR confirmation. This is a bounded repository-governance delegation, not a transfer of the user's final authority over production or external consequences.
+
+Before merging a toolkit PR, Codex must:
+1. Verify the exact PR head SHA and current base branch.
+2. Confirm all required CI checks passed for that exact head.
+3. Inspect the complete diff and confirm it remains within the approved toolkit-repository scope.
+4. Resolve all known critical/high-severity findings and any other correctness, security, or data-integrity blocker.
+5. Record the merge method, expected head SHA, resulting merge commit, and verification evidence in the canonical project checkpoint.
+
+Independent review is asynchronous quality control and is expected in the weekly reporting cycle. It must not become a serial dependency that pauses bounded, non-overlapping repository work. Codex should incorporate actionable review findings when available and continue with the next safe work package while review is pending.
+
+This delegation does not authorize deployment, GymSync application/database/production changes, destructive operations outside PR merging, permission or repository-setting changes, credential handling, external integrations, or consequential external communications. Those remain separately gated.
+
+Weekly reports summarize completed work, active and merged PRs, exact-head CI, review findings, blockers, runtime acceptance status, and the next work package. A weekly report is a reporting cadence, not a reason to defer implementation.
