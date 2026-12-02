@@ -2,8 +2,10 @@
 """Validate agent handoffs, results, and dependency graphs without spawning agents."""
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -110,6 +112,21 @@ def validate_handoff(data: Any) -> list[str]:
     return errors
 
 
+def initiative_proposal_fingerprint(proposal: dict[str, Any]) -> str:
+    """Return the canonical fingerprint for a proposal's type, title, and primary scope."""
+    title = unicodedata.normalize("NFC", proposal["title"])
+    normalized_title = " ".join(title.split()).casefold()
+    scope = unicodedata.normalize("NFC", proposal["fingerprint_scope"])
+    # Preserve scope case because repository paths/resource identifiers may be case-sensitive.
+    normalized_scope = " ".join(scope.split())
+    payload = json.dumps(
+        [proposal["proposal_type"], normalized_title, normalized_scope],
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    return "sha256:" + hashlib.sha256(payload).hexdigest()
+
+
 def validate_result(result: Any, handoff: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     if not isinstance(result, dict):
@@ -154,6 +171,26 @@ def validate_result(result: Any, handoff: dict[str, Any]) -> list[str]:
                 continue
             if check.get("status") == "passed" and not _strings(check.get("evidence_refs"), nonempty=True):
                 errors.append(f"checks[{i}] passed status requires evidence_refs")
+    proposals = result.get("initiative_proposals", [])
+    if isinstance(proposals, list):
+        for index, proposal in enumerate(proposals):
+            if not isinstance(proposal, dict):
+                continue  # The JSON Schema validator reports the malformed item.
+            primary_scope = proposal.get("fingerprint_scope")
+            affected_scope = proposal.get("affected_scope")
+            if isinstance(primary_scope, str) and isinstance(affected_scope, list):
+                if primary_scope not in affected_scope:
+                    errors.append(
+                        f"initiative_proposals[{index}].fingerprint_scope must appear verbatim in affected_scope"
+                    )
+            try:
+                expected_fingerprint = initiative_proposal_fingerprint(proposal)
+            except (KeyError, TypeError):
+                continue  # Required/type errors are reported by the JSON Schema validator.
+            if proposal.get("dedupe_fingerprint") != expected_fingerprint:
+                errors.append(
+                    f"initiative_proposals[{index}].dedupe_fingerprint does not match the canonical proposal identity"
+                )
     if result.get("approval_needed") and result.get("outcome") == "complete":
         errors.append("result cannot be complete while approval_needed is true")
     return errors

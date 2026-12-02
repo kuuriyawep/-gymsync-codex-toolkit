@@ -526,7 +526,8 @@
           },
           "fingerprint_scope": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "Single primary affected scope; must appear verbatim in affected_scope and is preserved case-sensitively in the canonical deduplication fingerprint."
           }
         }
       }

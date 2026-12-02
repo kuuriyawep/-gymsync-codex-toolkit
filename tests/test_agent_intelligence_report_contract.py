@@ -127,6 +127,8 @@ def intelligence_result() -> dict:
             },
         }
     )
+    proposal = result["initiative_proposals"][0]
+    proposal["dedupe_fingerprint"] = validator.initiative_proposal_fingerprint(proposal)
     return result
 
 
@@ -173,6 +175,27 @@ class AgentIntelligenceReportContractTests(unittest.TestCase):
         result["tools_used"][0]["status"] = "available_and_used"
         errors = validator.validate_result(result, legacy_handoff())
         self.assertTrue(any("tools_used" in error for error in errors), errors)
+
+    def test_initiative_proposal_fingerprint_is_canonical_and_scope_bound(self):
+        result = intelligence_result()
+        proposal = result["initiative_proposals"][0]
+        self.assertEqual(validator.validate_result(result, legacy_handoff()), [])
+        proposal["fingerprint_scope"] = "other/path"
+        errors = validator.validate_result(result, legacy_handoff())
+        self.assertTrue(any("fingerprint_scope must appear verbatim" in error for error in errors), errors)
+
+    def test_initiative_proposal_fingerprint_detects_tampering(self):
+        result = intelligence_result()
+        result["initiative_proposals"][0]["dedupe_fingerprint"] = "sha256:" + "0" * 64
+        errors = validator.validate_result(result, legacy_handoff())
+        self.assertTrue(any("does not match the canonical proposal identity" in error for error in errors), errors)
+
+    def test_fingerprint_normalizes_title_but_preserves_case_sensitive_scope(self):
+        base = {"proposal_type": "improvement", "title": "  Add   Runtime ", "fingerprint_scope": "src/README.md"}
+        equivalent = {"proposal_type": "improvement", "title": "add runtime", "fingerprint_scope": "src/README.md"}
+        case_distinct = {"proposal_type": "improvement", "title": "add runtime", "fingerprint_scope": "src/readme.md"}
+        self.assertEqual(validator.initiative_proposal_fingerprint(base), validator.initiative_proposal_fingerprint(equivalent))
+        self.assertNotEqual(validator.initiative_proposal_fingerprint(base), validator.initiative_proposal_fingerprint(case_distinct))
 
     def test_initiative_proposals_use_stable_identity_and_never_authorize_execution(self):
         proposal = SCHEMA["properties"]["initiative_proposals"]["items"]
