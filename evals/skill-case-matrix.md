@@ -1,9 +1,8 @@
 # Phase 11 — Evaluation Case to Skill Coverage Matrix
 
-**Snapshot target:** repository HEAD `f83d1c5cbf9d823fa0b4fdadc7d855a99217e011` (Package 4 starting baseline, 2026-11-24)
-**Snapshot check:** comparison from the former snapshot `9f14fc7326665153a3629d86de079f7e07a45eec` to this target found no changes to canonical skill files or evaluation case specifications; the matrix metadata was refreshed to that historical baseline.  
-**Historical mapped scope:** 55 authored evaluation case specifications and all 13 canonical skills at the Package 4 snapshot.  
-**Current inventory reconciliation (2026-11-30):** the GitHub `evals/cases/` directory contains **123 JSON case specifications** on this PR branch: 66 previously inventoried cases plus 57 newly authored skill-coverage cases. The eleven cases absent from the historical 55-case matrix remain included below. The active architecture's prior count of 65 was also stale and is corrected in this branch.  
+**Current snapshot target:** main merge commit `a74a6a2dea81fd40ebb9a2bef37b3506434504cb` (PR #26 merged 2026-12-02).  
+**Historical baseline:** Package 4 snapshot `f83d1c5cbf9d823fa0b4fdadc7d855a99217e011` (2026-11-24), with 55 authored cases mapped at that time.  
+**Current inventory:** `evals/cases/` contains **123 JSON case specifications** on `main`: 66 previously inventoried cases plus 57 newly authored skill-coverage cases merged via PR #26. The eleven cases absent from the historical 55-case matrix remain included below. The former architecture inventory count of 65 was also stale and is corrected.  
 **Evidence class:** static mapping only; this is not a behavioral test result.  
 ## Mapping rules
 
@@ -32,7 +31,7 @@
 
 ## Formal coverage labels recorded in the 13 structured scorecards
 
-These counts are copied from the reconciled `evals/skill-scores/*.json` records on this PR branch. They are not inferred from mapping totals above.
+These counts are copied from the reconciled `evals/skill-scores/*.json` records on `main` after PR #26. They are not inferred from mapping totals above.
 
 | Skill | In-scope | Near-miss | Edge | Formal 3/2/1 gate |
 |---|---:|---:|---:|---|

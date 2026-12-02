@@ -81,7 +81,7 @@ For each skill:
 - [ ] Exact case ID, transcript, artifacts, reviewer rationale, and tested SHA are recorded.
 - [ ] Scorecard static quality status is kept separate from behavioral status.
 
-**Coverage warning:** The matrix maps all 55 authored cases, but several skill scorecards do not yet have the full formal 3 in-scope / 2 near-miss / 1 edge labeled coverage set. Do not invent labels or claim the minimum is met. Where authored cases are insufficient, record the coverage gap as **BLOCKED — CASE DESIGN REQUIRED** and prepare a separate case-design proposal for approval.
+**Coverage status (repository-side, 2026-12-02):** The matrix maps all **123 authored evaluation case specifications** to the 13 canonical skills. All **13/13 structured skill scorecards** meet the formal minimum of 3 in-scope, 2 near-miss, and 1 edge case. This is authored-case coverage and static scorecard evidence only; it does not demonstrate skill discovery, loading, trigger selection, instruction-following, or runtime behavior. Execute the cases in a trusted Codex session and keep unexecuted behavioral criteria **NOT_RUN** or **BLOCKED**.
 
 ## 5. Six-agent / seven-scenario acceptance
 
@@ -222,8 +222,8 @@ Phase 11 can be marked PASS only when:
 
 ## 13. Repository-side preparation completed before Codex handoff
 
-- [x] Static scorecard evidence anchors refreshed for the 12 previously stale scorecards; project-intelligence had already been refreshed separately.
-- [x] 55/55 authored evaluation cases mapped to 13 canonical skills in `evals/skill-case-matrix.md`.
+- [x] Static scorecard evidence anchors refreshed for all 13 skills; all 13/13 meet the authored 3/2/1 coverage minimum (PR #26, merged 2026-12-02).
+- [x] 123/123 authored evaluation case specifications mapped to 13 canonical skills in `evals/skill-case-matrix.md` (PR #26, merged 2026-12-02).
 - [x] Graphify caller-path boundary enforced statically and covered by a regression test.
 - [x] Workflow ledger terminal-state and approval-reference safeguards are present.
 - [x] Lexical path-validation tests added for relative paths, absolute paths, traversal, Windows drive paths, and backslashes.

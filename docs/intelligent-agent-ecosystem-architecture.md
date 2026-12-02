@@ -1,6 +1,6 @@
 # GymSync Intelligent Agent Ecosystem — Architecture Specification
 
-**Status:** USER-APPROVED TARGET ARCHITECTURE; WS1–WS7 and cross-cutting Integration Readiness & End-to-End Validation are merged. PR #23 merge commit `e48c7349a73c4830b8d54a5d505e483907799798`; exact-head CI run #380 passed 12/12 repository quality gates. Live runtime/behavioral acceptance remains BLOCKED / NOT_RUN.  
+**Status:** USER-APPROVED TARGET ARCHITECTURE; WS1–WS7 and cross-cutting Integration Readiness & End-to-End Validation are merged. PR #25 QA hardening and PR #26 documentation/evaluation reconciliation are also merged. PR #26 merge commit: `a74a6a2dea81fd40ebb9a2bef37b3506434504cb`; its exact-source-head CI run #464 passed repository quality gates. Live runtime/behavioral acceptance remains BLOCKED / NOT_RUN.  
 **Authority:** The user is the final decision authority. Codex is the single accountable orchestrator.  
 **Scope:** This specification governs the reusable Codex toolkit repository only. It does not authorize changes to the GymSync application, production systems, external services, or credentials.  
 **Architecture principle:** **Autonomy without losing governance.**
@@ -168,7 +168,7 @@ Codex intelligence is distinct from infrastructure that persists between session
 
 ## 15. Existing toolkit mapping — preserve and extend
 
-The current repository audit records 13 native skills and portable mirrors, six agent definitions and role briefs, seven workflow files (including the registry), handoff/task-graph schemas, a workflow ledger, tool registry/permission references, project-memory templates, repository-intelligence architecture, and 123 evaluation case specifications (66 previously inventoried plus 57 newly authored coverage cases on PR #26 branch, 2026-11-30). These are repository artifacts, not proof of live agent execution.
+The current repository audit records 13 native skills and portable mirrors, six agent definitions and role briefs, seven workflow files (including the registry), handoff/task-graph schemas, a workflow ledger, tool registry/permission references, project-memory templates, repository-intelligence architecture, and 123 evaluation case specifications (66 previously inventoried plus 57 newly authored coverage cases, merged via PR #26 on 2026-12-02). These are repository artifacts, not proof of live agent execution.
 
 | Existing component | Ecosystem responsibility | Integration direction |
 |---|---|---|
