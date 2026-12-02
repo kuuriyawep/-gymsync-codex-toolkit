@@ -14,7 +14,7 @@
 **PR #27:** Merged by Codex under the user's delegated toolkit PR merge authority on 2026-12-02.  
 **PR #28:** Initiative Proposal Lifecycle Hardening; active branch `feat/initiative-proposal-lifecycle`; current work addresses four actionable P2 review findings and adds repository operating-governance rules.  
 **PR #27 exact-head CI:** Workflow run #467 (`46893146794`) passed on source head `3cbfdc5a5a5ccde996111e8c71aec7dd36c6d30a`.  
-**PR #28 exact-head CI:** Workflow run #470 (`46908042213`) passed on head `bf7fff406c38758a8ad7b02b9167aab22089401e`; subsequent finding fixes require a fresh exact-head run.  
+**PR #28 implementation CI:** Workflow run #46918347762 passed on exact head `a7be3cc2532ddbb02d6052de1eb9d88824691633` after the four review findings were fixed, governance policies reconciled, and canonical fingerprint validation added. The final checkpoint-only update is covered by the latest PR checks.  
 **Repository visibility:** GitHub metadata reported `public` in the last verified check. This conflicts with the user's earlier private-repository intent. No visibility change is authorized or performed.  
 **Project owner / final decision authority:** User  
 **Primary coordinator:** Codex  
