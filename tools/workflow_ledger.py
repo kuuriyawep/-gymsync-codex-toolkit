@@ -119,32 +119,35 @@ def event_hash(event: dict[str, Any]) -> str:
 
 
 class WorkflowLedger:
-    def __init__(self, store: Path, workflow_id: str, *, storage: WorkflowStore | None = None):
+    def __init__(
+        self,
+        store: Path | None,
+        workflow_id: str,
+        *,
+        storage: WorkflowStore | None = None,
+    ):
         if not isinstance(workflow_id, str) or not WORKFLOW_ID_RE.fullmatch(workflow_id):
             raise LedgerError("workflow_id must be a lowercase slug (3-64 characters)")
-        self.store = store.expanduser().resolve()
-        for parent in (self.store, *self.store.parents):
-            if (parent / ".git").exists():
-                raise LedgerError("workflow store must be outside all Git working trees")
+        if storage is None and store is None:
+            raise LedgerError("a local store path is required when no storage adapter is supplied")
+        self.store = store.expanduser().resolve() if store is not None else None
+        if self.store is not None:
+            for parent in (self.store, *self.store.parents):
+                if (parent / ".git").exists():
+                    raise LedgerError("workflow store must be outside all Git working trees")
         self.workflow_id = workflow_id
         self.storage = storage if storage is not None else JsonlWorkflowStore(
             self.store, workflow_id, LedgerError, LedgerCorrupt, LedgerLocked
         )
         if self.storage.workflow_id != workflow_id:
             raise LedgerError("storage adapter workflow_id does not match ledger workflow_id")
-        self.directory = self.storage.directory
-        self.events_path = self.storage.events_path
-        self.snapshot_path = self.storage.snapshot_path
-        self.lock_path = self.storage.lock_path
+        # Keep local JSONL path attributes for existing callers and tests;
+        # non-filesystem adapters need not expose filesystem paths.
 
-    def _ensure_safe_directory(self, *, create: bool = False) -> bool:
-        return self.storage.ensure_safe_directory(create=create)
-
-    def _assert_safe_data_path(self, path: Path) -> None:
-        self.storage.assert_safe_data_path(path)
-
-    def _open_data_file(self, path: Path, flags: int, mode: int = 0o600) -> int:
-        return self.storage.open_data_file(path, flags, mode)
+        self.directory = getattr(self.storage, "directory", None)
+        self.events_path = getattr(self.storage, "events_path", None)
+        self.snapshot_path = getattr(self.storage, "snapshot_path", None)
+        self.lock_path = getattr(self.storage, "lock_path", None)
 
     def lock(self) -> ContextManager[None]:
         return self.storage.lock()
