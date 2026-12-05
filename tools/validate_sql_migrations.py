@@ -15,6 +15,87 @@ NAME_RE = re.compile(r"^(?P<version>[0-9]{4})_[a-z0-9_]+\.sql$")
 SHA_RE = re.compile(r"^[a-f0-9]{64}$")
 
 
+
+def validate_sql_shape(sql: str) -> list[str]:
+    """Catch common truncation/concatenation defects without claiming SQL parsing."""
+    errors: list[str] = []
+    depth = 0
+    quote: str | None = None
+    line_comment = False
+    block_comment = False
+    statements: list[str] = []
+    current: list[str] = []
+    i = 0
+    while i < len(sql):
+        ch = sql[i]
+        nxt = sql[i + 1] if i + 1 < len(sql) else ""
+        if line_comment:
+            if ch == "\n":
+                line_comment = False
+                current.append(" ")
+            i += 1
+            continue
+        if block_comment:
+            if ch == "*" and nxt == "/":
+                block_comment = False
+                i += 2
+            else:
+                i += 1
+            continue
+        if quote:
+            current.append(ch)
+            if ch == quote:
+                if nxt == quote:
+                    current.append(nxt)
+                    i += 2
+                    continue
+                quote = None
+            i += 1
+            continue
+        if ch == "-" and nxt == "-":
+            line_comment = True
+            i += 2
+            continue
+        if ch == "/" and nxt == "*":
+            block_comment = True
+            i += 2
+            continue
+        if ch in ("'", '"'):
+            quote = ch
+            current.append(ch)
+        elif ch == "(":
+            depth += 1
+            current.append(ch)
+        elif ch == ")":
+            depth -= 1
+            if depth < 0:
+                errors.append("SQL structure: closing parenthesis has no matching opening parenthesis")
+                depth = 0
+            current.append(ch)
+        elif ch == ";":
+            statement = "".join(current).strip()
+            if statement:
+                statements.append(statement)
+            current = []
+        else:
+            current.append(ch)
+        i += 1
+    if quote:
+        errors.append("SQL structure: unterminated quoted string or identifier")
+    if block_comment:
+        errors.append("SQL structure: unterminated block comment")
+    if depth:
+        errors.append("SQL structure: unbalanced parentheses")
+    if "".join(current).strip():
+        errors.append("SQL structure: final SQL statement is missing a semicolon")
+    if not statements:
+        errors.append("SQL structure: no complete SQL statements found")
+    for number, statement in enumerate(statements, start=1):
+        if not re.match(r"^(CREATE\s+TABLE|CREATE\s+INDEX)\b", statement, re.IGNORECASE):
+            errors.append(f"SQL structure: statement {number} is not an allowed CREATE TABLE/INDEX statement")
+    return errors
+
+
 def validate(directory: Path = MIGRATIONS) -> list[str]:
     errors: list[str] = []
     manifest_path = directory / "manifest.json"
@@ -72,7 +153,9 @@ def validate(directory: Path = MIGRATIONS) -> list[str]:
         actual = hashlib.sha256(raw).hexdigest()
         if actual != expected:
             errors.append(f"{filename}: SHA-256 does not match manifest")
-        lowered = raw.decode("utf-8").lower()
+        sql_text = raw.decode("utf-8")
+        errors.extend(f"{filename}: {issue}" for issue in validate_sql_shape(sql_text))
+        lowered = sql_text.lower()
         for forbidden in ("drop table", "drop schema", "truncate table", "delete from"):
             if forbidden in lowered:
                 errors.append(f"{filename}: destructive SQL token is not allowed in initial additive migrations: {forbidden}")
