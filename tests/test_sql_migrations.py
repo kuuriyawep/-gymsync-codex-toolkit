@@ -48,6 +48,18 @@ class SqlMigrationValidationTests(unittest.TestCase):
         (self.root / "0002_extra.sql").write_text("SELECT 1;\n", encoding="utf-8")
         self.assertTrue(any("not registered" in issue for issue in validate(self.root)))
 
+    def test_unbalanced_sql_parentheses_fail(self):
+        malformed = b"CREATE TABLE sample (id integer;\n"
+        (self.root / "0001_sample.sql").write_bytes(malformed)
+        self.write_manifest(hashlib.sha256(malformed).hexdigest())
+        self.assertTrue(any("unbalanced parentheses" in issue for issue in validate(self.root)))
+
+    def test_unterminated_sql_string_fails(self):
+        malformed = b"CREATE TABLE sample (name text DEFAULT 'broken);\n"
+        (self.root / "0001_sample.sql").write_bytes(malformed)
+        self.write_manifest(hashlib.sha256(malformed).hexdigest())
+        self.assertTrue(any("unterminated quoted" in issue for issue in validate(self.root)))
+
     def test_destructive_statement_fails(self):
         destructive = b"DROP TABLE sample;\n"
         (self.root / "0001_sample.sql").write_bytes(destructive)
