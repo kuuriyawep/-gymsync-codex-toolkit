@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from workflow_store import JsonlWorkflowStore  # noqa: E402
+from workflow_ledger import LedgerCorrupt, LedgerError, LedgerLocked, WorkflowLedger  # noqa: E402
 
 
 class StoreError(Exception):
@@ -79,6 +80,21 @@ class JsonlWorkflowStoreContractTests(unittest.TestCase):
         self.adapter.write_snapshot({"seq": 1, "value": "old"})
         self.adapter.write_snapshot({"seq": 2, "value": "new"})
         self.assertEqual(self.adapter.read_snapshot(), {"seq": 2, "value": "new"})
+
+    def test_workflow_ledger_accepts_an_injected_storage_adapter(self):
+        adapter = JsonlWorkflowStore(
+            self.root, "injected-workflow", LedgerError, LedgerCorrupt, LedgerLocked
+        )
+        ledger = WorkflowLedger(self.root, "injected-workflow", storage=adapter)
+        ledger.create(
+            objective="Exercise the storage boundary.",
+            primary_workflow="feature-delivery",
+            scope=["src/"],
+            acceptance_criteria=["Adapter persists state"],
+            idempotency_key="injected-storage-0001",
+        )
+        self.assertEqual(ledger.show()["workflow_id"], "injected-workflow")
+        self.assertEqual(adapter.read_snapshot()["seq"], 1)
 
 
 if __name__ == "__main__":
