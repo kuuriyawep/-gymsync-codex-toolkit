@@ -68,6 +68,10 @@ class JsonlWorkflowStoreContractTests(unittest.TestCase):
             self.adapter.commit(event, snapshot)
         self.assertEqual(self.adapter.read_events(), [event])
 
+    def test_commit_rejects_writes_without_active_lock(self):
+        with self.assertRaises(StoreError):
+            self.adapter.commit({"seq": 1}, {"seq": 1})
+
     def test_existing_writer_lock_blocks_another_writer(self):
         self.adapter.ensure_safe_directory(create=True)
         self.adapter.lock_path.write_text("pid=123\n", encoding="ascii")
