@@ -7,16 +7,17 @@
 >
 > If this checkpoint is contradictory or stale, stop and reconcile it before implementation. Historical sections below are retained for provenance and must not override the current state recorded here.
 
-**Checkpoint date:** 2026-12-02  
+**Checkpoint date:** 2026-12-06  
 **Repository:** `kuuriyawep/-gymsync-codex-toolkit`  
 **Default branch:** `main`  
-**Verified main HEAD:** `77ad2f0c15ef66137b03ce67a90f57aef75e5397` — PR #34 squash merge commit.  
+**Verified main HEAD:** `fe767f65cbaae51f1149083685bf801e81d10011` — PR #35 merge commit (`ci: compile toolkit Python sources in quality gates`).  
 **PR #27:** Merged; `06d2c43e7fc684671367ea250185b276e804c2df`.  
 **PR #28:** Merged; `6cb0ea7285eadd3dd74355f0e9592422e787f00b`; exact-head CI #46918650948 passed (236 tests).  
 **PR #29:** Merged; `1aeae9c3e5bc950285d8573a21ee055f0edcdf9c`; exact-head CI #46920044244 passed (241 tests). Main-branch CI #46920354132 also passed on the PR #29 merge commit.  
 **PR #31:** Merged; source head `07b580531f6039d5900e21c353b63c1eb57c024b`; merge commit `d82206d375ee540868a7553d732927a006be9ce7`; exact-head CI run #46927368234 passed.  
 **PR #32:** Merged; source head `991ad6fe7da1f0e721e36dba8af954ceaadaef63`; merge commit `9ff1aaba37d623c2c93c3b6166dd3e4c2aef884a`; exact-head CI run #46927475941 passed.  
 **PR #34:** Merged; source head `b2d96f38dda52d3d732e49ceefb81ec8a38ff87a`; merge commit `77ad2f0c15ef66137b03ce67a90f57aef75e5397`; exact-head CI run #46942234018 passed.  
+**PR #35:** Merged; main HEAD `fe767f65cbaae51f1149083685bf801e81d10011`; added Python source compilation to the canonical quality workflow.  
 **Repository visibility:** GitHub metadata reports `public`; this conflicts with the user's earlier private-repository intent. No visibility change is authorized or performed.  
 **Project owner / final decision authority:** User  
 **Primary coordinator:** Codex  
@@ -24,16 +25,29 @@
 **Change-control:** User delegated merge authority for toolkit-repository PRs to Codex. Merge only after exact-head required CI, complete diff/scope self-audit, and resolution of known critical/high or other blocking findings. Independent review is weekly asynchronous quality input, not a serial blocker. No deployment, GymSync production changes, external integrations, credentials, permissions, repository settings, or destructive actions outside PR merging are authorized.
 
 ## QUICK START / CURRENT STATE
+## PHASE 1 — PERSISTENT WORKFLOW RUNTIME FOUNDATION
+
+- **Status:** IN PROGRESS — planning and implementation are split into bounded PRs; no PostgreSQL runtime has been deployed.
+- **Canonical architecture:** `docs/intelligent-agent-ecosystem-architecture.md`; extend existing contracts and `tools/workflow_ledger.py`, do not create a second orchestrator or ledger.
+- **Phase 1 technical direction:** PostgreSQL-backed durable task state and queue; atomic claims with leases and fencing tokens; append-only task events; checkpoints; bounded retries; cancellation; dead-letter handling; independent verification; versioned internal API; worker service separate from the Codex chat session.
+- **Compatibility rule:** preserve the JSONL ledger as a local/test adapter. Existing schema v1 records must remain readable; schema evolution must be explicitly versioned and tested.
+- **Implementation branch:** `phase-1/checkpoint-reconciliation` (PR #36 includes checkpoint reconciliation and the first backward-compatible storage adapter slice).
+- **Current verified main:** `fe767f65cbaae51f1149083685bf801e81d10011`.
+- **Runtime and integration status:** PostgreSQL service, worker execution, distributed claims, host-level permission enforcement, Graphify, WhatsApp/Twilio/n8n, and end-to-end runtime acceptance remain NOT_IMPLEMENTED / BLOCKED / NOT_RUN until direct evidence exists.
+- **No authorization:** no production database, credentials, external integration, dependency installation, repository settings, deployment, or GymSync application/database changes are included.
+- **Storage boundary slice:** `WorkflowStore` protocol and `JsonlWorkflowStore` adapter are implemented in PR #36; `WorkflowLedger` delegates persistence through the injectable protocol, and JSONL v1 storage remains the default. Contract tests cover append/snapshot persistence, legacy JSONL reads, snapshot replacement, writer-lock enforcement, and adapter injection. Exact-head CI has not yet been observed; do not mark this slice verified until CI passes.
+- **Next implementation slice:** after exact-head CI and review, design the PostgreSQL adapter contract, migrations, transaction/claim semantics, and adapter tests. Do not deploy a database or worker runtime in that slice.
+
 
 - **Canonical target architecture:** `docs/intelligent-agent-ecosystem-architecture.md`. Codex remains the central orchestrator; specialist agents operate within bounded roles; proposals are advisory; Codex triages them.
-- **Completed repository work:** WS1–WS7, Integration Readiness & End-to-End Validation, PR #25 QA hardening, PR #26 evaluation reconciliation, PR #27 checkpoint reconciliation, PR #28 Initiative Proposal Lifecycle Hardening, PR #29 Secret Scanner Symlink Boundary Hardening, PR #31 Workflow Ledger Symlink Boundary Hardening, PR #32 Secret Scanner Symlink Boundary Hardening, and PR #34 Tool Permission Profile Boundaries are merged.
-- **Current active workstream:** PR #8 workflow reconciliation and repository branch hygiene follow-up. PR #34 is merged. PR #8 remains open but GitHub reports `draft=false` despite its `[DRAFT]` title; it is substantially redundant with `.github/workflows/quality.yml`. `tools/validate_toolkit.py` already invokes both the tool-registry and agent-contract validators. PR #8's unique checks are Python bytecode compilation and an informational inventory summary; the compilation check is being added to the canonical quality workflow by PR #35. Keep PR #8 open and unmerged until its final disposition is deliberately decided.
+- **Completed repository work:** WS1–WS7, Integration Readiness & End-to-End Validation, PR #25 QA hardening, PR #26 evaluation reconciliation, PR #27 checkpoint reconciliation, PR #28 Initiative Proposal Lifecycle Hardening, PR #29 Secret Scanner Symlink Boundary Hardening, PR #31 Workflow Ledger Symlink Boundary Hardening, PR #32 Secret Scanner Symlink Boundary Hardening, PR #34 Tool Permission Profile Boundaries, and PR #35 canonical Python compilation quality gate are merged.
+- **Current active workstream:** Phase 1 persistent workflow runtime foundation. PR #35 is merged and its Python compilation gate is now on main. PR #8 is closed (not active); its workflow consolidation is no longer a pending implementation item. Do not reopen it without a demonstrated gap.
 - **Evaluation inventory:** 123 authored case specifications are mapped; 13/13 skill scorecards meet the authored 3/2/1 coverage minimum. These are static artifacts, not behavioral passes.
 - **Runtime blocker:** No trusted Codex runtime is available. Keep skill discovery/loading, live agent delegation, persistent event execution, host-level permission enforcement, Graphify operation, WhatsApp/Twilio/n8n delivery, and end-to-end acceptance BLOCKED / NOT_RUN until direct evidence exists.
 - **Integrations:** WhatsApp/Twilio/n8n, Graphify runtime, persistent background execution, and live permission enforcement are not verified or installed. No external integration, dependency installation, credential setup, or runtime configuration is authorized.
-- **Known repository housekeeping:** The read-only inventory enumerated 36 branch refs before this follow-up branch was created. Most map to merged or closed PRs; ahead/behind counts can remain after squash merges and are not grounds for deletion. `audit/phase-0-repository-stabilization` retains a unique historical Phase 0 audit report that is not on main; preserve it for reference. `fix/secret-scanner-dirfd-boundary` has scanner, tests, and documentation blobs identical to main and no unique content. PRs #4, #6, #30, and #33 were closed unmerged (duplicate/superseded content or later merged assets); PR #8 remains open. No branch was deleted. Repository visibility is public; this conflicts with the user's earlier private-repository intent. Main branch protection is disabled (`protected: false`); no repository setting has been changed. Do not alter visibility or branch protection without separate explicit approval.
+- **Known repository housekeeping (historical inventory):** The read-only inventory enumerated 36 branch refs before this follow-up branch was created. Most map to merged or closed PRs; ahead/behind counts can remain after squash merges and are not grounds for deletion. `audit/phase-0-repository-stabilization` retains a unique historical Phase 0 audit report that is not on main; preserve it for reference. `fix/secret-scanner-dirfd-boundary` had scanner, tests, and documentation blobs identical to main at the time of inspection. PRs #4, #6, #8, #30, and #33 are closed unmerged; PR #8 is not active. No branch was deleted. Repository visibility was reported public in the last verified metadata check; this conflicts with the user's earlier private-repository intent. Main branch protection was reported disabled (`protected: false`) in the last check. No setting was changed; do not alter visibility or branch protection without separate explicit approval.
 - **Operating cadence:** Continue bounded, non-overlapping work while review is pending. Prepare a weekly report covering progress, PRs, CI, review findings, blockers, runtime acceptance, and next work; do not pause implementation for the reporting cycle.
-- **Immediate next action:** Inspect the complete PR #34 diff and review/security findings; verify the required quality-gate run against its live exact head, then merge using the expected head SHA only if all delegated gates pass. Afterward, reconcile this checkpoint with the resulting main SHA.
+- **Immediate next action:** Complete the Phase 1 storage-contract design against the existing workflow ledger and tests; implement only a backward-compatible adapter boundary and deterministic tests. Keep PostgreSQL runtime/deployment and live worker execution out of scope until separately authorized.
 ## PR #31 and PR #32 merge reconciliation — 2026-12-02
 
 - PR #31 (Workflow Ledger Symlink Boundary Hardening) was squash-merged after exact-head CI passed on `07b580531f6039d5900e21c353b63c1eb57c024b`; GitHub merge commit: `d82206d375ee540868a7553d732927a006be9ce7`.

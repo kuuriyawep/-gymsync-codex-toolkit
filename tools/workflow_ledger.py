@@ -3,24 +3,21 @@
 from __future__ import annotations
 
 import argparse
-import contextlib
 import fnmatch
 import hashlib
 import json
-import os
 import re
-import stat
 import sys
-import tempfile
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, ContextManager
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_DIR = ROOT / "schemas"
 sys.path.insert(0, str(ROOT / "tools"))
 from evaluate_toolkit import validate_instance  # noqa: E402
+from workflow_store import JsonlWorkflowStore, WorkflowStore  # noqa: E402
 
 ZERO_HASH = "0" * 64
 WORKFLOW_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,63}$")
@@ -122,165 +119,47 @@ def event_hash(event: dict[str, Any]) -> str:
 
 
 class WorkflowLedger:
-    def __init__(self, store: Path, workflow_id: str):
+    def __init__(
+        self,
+        store: Path | None,
+        workflow_id: str,
+        *,
+        storage: WorkflowStore | None = None,
+    ):
         if not isinstance(workflow_id, str) or not WORKFLOW_ID_RE.fullmatch(workflow_id):
             raise LedgerError("workflow_id must be a lowercase slug (3-64 characters)")
-        self.store = store.expanduser().resolve()
-        for parent in (self.store, *self.store.parents):
-            if (parent / ".git").exists():
-                raise LedgerError("workflow store must be outside all Git working trees")
+        if storage is None and store is None:
+            raise LedgerError("a local store path is required when no storage adapter is supplied")
+        self.store = store.expanduser().resolve() if store is not None else None
+        if self.store is not None:
+            for parent in (self.store, *self.store.parents):
+                if (parent / ".git").exists():
+                    raise LedgerError("workflow store must be outside all Git working trees")
         self.workflow_id = workflow_id
-        self.directory = self.store / workflow_id
-        self.events_path = self.directory / "events.jsonl"
-        self.snapshot_path = self.directory / "snapshot.json"
-        self.lock_path = self.directory / ".writer.lock"
+        self.storage = storage if storage is not None else JsonlWorkflowStore(
+            self.store, workflow_id, LedgerError, LedgerCorrupt, LedgerLocked
+        )
+        if self.storage.workflow_id != workflow_id:
+            raise LedgerError("storage adapter workflow_id does not match ledger workflow_id")
+        # Keep local JSONL path attributes for existing callers and tests;
+        # non-filesystem adapters need not expose filesystem paths.
 
-    def _ensure_safe_directory(self, *, create: bool = False) -> bool:
-        """Reject a workflow directory that escapes the configured private store."""
-        if self.store.is_symlink():
-            raise LedgerError("workflow store path must not be a symlink")
-        if create:
-            self.store.mkdir(parents=True, exist_ok=True, mode=0o700)
-        if self.store.is_symlink():
-            raise LedgerError("workflow store path must not be a symlink")
-        if not self.store.exists():
-            return False
-        if not self.store.is_dir():
-            raise LedgerError("workflow store must be a directory")
-        if os.name != "nt" and stat.S_IMODE(self.store.stat().st_mode) & 0o077:
-            raise LedgerError(f"workflow store directory must be private (0700): {self.store}")
-        if self.directory.is_symlink():
-            raise LedgerError("workflow directory must not be a symlink")
-        if create:
-            self.directory.mkdir(parents=True, exist_ok=True, mode=0o700)
-        if self.directory.is_symlink():
-            raise LedgerError("workflow directory must not be a symlink")
-        if not self.directory.exists():
-            return False
-        if not self.directory.is_dir():
-            raise LedgerError("workflow directory must be a directory")
-        try:
-            resolved_store = self.store.resolve(strict=True)
-            resolved_directory = self.directory.resolve(strict=True)
-        except OSError as exc:
-            raise LedgerError(f"cannot resolve workflow store boundary: {exc}") from exc
-        expected_directory = Path(os.path.abspath(self.directory))
-        if os.path.normcase(str(resolved_directory)) != os.path.normcase(str(expected_directory)):
-            raise LedgerError("workflow directory resolves through a filesystem link")
-        if resolved_directory.parent != resolved_store:
-            raise LedgerError("workflow directory resolves outside the configured store")
-        if os.name != "nt" and stat.S_IMODE(self.directory.stat().st_mode) & 0o077:
-            raise LedgerError(f"workflow store directory must be private (0700): {self.directory}")
-        return True
+        self.directory = getattr(self.storage, "directory", None)
+        self.events_path = getattr(self.storage, "events_path", None)
+        self.snapshot_path = getattr(self.storage, "snapshot_path", None)
+        self.lock_path = getattr(self.storage, "lock_path", None)
 
-    def _assert_safe_data_path(self, path: Path) -> None:
-        if path.parent != self.directory:
-            raise LedgerError("workflow data path is outside its workflow directory")
-        self._ensure_safe_directory()
-        if path.is_symlink():
-            raise LedgerError(f"workflow data file must not be a symlink: {path.name}")
-        if path.exists():
-            if not path.is_file():
-                raise LedgerError(f"workflow data path must be a regular file: {path.name}")
-            try:
-                if path.resolve(strict=True).parent != self.directory.resolve(strict=True):
-                    raise LedgerError(f"workflow data file resolves outside its workflow directory: {path.name}")
-            except OSError as exc:
-                raise LedgerError(f"cannot resolve workflow data file {path.name}: {exc}") from exc
-
-    def _open_data_file(self, path: Path, flags: int, mode: int = 0o600) -> int:
-        self._assert_safe_data_path(path)
-        flags |= getattr(os, "O_NOFOLLOW", 0)
-        descriptor = os.open(path, flags, mode)
-        try:
-            if not stat.S_ISREG(os.fstat(descriptor).st_mode):
-                raise LedgerError(f"workflow data path is not a regular file: {path.name}")
-            return descriptor
-        except Exception:
-            os.close(descriptor)
-            raise
-
-    @contextlib.contextmanager
-    def lock(self) -> Iterator[None]:
-        self._ensure_safe_directory(create=True)
-        try:
-            if self.lock_path.is_symlink():
-                raise LedgerError("workflow lock path must not be a symlink")
-            fd = os.open(self.lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0), 0o600)
-        except FileExistsError as exc:
-            raise LedgerLocked("ledger writer lock exists; verify no writer is active before manual stale-lock removal") from exc
-        try:
-            with os.fdopen(fd, "w", encoding="ascii") as handle:
-                handle.write(f"pid={os.getpid()}\n")
-                handle.flush()
-                os.fsync(handle.fileno())
-            yield
-        finally:
-            try:
-                self.lock_path.unlink()
-            except FileNotFoundError:
-                pass
+    def lock(self) -> ContextManager[None]:
+        return self.storage.lock()
 
     def read_events(self) -> list[dict[str, Any]]:
-        if not self._ensure_safe_directory():
-            return []
-        self._assert_safe_data_path(self.events_path)
-        if not self.events_path.exists():
-            return []
-        events = []
-        try:
-            descriptor = self._open_data_file(self.events_path, os.O_RDONLY)
-            with os.fdopen(descriptor, "r", encoding="utf-8") as handle:
-                for number, line in enumerate(handle, 1):
-                    if not line.strip():
-                        raise LedgerCorrupt(f"blank event line at {number}")
-                    try:
-                        events.append(json.loads(line))
-                    except json.JSONDecodeError as exc:
-                        raise LedgerCorrupt(f"invalid JSON at event line {number}: {exc}") from exc
-        except OSError as exc:
-            raise LedgerError(f"cannot read event log: {exc}") from exc
-        return events
+        return self.storage.read_events()
 
     def read_snapshot(self) -> dict[str, Any] | None:
-        if not self._ensure_safe_directory():
-            return None
-        self._assert_safe_data_path(self.snapshot_path)
-        if not self.snapshot_path.exists():
-            return None
-        try:
-            descriptor = self._open_data_file(self.snapshot_path, os.O_RDONLY)
-            with os.fdopen(descriptor, "r", encoding="utf-8") as handle:
-                value = json.load(handle)
-        except (OSError, json.JSONDecodeError) as exc:
-            raise LedgerCorrupt(f"cannot read snapshot: {exc}") from exc
-        if not isinstance(value, dict):
-            raise LedgerCorrupt("snapshot root must be an object")
-        return value
+        return self.storage.read_snapshot()
 
     def write_snapshot(self, snapshot: dict[str, Any]) -> None:
-        self._ensure_safe_directory(create=True)
-        self._assert_safe_data_path(self.snapshot_path)
-        fd, temporary = tempfile.mkstemp(prefix=".snapshot-", suffix=".tmp", dir=self.directory)
-        try:
-            if hasattr(os, "fchmod"):
-                os.fchmod(fd, 0o600)
-            with os.fdopen(fd, "w", encoding="utf-8") as handle:
-                handle.write(json.dumps(snapshot, indent=2, sort_keys=True) + "\n")
-                handle.flush()
-                os.fsync(handle.fileno())
-            os.replace(temporary, self.snapshot_path)
-            try:
-                dir_fd = os.open(self.directory, os.O_RDONLY)
-                try:
-                    os.fsync(dir_fd)
-                finally:
-                    os.close(dir_fd)
-            except OSError:
-                pass
-        finally:
-            if os.path.exists(temporary):
-                os.unlink(temporary)
+        self.storage.write_snapshot(snapshot)
 
     @staticmethod
     def task(snapshot: dict[str, Any], task_id: str) -> dict[str, Any]:
@@ -581,17 +460,7 @@ class WorkflowLedger:
             if errors:
                 raise LedgerError("event schema violation: " + "; ".join(errors))
             updated = self.apply(current, event)
-            self._ensure_safe_directory(create=True)
-            descriptor = self._open_data_file(
-                self.events_path, os.O_CREAT | os.O_APPEND | os.O_WRONLY, 0o600
-            )
-            with os.fdopen(descriptor, "a", encoding="utf-8") as handle:
-                if hasattr(os, "fchmod"):
-                    os.fchmod(handle.fileno(), 0o600)
-                handle.write(canonical(event) + "\n")
-                handle.flush()
-                os.fsync(handle.fileno())
-            self.write_snapshot(updated)
+            self.storage.commit(event, updated)
             return event
 
     def create(self, *, objective: str, primary_workflow: str, scope: list[str],
