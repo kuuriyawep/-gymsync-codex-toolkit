@@ -89,7 +89,7 @@ class JsonlWorkflowStoreContractTests(unittest.TestCase):
         adapter = JsonlWorkflowStore(
             self.root, "injected-workflow", LedgerError, LedgerCorrupt, LedgerLocked
         )
-        ledger = WorkflowLedger(self.root, "injected-workflow", storage=adapter)
+        ledger = WorkflowLedger(None, "injected-workflow", storage=adapter)
         ledger.create(
             objective="Exercise the storage boundary.",
             primary_workflow="feature-delivery",
