@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_DIR = ROOT / "schemas"
 sys.path.insert(0, str(ROOT / "tools"))
 from evaluate_toolkit import validate_instance  # noqa: E402
-from workflow_store import JsonlWorkflowStore  # noqa: E402
+from workflow_store import JsonlWorkflowStore, WorkflowStore  # noqa: E402
 
 ZERO_HASH = "0" * 64
 WORKFLOW_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,63}$")
@@ -123,7 +123,7 @@ def event_hash(event: dict[str, Any]) -> str:
 
 
 class WorkflowLedger:
-    def __init__(self, store: Path, workflow_id: str):
+    def __init__(self, store: Path, workflow_id: str, *, storage: WorkflowStore | None = None):
         if not isinstance(workflow_id, str) or not WORKFLOW_ID_RE.fullmatch(workflow_id):
             raise LedgerError("workflow_id must be a lowercase slug (3-64 characters)")
         self.store = store.expanduser().resolve()
@@ -131,7 +131,11 @@ class WorkflowLedger:
             if (parent / ".git").exists():
                 raise LedgerError("workflow store must be outside all Git working trees")
         self.workflow_id = workflow_id
-        self.storage = JsonlWorkflowStore(self.store, workflow_id, LedgerError, LedgerCorrupt, LedgerLocked)
+        self.storage = storage if storage is not None else JsonlWorkflowStore(
+            self.store, workflow_id, LedgerError, LedgerCorrupt, LedgerLocked
+        )
+        if self.storage.workflow_id != workflow_id:
+            raise LedgerError("storage adapter workflow_id does not match ledger workflow_id")
         self.directory = self.storage.directory
         self.events_path = self.storage.events_path
         self.snapshot_path = self.storage.snapshot_path
