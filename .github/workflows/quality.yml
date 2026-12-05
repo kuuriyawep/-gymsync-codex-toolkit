@@ -47,6 +47,9 @@ jobs:
       - name: Scan repository for secrets
         run: python tools/scan_secrets.py
 
+      - name: Validate SQL migrations (static; no database connection)
+        run: python tools/validate_sql_migrations.py
+
       - name: Validate toolkit
         run: python tools/validate_toolkit.py
 
