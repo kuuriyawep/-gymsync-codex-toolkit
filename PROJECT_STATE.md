@@ -31,11 +31,12 @@
 - **Canonical architecture:** `docs/intelligent-agent-ecosystem-architecture.md`; extend existing contracts and `tools/workflow_ledger.py`, do not create a second orchestrator or ledger.
 - **Phase 1 technical direction:** PostgreSQL-backed durable task state and queue; atomic claims with leases and fencing tokens; append-only task events; checkpoints; bounded retries; cancellation; dead-letter handling; independent verification; versioned internal API; worker service separate from the Codex chat session.
 - **Compatibility rule:** preserve the JSONL ledger as a local/test adapter. Existing schema v1 records must remain readable; schema evolution must be explicitly versioned and tested.
-- **Implementation branch:** `phase-1/checkpoint-reconciliation` (this PR updates the canonical checkpoint only).
+- **Implementation branch:** `phase-1/checkpoint-reconciliation` (PR #36 includes checkpoint reconciliation and the first backward-compatible storage adapter slice).
 - **Current verified main:** `fe767f65cbaae51f1149083685bf801e81d10011`.
 - **Runtime and integration status:** PostgreSQL service, worker execution, distributed claims, host-level permission enforcement, Graphify, WhatsApp/Twilio/n8n, and end-to-end runtime acceptance remain NOT_IMPLEMENTED / BLOCKED / NOT_RUN until direct evidence exists.
 - **No authorization:** no production database, credentials, external integration, dependency installation, repository settings, deployment, or GymSync application/database changes are included.
-- **Next implementation slice:** reconcile this checkpoint, then add a backward-compatible storage contract and tests before PostgreSQL adapter work.
+- **Storage boundary slice:** `WorkflowStore` protocol and `JsonlWorkflowStore` adapter are implemented in PR #36; `WorkflowLedger` delegates persistence through the injectable protocol, and JSONL v1 storage remains the default. Contract tests cover append/snapshot persistence, legacy JSONL reads, snapshot replacement, writer-lock enforcement, and adapter injection. Exact-head CI has not yet been observed; do not mark this slice verified until CI passes.
+- **Next implementation slice:** after exact-head CI and review, design the PostgreSQL adapter contract, migrations, transaction/claim semantics, and adapter tests. Do not deploy a database or worker runtime in that slice.
 
 
 - **Canonical target architecture:** `docs/intelligent-agent-ecosystem-architecture.md`. Codex remains the central orchestrator; specialist agents operate within bounded roles; proposals are advisory; Codex triages them.
