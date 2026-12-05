@@ -3,19 +3,15 @@
 from __future__ import annotations
 
 import argparse
-import contextlib
 import fnmatch
 import hashlib
 import json
-import os
 import re
-import stat
 import sys
-import tempfile
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, ContextManager
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_DIR = ROOT / "schemas"
@@ -150,7 +146,7 @@ class WorkflowLedger:
     def _open_data_file(self, path: Path, flags: int, mode: int = 0o600) -> int:
         return self.storage.open_data_file(path, flags, mode)
 
-    def lock(self) -> Iterator[None]:
+    def lock(self) -> ContextManager[None]:
         return self.storage.lock()
 
     def read_events(self) -> list[dict[str, Any]]:
