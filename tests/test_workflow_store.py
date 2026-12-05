@@ -54,7 +54,7 @@ class JsonlWorkflowStoreContractTests(unittest.TestCase):
         self.adapter.ensure_safe_directory(create=True)
         legacy_event = {"seq": 1, "event_type": "legacy-compatible"}
         self.adapter.events_path.write_text(
-            json.dumps(legacy_event) + "\\n", encoding="utf-8"
+            json.dumps(legacy_event) + "\n", encoding="utf-8"
         )
         self.assertEqual(self.adapter.read_events(), [legacy_event])
 
@@ -69,7 +69,7 @@ class JsonlWorkflowStoreContractTests(unittest.TestCase):
 
     def test_existing_writer_lock_blocks_another_writer(self):
         self.adapter.ensure_safe_directory(create=True)
-        self.adapter.lock_path.write_text("pid=123\\n", encoding="ascii")
+        self.adapter.lock_path.write_text("pid=123\n", encoding="ascii")
         with self.assertRaises(StoreLocked):
             with self.adapter.lock():
                 pass
