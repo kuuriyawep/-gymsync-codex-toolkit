@@ -70,13 +70,13 @@ Task claims are a separate queue operation from workflow event append. They must
 
 A claim transaction should:
 
-1. Select one eligible task whose dependencies are complete, approval is satisfied, state is claimable, and `available_at <= now()`.
+1. Select one eligible task only when the parent workflow is in `EXECUTION`, its dependencies are complete, required approval is satisfied, the task state is claimable, and `available_at <= database_now()`. A task being individually `ready` is insufficient while its parent workflow is in `PLANNING`, `APPROVAL`, or another non-execution state.
 2. Use `FOR UPDATE SKIP LOCKED` so concurrent workers do not claim the same task.
 3. Create or renew the task lease with a unique worker identity, bounded expiry, and incremented fencing token.
 4. Record an attempt/claim audit record and return the task plus the new fencing token.
 5. Commit before the worker begins execution.
 
-Every subsequent heartbeat, checkpoint, completion, or failure from a worker must include the fencing token. Reject a write when its token is older than the current lease token, even if the worker believes it still owns the task. Lease expiry permits another worker to claim; the old worker cannot commit after a newer claim.
+Every subsequent heartbeat, checkpoint, completion, or failure from a worker must include the fencing token. The write must atomically verify both that the supplied token equals the current lease fencing token and that the lease has not expired (`lease_expires_at > database_now()`). Reject writes for stale tokens and for expired leases, even when no replacement worker has claimed the task yet. Lease expiry permits another worker to claim; the old worker cannot commit after expiry or after a newer claim.
 
 The database transaction must never execute user tools or long-running work while holding row locks. Claim quickly, commit, execute outside the transaction, then submit a short fenced state update.
 
@@ -127,8 +127,8 @@ Both adapters must satisfy the same domain invariants:
 - monotonically increasing sequence and hash-chain continuity;
 - no lost event or stale snapshot on concurrent append;
 - replay and recovery produce the same domain snapshot;
-- no double claim across concurrent workers;
-- stale fencing tokens are rejected;
+- no double claim across concurrent workers; claims are impossible before the parent workflow reaches `EXECUTION`;
+- stale fencing tokens and writes from expired leases are rejected;
 - retries, cancellation, and dead-letter transitions are durable and auditable.
 
 JSONL conformance tests run without PostgreSQL. PostgreSQL integration tests must run only against an explicitly provisioned disposable test database, use isolated schemas/database names, and clean up only their own fixtures. If no PostgreSQL service is available, those tests remain `NOT_RUN`, not PASS.
