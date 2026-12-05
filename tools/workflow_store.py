@@ -12,18 +12,19 @@ import os
 import stat
 import tempfile
 from pathlib import Path
-from typing import Any, Iterator, Protocol
+from typing import Any, ContextManager, Iterator, Protocol
 
 
 class WorkflowStore(Protocol):
     """Persistence contract consumed by WorkflowLedger."""
 
+    workflow_id: str
     directory: Path
     events_path: Path
     snapshot_path: Path
     lock_path: Path
 
-    def lock(self) -> Iterator[None]: ...
+    def lock(self) -> ContextManager[None]: ...
     def read_events(self) -> list[dict[str, Any]]: ...
     def read_snapshot(self) -> dict[str, Any] | None: ...
     def write_snapshot(self, snapshot: dict[str, Any]) -> None: ...
